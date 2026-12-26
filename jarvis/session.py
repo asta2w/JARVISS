@@ -24,15 +24,23 @@ class Session:
         self.auto_vision=auto_vision
         self.server = Server(vision=None if auto_vision else False)
         self.history = []
+        self.provisional = {}
         self.last = 0
+
+    def contract(self,mem):
+        prefs={axis:value for axis,(_,value) in mem.styles().items()}
+        prefs.update(self.provisional)
+        if not prefs: return CONTRACT
+        return CONTRACT+"\nEstilo preferido, salvo se o pedido atual indicar outro. "+", ".join(
+            f"{key} = {value}" for key,value in sorted(prefs.items()))
 
     def prime(self,cancel):
         from .skills import install
         folder=checked(STATE/"workspace")
         folder.mkdir(exist_ok=True)
         with storage() as mem:
-            reg=install(build_registry(folder,mem),folder,mem,lambda _:False,cancel)
-            self.server.engine.prime([{"role":"system","content":CONTRACT},{"role":"user","content":"Olá"}],reg.specs(),cancel)
+            reg=install(build_registry(folder,mem),folder,mem,lambda _:False,cancel,provisional=self.provisional)
+            self.server.engine.prime([{"role":"system","content":self.contract(mem)},{"role":"user","content":"Olá"}],reg.specs(),cancel)
 
     def run(self, text, emit, cancel, panel=False, *, model="4B", window=None, png=None, combined=False, approve=None):
         ident = uuid.uuid4().hex
@@ -59,11 +67,12 @@ class Session:
                     registry=Registry()
                 if approve is not None:
                     from .skills import install
-                    install(registry,folder,mem,approve,cancel,window)
+                    install(registry,folder,mem,approve,cancel,window,provisional=self.provisional)
                 if png and not (window and combined):
                     from .tools import Registry
                     registry=Registry()  # Imagem avulsa é uma consulta somente leitura.
                 agent = Agent(engine, registry, max_steps=7 if approve else 5)
+                agent.contract = self.contract(mem)
                 agent.history = self.history
                 def update(event):
                     if event["event"] == "tool_start":
@@ -86,3 +95,4 @@ class Session:
         self.server.close()
         shutdown()
         self.history.clear()
+        self.provisional.clear()

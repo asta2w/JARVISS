@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import secrets
 
-from .memory import terms
+from .memory import terms, STYLE, style_pair
 from .server import checked, STATE
 from .tools import Tool
 from .windows import Apps, Controls
@@ -36,7 +36,7 @@ def research(query):
     return [entry for _,entry in sorted(candidates,key=lambda x:-x[0])[:4]]
 
 
-def install(reg,folder,mem,approve,cancel,window=None):
+def install(reg,folder,mem,approve,cancel,window=None,provisional=None):
     def confirm(message):
         if cancel.is_set() or not approve(message) or cancel.is_set():
             raise PermissionError()
@@ -48,6 +48,18 @@ def install(reg,folder,mem,approve,cancel,window=None):
         if row!=(text,):
             raise RuntimeError("Não foi possível confirmar a memória")
         return {"id":ident,"gravada":True}
+
+    def adapt_style(aspecto,valor,duracao):
+        style_pair(f"{aspecto} = {valor}")
+        if cancel.is_set() or duracao not in ("conversa","permanente"):
+            raise ValueError()
+        if duracao=="permanente":
+            confirm(f"Usar também nas próximas conversas?\n{aspecto} = {valor}")
+            mem.save_style(aspecto,valor)
+            provisional.pop(aspecto,None)
+        else:
+            provisional[aspecto]=valor
+        return {"aspecto":aspecto,"valor":valor,"duracao":duracao}
 
     def note(text):
         if not text.strip():
@@ -65,6 +77,10 @@ def install(reg,folder,mem,approve,cancel,window=None):
         Controls(window,approve,cancel).register(reg)
     else:
         Apps(approve,cancel).register(reg)
+        if provisional is not None:
+            reg.add(Tool("adapt_style","Adapte o estilo ao feedback sobre como conversar. Use conversa por padrão. Permanente só a pedido explícito.",
+                         {"aspecto":", ".join(STYLE),"valor":" | ".join(k+": "+", ".join(v) for k,v in STYLE.items()),
+                          "duracao":"conversa ou permanente"},adapt_style),effect=True)
         if checked(STATE/"fontes.json").is_file():
             reg.add(Tool("search_research","Busca nos 14 documentos do Skydive fornecidos sobre o projeto JARVIS. Cite a fonte e a linha.",
                          {"query":"Termos importantes para a busca documental"},research))

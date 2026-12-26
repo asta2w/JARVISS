@@ -23,7 +23,7 @@ env={**os.environ,"PYINSTALLER_CONFIG_DIR":str(work/"cache"),"TMP":str(work),"TE
 fx=Path("C:/Windows/Microsoft.NET/Framework64/v4.0.30319")
 (root/"state"/"tmp").mkdir(parents=True,exist_ok=True)
 subprocess.run([str(fx/"csc.exe"),"/nologo","/target:exe","/platform:x64","/optimize+",
-                "/out:"+str(root/"runtime"/"Access.exe"),"/r:"+str(fx/"System.Web.Extensions.dll"),
+                "/out:"+str(root/"runtime"/"Access.exe"),"/r:"+str(fx/"System.Drawing.dll"),"/r:"+str(fx/"System.Web.Extensions.dll"),
                 *["/r:"+str(fx/"WPF"/(name+".dll")) for name in ("UIAutomationClient","UIAutomationTypes","WindowsBase")],
                 str(root/"scripts"/"Access.cs")],check=True,cwd=root,env=env)
 args=[sys.executable,"-m","PyInstaller","--noconfirm","--log-level","WARN","--onefile","--windowed",
@@ -33,6 +33,10 @@ args=[sys.executable,"-m","PyInstaller","--noconfirm","--log-level","WARN","--on
       "--exclude-module","numpy","--exclude-module","matplotlib","--exclude-module","scipy","--exclude-module","torch"]
 if (root/"runtime"/"Access.exe").exists():
     args.extend(["--add-binary",str(root/"runtime"/"Access.exe")+";runtime"])
+pointer=root/"runtime"/"automation"
+if not (pointer/"pyautogui"/"__init__.py").is_file():
+    raise SystemExit("Instale scripts/pointer.lock no destino runtime/automation")
+args.extend(["--paths",str(pointer),"--hidden-import","pyautogui"])
 args.append(str(root/"launcher.py"))
 with (work/"build.log").open("w",encoding="utf8") as f:
     result=subprocess.run(args,cwd=root,env=env,stdout=f,stderr=subprocess.STDOUT)

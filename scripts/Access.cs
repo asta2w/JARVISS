@@ -15,6 +15,7 @@ public class Request {
     public Row target;
     public string desired;
     public string text;
+    public bool capture;
 }
 public class Row {
     public string id,type,name,state,action,runtime;
@@ -32,6 +33,30 @@ public static class Access {
     [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr hwnd,out uint id);
     [DllImport("user32.dll",EntryPoint="GetWindowLongW")] static extern int Style(IntPtr hwnd,int index);
 
+    [DllImport("user32.dll")] static extern bool PrintWindow(IntPtr hwnd,IntPtr hdc,uint flags);
+    [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr hwnd,out Rect rect);
+    [DllImport("user32.dll")] static extern bool IsIconic(IntPtr hwnd);
+    [DllImport("user32.dll")] static extern bool SetProcessDpiAwarenessContext(IntPtr ctx);
+    [StructLayout(LayoutKind.Sequential)] struct Rect { public int l,t,r,b; }
+    static void Capture(Request req) {
+        SetProcessDpiAwarenessContext((IntPtr)(-4));
+        IntPtr h=(IntPtr)req.hwnd;
+        uint pid; Rect rect;
+        GetWindowThreadProcessId(h,out pid);
+        Check(h!=IntPtr.Zero && pid==req.pid && !IsIconic(h));
+        Check(GetWindowRect(h,out rect));
+        int width=rect.r-rect.l,height=rect.b-rect.t;
+        Check(width>=16 && height>=16 && (long)width*height<=16588800);
+        using(var bmp=new System.Drawing.Bitmap(width,height,System.Drawing.Imaging.PixelFormat.Format24bppRgb)){
+            using(var g=System.Drawing.Graphics.FromImage(bmp)){
+                IntPtr dc=g.GetHdc();
+                try { Check(PrintWindow(h,dc,2)); } finally { g.ReleaseHdc(dc); }
+            }
+            GetWindowThreadProcessId(h,out pid);
+            Check(pid==req.pid);
+            using(var stream=Console.OpenStandardOutput()) bmp.Save(stream,System.Drawing.Imaging.ImageFormat.Png);
+        }
+    }
     static void Check(bool ok) { if(!ok) throw new InvalidOperationException("Estado divergente"); }
     static string Normalize(string text) {return (text??"").Replace("\r\n","\n").Replace('\r','\n').TrimEnd('\n');}
     static string Content(E node) {
@@ -57,7 +82,9 @@ public static class Access {
         pattern=null;
         var kind=info.ControlType.ProgrammaticName.Substring(12);
         var row=new Row {type=kind,name=info.Name??"",action="",state=""};
-        if(kind=="Edit" || kind=="Document") {
+        if(kind=="Document" && !Editable(n,req)) {
+            // Ler os controles descendentes em vez de todo o documento.
+        } else if(kind=="Edit" || kind=="Document") {
             row.state=Content(n);
             if(row.state.Length>1400) row.state=row.state.Substring(0,1400)+"…";
             else if(Editable(n,req)) row.action="append";
@@ -83,6 +110,16 @@ public static class Access {
     static object Act(E root,E node,Row row,object p,Request req) {
         Check(row.Matches(req.target) && root.Current.Name==req.title && root.Current.ProcessId==req.pid);
         Check(!node.Current.IsOffscreen && node.Current.IsEnabled && !node.Current.IsPassword);
+        if(req.desired=="locate") {
+            Rect area;
+            Check(GetWindowRect((IntPtr)req.hwnd,out area));
+            var r=node.Current.BoundingRectangle;
+            Check(r.Width>0 && r.Height>0 && r.Left>=area.l-2 && r.Top>=area.t-2 &&
+                r.Right<=area.r+2 && r.Bottom<=area.b+2);
+            int x=(int)(r.Left+r.Width/2),y=(int)(r.Top+r.Height/2);
+            return new {id=row.id,type=row.type,name=row.name,screenX=x,screenY=y,
+                px=(int)Math.Round(100.0*(x-area.l)/(area.r-area.l)),py=(int)Math.Round(100.0*(y-area.t)/(area.b-area.t))};
+        }
         string after="",expected=req.desired;
         if(row.action=="toggle") {
             Check((expected=="On" || expected=="Off") && (row.state=="On" || row.state=="Off"));
@@ -121,6 +158,7 @@ public static class Access {
     }
 
     static object Run(Request req) {
+        SetProcessDpiAwarenessContext((IntPtr)(-4));
         E root=E.FromHandle((IntPtr)req.hwnd);
         Check(root.Current.ProcessId==req.pid && root.Current.Name==req.title && !root.Current.IsOffscreen);
         var q=new Queue<E>();
@@ -140,7 +178,7 @@ public static class Access {
                 rows.Add(row);
                 budget-=row.name.Length+row.state.Length+60;
             }
-            if(info.ControlType==ControlType.Document || info.ControlType==ControlType.Edit) continue;
+            if(info.ControlType==ControlType.Edit || (info.ControlType==ControlType.Document && row!=null && row.action=="append")) continue;
             for(E child=walker.GetFirstChild(n);child!=null && seen+q.Count<220;child=walker.GetNextSibling(child))
                 q.Enqueue(child);
         }
@@ -154,6 +192,7 @@ public static class Access {
             Console.OutputEncoding=new UTF8Encoding(false);
             var json=new JavaScriptSerializer();
             var req=json.Deserialize<Request>(Console.ReadLine());
+            if(req.capture) { Capture(req);return 0; }
             Console.WriteLine(json.Serialize(Run(req)));
             return 0;
         } catch(Exception ex) { Console.Error.WriteLine(ex.GetType().Name);return 2; }

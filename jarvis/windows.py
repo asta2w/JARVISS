@@ -48,7 +48,16 @@ class Window:
         self.check()
         if USER.IsIconic(w.HWND(self.hwnd)):
             raise RuntimeError("Restaure a janela antes de compartilhar.")
-        image = ImageGrab.grab(window=self.hwnd)
+        worker=checked(BUNDLE/"runtime"/"Access.exe")
+        if worker.is_file():
+            payload=json.dumps(dict(vars(self),capture=True)).encode()+b"\n"
+            proc=subprocess.run([str(worker)],input=payload,capture_output=True,timeout=3,creationflags=HIDDEN)
+            if proc.returncode:
+                raise RuntimeError("A captura desta janela não está disponível.")
+            from PIL import Image
+            image=Image.open(io.BytesIO(proc.stdout)).convert("RGB")
+        else:
+            image = ImageGrab.grab(window=self.hwnd)
         self.check()
         image.thumbnail((1280,900))
         if len(image.getcolors(1) or []) == 1:
@@ -251,6 +260,8 @@ class Controls:
         self.win.check()
         if self.cancel.is_set():
             raise InterruptedError()
+        if USER.IsIconic(w.HWND(self.win.hwnd)):
+            raise RuntimeError("Janela minimizada")
         worker=checked(BUNDLE/"runtime"/"Access.exe")
         if worker.is_file():
             cmd=[str(worker)]
@@ -278,8 +289,14 @@ class Controls:
         self.snapshot={x["id"]:x for x in data["controls"]}
         useful=[x for x in data["controls"] if x["type"] not in ("TitleBar","Window","MenuBar")]
         useful.sort(key=lambda x:0 if x.get("action") or x["type"] in ("Edit","Document") else 1)
-        rows=[{k:v for k,v in x.items() if k!="runtime" and v} for x in useful[:26]]
-        return {"janela":self.win.title,"limite":data["limited"] or len(useful)>26,"controles":rows}
+        # Não truncar botões no fim da árvore. Os IDs são válidos só nesta janela.
+        rows=[{k:v for k,v in x.items() if k!="runtime" and v} for x in useful]
+        return {"janela":self.win.title,"limite":data["limited"],"controles":rows}
+
+    def locate(self,id):
+        result=self._call(target=self.snapshot[id],desired="locate")
+        return {"id":id,"nome":result["name"],"tipo":result["type"],
+                "x_percentual":result["px"],"y_percentual":result["py"],"origem":"canto superior esquerdo da janela"}
 
     def change(self,id,desired):
         target=self.snapshot[id]
@@ -302,10 +319,31 @@ class Controls:
             raise PermissionError()
         return self._call(target=target,desired="append",text=text)
 
+    def point(self,id):
+        from .pointer import point_at
+        target=self.snapshot[id]
+        if not self.approve(f'Mover o ponteiro até este controle sem clicar? A passagem do mouse pode abrir menus.\n{self.win.title}\n{target["type"]} · {target["name"]}'):
+            raise PermissionError()
+        result=self._call(target=target,desired="locate")
+        point_at(self.win,result["screenX"],result["screenY"],self.cancel)
+        return {"nome":result["name"],"ponteiro_confirmado":True,"clique":False}
+
+    def available(self,name):
+        if not self.snapshot: return True
+        actions={row.get("action") for row in self.snapshot.values()}
+        if name=="append_text": return "append" in actions
+        if name=="change_control": return bool(actions.intersection(("toggle","select","scroll")))
+        return True
+
     def register(self,reg):
         reg.private=True
+        reg.available=self.available
         reg.observe="inspect_window"
         reg.add(Tool("inspect_window","Atualiza a observação da janela caso necessário. O estado inicial já foi lido.",{},self.inspect))
+        reg.add(Tool("locate_control","Localiza e confirma a posição de um controle observado, sem clicar nem mover o cursor. Use para indicar onde fica uma opção.",
+                     {"id":"ID textual do controle observado"},self.locate))
+        reg.add(Tool("point_control","Somente se pedirem mover fisicamente o mouse. Requer permissão. Não clica.",
+                     {"id":"ID textual do controle visível"},self.point),effect=True)
         reg.add(Tool("change_control","Muda um controle observado após autorização e verifica o resultado. Não repita se falhar.",
                      {"id":"ID textual retornado por inspect_window","desired":"toggle: On ou Off. select: True. scroll: up ou down."},self.change),effect=True)
 

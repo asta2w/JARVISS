@@ -109,6 +109,8 @@ def summarize(trace):
     out=sum(r["outputs"] for r in rows)
     return {"inputs":sum(r['inputs'] for r in rows),"outputs":out,
             "tokens_s":round(decoded*1000/dec,2) if dec else None,
+            "first_action_ms":next((r.get("elapsed_ms") for r in trace if r["event"]=="tool_end"
+                                    and r["ok"] and r["tool"]!="inspect_window"),None),
             "first_text_ms":next((r["elapsed_ms"] for r in trace if r["event"]=="first_delta"),None),
             "calls":len(rows),"prompt_ms":round(sum(r["prompt_ms"] for r in rows),2),
             "tools":[{"name":r["tool"],"ms":r.get("ms"),"ok":r["ok"]} for r in trace if r["event"]=="tool_end"]}
@@ -409,6 +411,9 @@ class Chat(Desktop):
             elapsed=round(1000*(time.monotonic()-self.started))
             self.metrics["total"].setText(f"{elapsed/1000:.2f} s")
             stats=summarize(e.get("trace",[]))
+            if stats["first_action_ms"] is not None:
+                stats["first_action_ms"]+=self.task_load
+                self.log(f"Primeira ferramenta após a leitura   ·   {stats['first_action_ms']/1000:.2f} s")
             if stats["first_text_ms"] is not None:
                 stats["first_text_ms"]+=self.task_load
             self.save_stats(dict(type="turn",model=self.model,status=e["status"],total_ms=elapsed,load_ms=self.task_load,**stats))

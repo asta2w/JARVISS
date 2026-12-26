@@ -50,7 +50,7 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }
 MINT="#83edd0"
 DIM="#9bafc7"
 CORAL="#ffaea4"
-LABELS={"attach_window":"Conectar janela","append_text":"Acrescentar texto","local_time":"Relógio","system_info":"Sistema","list_files":"Pasta local",
+LABELS={"point_control":"Apontar com o mouse","adapt_style":"Estilo de resposta","locate_control":"Localizar controle","attach_window":"Conectar janela","append_text":"Acrescentar texto","local_time":"Relógio","system_info":"Sistema","list_files":"Pasta local",
         "read_text":"Leitura de arquivo","search_memory":"Memória","remember":"Salvar memória",
         "search_research":"Pesquisa local","list_apps":"Aplicativos","activate_app":"Ativar aplicativo",
         "save_note":"Nova nota","inspect_window":"Ler janela","change_control":"Alterar controle"}
@@ -597,9 +597,9 @@ class Desktop(QWidget):
             return
         dialog=QDialog(self)
         dialog.setWindowTitle("Memória local")
-        dialog.resize(565,360)
+        dialog.resize(670,390)
         layout=QVBoxLayout(dialog)
-        layout.addWidget(QLabel("Memórias confirmadas • salvas só neste PC"))
+        layout.addWidget(QLabel("Preferências da conversa e memórias salvas neste PC"))
         entries=QListWidget()
         entries.setWordWrap(True)
         layout.addWidget(entries)
@@ -608,19 +608,36 @@ class Desktop(QWidget):
         with storage() as mem:
             rows=[]
             def refresh():
-                rows[:]=mem.export()
+                rows[:]=[{"kind":"temporary","text":f"{k} = {v}","axis":k,"active":True}
+                         for k,v in self.session.provisional.items()]+mem.export()
                 entries.clear()
                 for row in rows:
-                    entries.addItem(("" if row["active"] else "[anterior] ")+row["text"])
+                    prefix={"temporary":"[só nesta conversa] ","style":"[estilo salvo] "}.get(row["kind"],"")
+                    entries.addItem((prefix if row["active"] else "[anterior] ")+row["text"])
             def edit(action):
                 index=entries.currentRow()
                 if action!="new" and index<0:
                     return
                 old=None if action=="new" else rows[index]
-                if action=="delete":
+                if old and old["kind"]=="temporary":
+                    axis=old["axis"]
+                    if action=="pin":
+                        if not self.ask("Usar nas próximas conversas?\n"+old["text"]): return
+                        mem.save_style(axis,self.session.provisional[axis])
+                    elif action!="delete": return
+                    self.session.provisional.pop(axis)
+                elif action=="pin": return
+                elif action=="delete":
                     if not self.ask("Apagar o registro selecionado?"):
                         return
                     mem.forget(old["id"])
+                elif old and old["kind"]=="style" and old["active"]:
+                    from .memory import STYLE,style_pair
+                    axis,previous=style_pair(old["text"])
+                    choices=list(STYLE[axis])
+                    value,ok=QInputDialog.getItem(dialog,"Estilo salvo",axis,choices,choices.index(previous),False)
+                    if not ok: return
+                    mem.save_style(axis,value)
                 else:
                     if old and not old["active"]:
                         return
@@ -632,7 +649,7 @@ class Desktop(QWidget):
                 self.session.history.clear()
                 refresh()
             refresh()
-            for label,action in (("Adicionar","new"),("Corrigir","edit"),("Excluir","delete")):
+            for label,action in (("Adicionar","new"),("Corrigir","edit"),("Salvar estilo temporário","pin"),("Excluir","delete")):
                 actions.addWidget(button(label,lambda a=action:edit(a)))
             actions.addStretch()
             actions.addWidget(button("Fechar",dialog.accept))
