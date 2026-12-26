@@ -1,0 +1,14 @@
+# Instruções permanentes para Codex — JARVIS
+Fonte de verdade: Projeto JARVIS - Documento Mestre v0.3.docx, 23/12/2026.
+Projeto novo; não restaurar projetos apagados. Dados antigos são hipóteses, não resultados atuais.
+- Sem roteamento por palavras-chave para decidir intenção. LLM seleciona ferramentas por contratos tipados.
+- Sem persona rígida. Estilo emerge da interação e memórias autorizadas.
+- Um orquestrador, serviços especializados, interface de modelo substituível.
+- Local por padrão; sem telemetria, serviços externos ou upload de dados.
+- Sem execução arbitrária de shell pelo modelo, ampliação de privilégios ou alteração autônoma de permissões. Ferramentas por escopo, confirmação para efeitos externos/críticos, evidência antes de declarar sucesso.
+- Alterações de núcleo e skills: isolamento, teste, revisão, rollback. Dados pessoais nunca em Git.
+- Não escolher framework ou modelo por opinião: comparar A (OpenJarvis reduzido) e B (núcleo próprio) usando mesma suíte; C retirado por abandono dos projetos antigos.
+- Não instalar nada globalmente, terminar processos existentes, mexer em jogos, saves, mods ou dados do usuário para benchmark. Verificar espaço antes de baixar modelos.
+- Registrar build, parâmetros, hardware, p50/p95, sucesso real, falhas e resultados brutos. Não misturar teste simulado com inferência ou benchmark Windows.
+- Antes de editar: leia README, docs/STATUS.md e docs/BENCHMARK.md. Rode python -m unittest discover -s tests -v após mudanças.
+- Entregue incrementos pequenos, commit local e status honesto. Não avance para integração ampla até validar P0/P1.

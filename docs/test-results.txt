@@ -1,0 +1,21 @@
+test_absolute_path (test_core.CoreTests.test_absolute_path) ... ok
+test_app_off_default (test_core.CoreTests.test_app_off_default) ... ok
+test_budget (test_core.CoreTests.test_budget) ... ok
+test_cancel (test_core.CoreTests.test_cancel) ... ok
+test_complete_turns (test_core.CoreTests.test_complete_turns) ... ok
+test_extra_args (test_core.CoreTests.test_extra_args) ... ok
+test_invalid_call_id (test_core.CoreTests.test_invalid_call_id) ... ok
+test_memory_revision (test_core.CoreTests.test_memory_revision) ... ok
+test_missing_file (test_core.CoreTests.test_missing_file) ... ok
+test_no_cloud (test_core.CoreTests.test_no_cloud) ... ok
+test_read_chain (test_core.CoreTests.test_read_chain) ... ok
+test_symlink (test_core.CoreTests.test_symlink) ... ok
+test_traversal (test_core.CoreTests.test_traversal) ... ok
+test_unknown (test_core.CoreTests.test_unknown) ... ok
+test_wrong_args (test_core.CoreTests.test_wrong_args) ... ok
+test_loopback_contract (test_http.HTTPTests.test_loopback_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.520s
+
+OK
