@@ -1,0 +1,74 @@
+[
+  {
+    "input": "Que horas são agora?",
+    "output": "que horas são agora",
+    "tts_ms": 446,
+    "asr_ms": 1122,
+    "seconds": 2.449,
+    "words": 4,
+    "errors": 0
+  },
+  {
+    "input": "Abra o navegador.",
+    "output": "navegadores",
+    "tts_ms": 280,
+    "asr_ms": 1158,
+    "seconds": 2.384,
+    "words": 3,
+    "errors": 3
+  },
+  {
+    "input": "Mostre a minha agenda.",
+    "output": "mostra a minha agenda",
+    "tts_ms": 289,
+    "asr_ms": 1242,
+    "seconds": 2.625,
+    "words": 4,
+    "errors": 1
+  },
+  {
+    "input": "Quero ler as minhas notas.",
+    "output": "quero ler as minhas notas",
+    "tts_ms": 287,
+    "asr_ms": 969,
+    "seconds": 2.943,
+    "words": 5,
+    "errors": 0
+  },
+  {
+    "input": "Vamos conversar sobre o projeto.",
+    "output": "vamos conversar sobre o projeto",
+    "tts_ms": 296,
+    "asr_ms": 1114,
+    "seconds": 3.461,
+    "words": 5,
+    "errors": 0
+  },
+  {
+    "input": "Procure um arquivo na pasta.",
+    "output": "procure um arquivo na pasta",
+    "tts_ms": 285,
+    "asr_ms": 974,
+    "seconds": 3.138,
+    "words": 5,
+    "errors": 0
+  },
+  {
+    "input": "Ative as legendas.",
+    "output": "ative as legendas",
+    "tts_ms": 285,
+    "asr_ms": 1409,
+    "seconds": 2.455,
+    "words": 3,
+    "errors": 0
+  },
+  {
+    "input": "Quanto espaço eu tenho no computador?",
+    "output": "quanto espaço eu tenho computadores",
+    "tts_ms": 300,
+    "asr_ms": 1248,
+    "seconds": 3.824,
+    "words": 6,
+    "errors": 2
+  }
+]

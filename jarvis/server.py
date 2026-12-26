@@ -19,6 +19,11 @@ STATE = ROOT / "state"
 BUILD = "b13721"
 SHA = "a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50"
 MODEL = Path.home() / ".ollama" / "models" / "blobs" / ("sha256-" + SHA)
+WEIGHTS = {
+    "4B": (MODEL, 2648593216, "e56a899b1540860385465756dd308c84417410b94dbc1c380adffd20a921ca60", 675569120),
+    "2B": (MODEL.with_name("sha256-e8bf47d40c5ba68baf8f3e503ee36710da6e8641cb0a670a508cff5b3f0cfbf7"), 2012012448,
+           "5ddf560e34046fd958b2576324f2a9b57d70f297afe6526958d60a23f3bfc20b", 671372768)
+}
 PS = r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
 HIDDEN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
@@ -77,7 +82,8 @@ def job_handle(proc):
 
 
 class Server:
-    def __init__(self, ctx=8192, cache="f16"):
+    def __init__(self, ctx=8192, cache="f16", model="4B", vision=False):
+        self.model, self.vision = model, vision
         self.proc = self.job = self.engine = None
         self.ctx, self.cache = ctx, cache
 
@@ -89,11 +95,18 @@ class Server:
         binary = checked(ROOT / "runtime" / (BUILD + "-vulkan") / "llama-server.exe")
         if not binary.is_file():
             raise RuntimeError("Motor ausente. Execute python scripts/runtime.py")
-        if not checked(MODEL).is_file() or MODEL.stat().st_size != 2648593216:
-            raise RuntimeError("Qwen3.5 4B esperado não encontrado no Ollama. Nenhum download foi feito.")
+        model, size, sha, visual_size = WEIGHTS[self.model]
+        projector = model.with_name("sha256-" + sha)
+        if not checked(model).is_file() or model.stat().st_size != size:
+            raise RuntimeError("Qwen3.5 esperado não encontrado no Ollama. Nenhum download foi feito.")
         started = time.perf_counter()
         self.snapshot = resources()
         guard(self.snapshot)
+        if self.vision:
+            if not checked(projector).is_file() or projector.stat().st_size != visual_size:
+                raise RuntimeError("Projetor visual local ausente")
+            if self.snapshot["vram"] > 3*1024**3 or self.snapshot["ram"] < 6*1024**3:
+                raise RuntimeError("Sem margem para visão. Use a leitura de controles.")
         if cancel.is_set():
             raise InterruptedError()
         with socket.socket() as s:
@@ -102,10 +115,11 @@ class Server:
         key = secrets.token_hex(32)
         env = {k: v for k,v in os.environ.items() if not k.upper().startswith(("LLAMA_", "GGML_"))}
         env["LLAMA_API_KEY"] = key
-        args = [str(binary), "-m", str(MODEL), "--alias", "qwen-local", "--offline",
+        args = [str(binary), "-m", str(model), "--alias", "qwen-local", "--offline",
                 "--host", "127.0.0.1", "--port", str(port), "--no-webui", "--no-agent",
-                "--no-slots", "--no-mmproj", "--jinja", "--reasoning", "off", "-np", "1",
+                "--no-slots", "--jinja", "--reasoning", "off", "-np", "1",
                 "-ngl", "all", "-t", "6", "-c", str(self.ctx), "-ctk", self.cache, "-ctv", self.cache]
+        args += ["--mmproj",str(projector)] if self.vision else ["--no-mmproj"]
         try:
             self.proc = subprocess.Popen(args, cwd=binary.parent, env=env, creationflags=HIDDEN,
                                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

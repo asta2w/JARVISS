@@ -49,7 +49,8 @@ class LocalEngine:
             if response.status != 200:
                 raise RuntimeError(f"HTTP local {response.status}")
             if callback is not None:
-                return parse_stream(response, callback)
+                self.timings = {}
+                return parse_stream(response, callback, self.timings)
             choice = json.loads(response.read(4_000_000))["choices"][0]
             msg = choice["message"]
             if not isinstance(msg, dict) or msg.get("role") != "assistant" or choice.get("finish_reason") == "length":
@@ -60,7 +61,7 @@ class LocalEngine:
             conn.close()
 
 
-def parse_stream(response, callback):
+def parse_stream(response, callback, timings=None):
     content, calls, reason, size = [], {}, None, 0
     while True:
         line = response.readline(65537)
@@ -73,6 +74,8 @@ def parse_stream(response, callback):
         if data == b"[DONE]":
             break
         chunk = json.loads(data)
+        if timings is not None:
+            timings.update(chunk.get("timings") or {})
         if "error" in chunk:
             raise ValueError("Erro durante geração")
         if not chunk.get("choices"):

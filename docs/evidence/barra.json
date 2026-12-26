@@ -1,0 +1,201 @@
+[
+  {
+    "status": "answered",
+    "trace": [
+      {
+        "event": "inference_start",
+        "elapsed_ms": 0.006,
+        "step": 0
+      },
+      {
+        "event": "first_delta",
+        "elapsed_ms": 2271.341,
+        "step": 0
+      },
+      {
+        "event": "finished",
+        "elapsed_ms": 3684.199,
+        "status": "answered"
+      }
+    ]
+  },
+  {
+    "status": "answered",
+    "trace": [
+      {
+        "event": "inference_start",
+        "elapsed_ms": 0.032,
+        "step": 0
+      },
+      {
+        "event": "first_delta",
+        "elapsed_ms": 252.749,
+        "step": 0
+      },
+      {
+        "event": "finished",
+        "elapsed_ms": 454.952,
+        "status": "answered"
+      }
+    ]
+  },
+  {
+    "status": "answered",
+    "trace": [
+      {
+        "event": "inference_start",
+        "elapsed_ms": 0.028,
+        "step": 0
+      },
+      {
+        "event": "tool_start",
+        "elapsed_ms": 590.012,
+        "tool": "list_files"
+      },
+      {
+        "event": "tool_end",
+        "elapsed_ms": 592.639,
+        "tool": "list_files",
+        "ok": true,
+        "ms": 0.507
+      },
+      {
+        "event": "inference_start",
+        "elapsed_ms": 592.665,
+        "step": 1
+      },
+      {
+        "event": "tool_start",
+        "elapsed_ms": 1119.217,
+        "tool": "read_text"
+      },
+      {
+        "event": "tool_end",
+        "elapsed_ms": 1122.551,
+        "tool": "read_text",
+        "ok": true,
+        "ms": 1.16
+      },
+      {
+        "event": "inference_start",
+        "elapsed_ms": 1122.578,
+        "step": 2
+      },
+      {
+        "event": "first_delta",
+        "elapsed_ms": 1309.622,
+        "step": 2
+      },
+      {
+        "event": "finished",
+        "elapsed_ms": 1476.059,
+        "status": "answered"
+      }
+    ]
+  },
+  {
+    "status": "answered",
+    "trace": [
+      {
+        "event": "inference_start",
+        "elapsed_ms": 0.038,
+        "step": 0
+      },
+      {
+        "event": "tool_start",
+        "elapsed_ms": 845.5,
+        "tool": "search_research"
+      },
+      {
+        "event": "tool_end",
+        "elapsed_ms": 865.23,
+        "tool": "search_research",
+        "ok": true,
+        "ms": 17.667
+      },
+      {
+        "event": "inference_start",
+        "elapsed_ms": 865.263,
+        "step": 1
+      },
+      {
+        "event": "first_delta",
+        "elapsed_ms": 1167.169,
+        "step": 1
+      },
+      {
+        "event": "finished",
+        "elapsed_ms": 2109.391,
+        "status": "answered"
+      }
+    ]
+  },
+  {
+    "status": "answered",
+    "trace": [
+      {
+        "event": "inference_start",
+        "elapsed_ms": 0.045,
+        "step": 0
+      },
+      {
+        "event": "tool_start",
+        "elapsed_ms": 507.826,
+        "tool": "list_apps"
+      },
+      {
+        "event": "tool_end",
+        "elapsed_ms": 509.891,
+        "tool": "list_apps",
+        "ok": true,
+        "ms": 0.069
+      },
+      {
+        "event": "inference_start",
+        "elapsed_ms": 509.925,
+        "step": 1
+      },
+      {
+        "event": "first_delta",
+        "elapsed_ms": 653.518,
+        "step": 1
+      },
+      {
+        "event": "finished",
+        "elapsed_ms": 760.733,
+        "status": "answered"
+      }
+    ]
+  },
+  {
+    "status": "denied",
+    "trace": [
+      {
+        "event": "inference_start",
+        "elapsed_ms": 0.047,
+        "step": 0
+      },
+      {
+        "event": "tool_start",
+        "elapsed_ms": 639.778,
+        "tool": "save_note"
+      },
+      {
+        "event": "tool_end",
+        "elapsed_ms": 645.882,
+        "tool": "save_note",
+        "ok": false,
+        "ms": 3.964
+      },
+      {
+        "event": "finished",
+        "elapsed_ms": 645.897,
+        "status": "denied"
+      }
+    ]
+  },
+  {
+    "status": "cancelled",
+    "trace": []
+  }
+]

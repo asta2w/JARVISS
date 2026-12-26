@@ -1,5 +1,13 @@
-import sqlite3
 from datetime import datetime, timezone
+import sqlite3
+import re
+import unicodedata
+
+
+def terms(text):
+    normalized=unicodedata.normalize("NFKD",text.casefold())
+    folded="".join(char for char in normalized if not unicodedata.combining(char))
+    return set(re.findall(r"\w+",folded))
 
 class Memory:
     """Owner-confirmed records; no automatic promotion of model-generated claims."""
@@ -38,9 +46,9 @@ class Memory:
             return c.lastrowid
 
     def search(self, query):
-        words = set(query.casefold().split())
+        words = terms(query)
         rows = self.db.execute("SELECT id,kind,text,source,created FROM memories WHERE active=1").fetchall()
-        ranked = [(len(words & set(r[2].casefold().split())),r) for r in rows]
+        ranked = [(len(words & terms(r[2])),r) for r in rows]
         ranked.sort(key=lambda item:(item[0],item[1][0]),reverse=True)
         return [dict(zip(("id","kind","text","source","created"),r)) for score,r in ranked[:5] if score]
 

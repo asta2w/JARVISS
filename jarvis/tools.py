@@ -21,21 +21,37 @@ class Tool:
                           "required":list(self.fields),"additionalProperties":False}}}
 
 class Registry:
-    def __init__(self): self.entries = {}
-    def add(self, tool):
+    def __init__(self):
+        self.entries = {}
+        self.blocked = False
+        self.private = False
+        self.observe = None
+        self.effects = set()
+    def add(self, tool, *, effect=False):
         if tool.name in self.entries: raise ValueError("Ferramenta duplicada")
         self.entries[tool.name] = tool
+        if effect:
+            self.effects.add(tool.name)
     def specs(self): return [t.spec() for t in self.entries.values()]
     def invoke(self, name, args):
         start = time.perf_counter()
         try:
+            if self.blocked:
+                raise PermissionError("Permissão revogada")
             tool = self.entries[name]
             if not isinstance(args, dict) or set(args) != set(tool.fields) or any(not isinstance(x,str) or len(x)>2000 for x in args.values()):
                 raise ValueError("Argumentos inválidos")
             result = tool.run(**args)
+            if name in ("search_research","activate_app","list_apps","remember","save_note"):
+                self.private=True
             return {"ok":True,"evidence":result,"ms":round((time.perf_counter()-start)*1000,3)}
         except Exception as exc:
-            return {"ok":False,"error":"Arquivo inexistente" if isinstance(exc,FileNotFoundError) else type(exc).__name__,"ms":round((time.perf_counter()-start)*1000,3)}
+            if isinstance(exc, PermissionError):
+                self.blocked=True
+            message = {FileNotFoundError:"Arquivo inexistente",PermissionError:"Permissão negada. Pare.",
+                       RuntimeError:"Resultado não confirmado. Não repita.",
+                       KeyError:"Alvo ou ferramenta ausente",ValueError:"Argumentos ou caminho inválidos"}
+            return {"ok":False,"error":message.get(type(exc),type(exc).__name__),"ms":round((time.perf_counter()-start)*1000,3)}
 
 def system_info():
     import ctypes, shutil
@@ -73,11 +89,11 @@ def build_registry(workspace, memory, apps=None):
     r = Registry()
     r.add(Tool("local_time","Consulta a data e a hora local reais.",{},lambda:{"time":datetime.now().astimezone().isoformat()}))
     r.add(Tool("system_info","Consulta sistema, arquitetura, RAM livre e espaço do disco C.",{},system_info))
-    r.add(Tool("list_files","Lista arquivos em pasta do workspace autorizado.",{"path":"Caminho relativo; use . para raiz."},list_dir))
+    r.add(Tool("list_files","Descobre arquivos. Liste a raiz e use read_text para obter o conteúdo.",{"path":"Use . por padrão ou nome da subpasta."},list_dir))
     r.add(Tool("read_text","Lê texto local no workspace autorizado, até 8 KiB.",{"path":"Caminho relativo."},read_text))
     r.add(Tool("search_memory","Recupera memórias explícitas do proprietário.",{"query":"Termos para recuperar."},memory.search))
     if apps:
         from .panel import launch
         r.add(Tool("launch_app","Abre apenas o painel de teste do JARVIS e verifica a janela.",
-                   {"app":"Valor permitido: painel"},launch))
+                   {"app":"Valor permitido: painel"},launch),effect=True)
     return r

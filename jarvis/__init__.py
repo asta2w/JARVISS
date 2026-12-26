@@ -1,2 +1,2 @@
-"""JARVIS local: experimental core (prototype B)."""
-__version__ = "0.2.0"
+"""JARVIS Local para Windows."""
+__version__ = "0.3.0"
