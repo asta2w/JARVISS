@@ -1,0 +1,26 @@
+# Ponto de retomada · 26/12/2026
+
+Pasta C:\Users\Kaua\JARVIS. Leia AGENTS.md e docs/STATUS.md. A revisão 128fbd3 contém as mudanças após 0.4. O Git local não possui remoto configurado. O histórico está em work/resgate/*.bundle. Os ZIPs locais incluem dados privados. Nunca os publique.
+
+## O que mudou
+
+- Access.exe usa PrintWindow em processo limitado e percorre os filhos de documentos web. O agente recebe controles agrupados por tipo, ação e ID. O executor revalida a janela e o controle. A localização usa a posição relativa e dispensa cliques.
+- PyAutoGUI 0.9.54 fica em runtime/automation. Para reinstalar em pasta vazia use `python -m pip install --target runtime/automation --no-deps --no-build-isolation --require-hashes -r scripts/pointer.lock`. A ferramenta point_control exige permissão, verifica alvo e cursor e só aponta. A leitura do monitor e posição funcionou. O movimento real ainda requer ensaio em janela de teste.
+- A ferramenta adapt_style pode manter tom, detalhe e formato na sessão ou salvar mediante confirmação. O diálogo Memória permite revisar as preferências. Falta avaliar o uso espontâneo pelo Qwen em conversa real.
+- O diagnóstico registra tempo até a primeira ferramenta bem-sucedida após a leitura. A confirmação do usuário entra no tempo.
+
+## Evidências e próximos testes
+
+45 testes unitários, 44 aprovados e 1 ignorado. Em results/apps-1798318976086873400.jsonl, Qwen 3.5 4B com visão, carga de 14,75 s. Brave instalado com perfil descartável e página local, dois layouts. Acertou 2/2 mudanças com verificação dos quatro estados e 2/2 leituras da imagem. Ações confirmadas em 6,69 e 2,68 s, turnos em 8,50 e 3,61 s. A autorização automática do ensaio é exclusiva da opção esperada. Rodadas anteriores tiveram falhas. Amostra insuficiente para p95 ou equivalência ao Skydive.
+
+Discord real somente leitura. Acertou ambas as localizações na rodada sem visão. Na última rodada reconheceu o app por imagem e localizou Ajuda, mas a localização das preferências não passou no critério. Não persistir texto, títulos ou capturas do Discord. Nenhuma mensagem enviada.
+
+Para continuar, medir em mais layouts e reduzir a consulta locate_control redundante antes de change_control, preservando a revalidação. Testar preferências em sessões descartáveis. Compilar com `python scripts/build.py` e testar com `python -m benchmarks.executable`. O executável depende de runtime e dos pesos locais existentes no cache Ollama. Não baixar novamente.
+
+Referências consultadas
+
+- [Microsoft sobre PrintWindow](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-printwindow)
+- [UI Automation no Chromium](https://developer.chrome.com/blog/windows-uia-support)
+- [Acessibilidade no Electron](https://www.electronjs.org/docs/latest/tutorial/accessibility)
+- [Proteção do PyAutoGUI](https://pyautogui.readthedocs.io/en/latest/index.html)
+- [Regras do Discord](https://support.discord.com/hc/en-us/articles/115002192352-Automated-User-Accounts-Self-Bots)
