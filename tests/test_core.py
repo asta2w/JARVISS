@@ -16,7 +16,9 @@ class Scripted:
 
 class CoreTests(unittest.TestCase):
     def setUp(self):
-        self.tmp=tempfile.TemporaryDirectory()
+        folder=Path("state/tmp")
+        folder.mkdir(exist_ok=True,parents=True)
+        self.tmp=tempfile.TemporaryDirectory(dir=folder.absolute())
         self.root=Path(self.tmp.name)
         self.m=Memory(self.root/"memory.db")
         self.w=self.root/"workspace"; self.w.mkdir()

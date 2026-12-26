@@ -1,0 +1,149 @@
+"""Processo efêmero do projeto. O arquivo de pesos do Ollama é somente leitura."""
+import ctypes
+import http.client
+import json
+import os
+from pathlib import Path
+import secrets
+import shutil
+import socket
+import stat
+import subprocess
+import time
+from threading import Event
+
+from .engine import LocalEngine
+
+ROOT = Path(__file__).absolute().parents[1]
+STATE = ROOT / "state"
+BUILD = "b13721"
+SHA = "a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50"
+MODEL = Path.home() / ".ollama" / "models" / "blobs" / ("sha256-" + SHA)
+PS = r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
+HIDDEN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+
+def checked(path):
+    path = Path(path)
+    if not path.is_absolute() or path.drive.upper() != "C:" or ".." in path.parts:
+        raise ValueError("Caminho local inválido")
+    for parent in [*reversed(path.parents), path]:
+        try:
+            info = parent.lstat()
+        except FileNotFoundError:
+            break
+        if getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise ValueError("Link ou junção bloqueada")
+    return path
+
+
+def resources():
+    script = """
+    $ErrorActionPreference='Stop'
+    $used=(Get-CimInstance Win32_PerfFormattedData_GPUPerformanceCounters_GPUAdapterMemory | Measure-Object DedicatedUsage -Sum).Sum
+    if ($null -eq $used){throw 'GPU'}
+    $busy=@(Get-Process -Name 'llama-server','llama-bench','ollama','ollama_llama_server' -ErrorAction SilentlyContinue).Count
+    @{vram=[long]$used; ram=[long](Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory*1024; engines=$busy} | ConvertTo-Json -Compress
+    """
+    out = subprocess.check_output([PS, "-NoProfile", "-NonInteractive", "-Command", script],
+                                  creationflags=HIDDEN, timeout=12, stderr=subprocess.DEVNULL)
+    return dict(json.loads(out), disk=shutil.disk_usage(ROOT).free)
+
+
+def guard(s):
+    if s["engines"]:
+        raise RuntimeError("Outro motor de IA está aberto. Nada foi encerrado.")
+    if s["ram"] < 5 * 1024**3 or s["vram"] > 3.5 * 1024**3:
+        raise RuntimeError("Pouca margem de RAM ou VRAM. Tente novamente quando houver folga.")
+    if s["disk"] < 10 * 1024**3:
+        raise RuntimeError("Reserva do C abaixo de 10 GiB.")
+
+
+def job_handle(proc):
+    # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE. O handle pertence só ao processo pai.
+    from ctypes import wintypes as w
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.CreateJobObjectW.restype = w.HANDLE
+    job = w.HANDLE(kernel.CreateJobObjectW(None, None))
+    if not job:
+        raise ctypes.WinError(ctypes.get_last_error())
+    info = ctypes.create_string_buffer(144 if ctypes.sizeof(w.HANDLE) == 8 else 112)
+    ctypes.c_uint32.from_buffer(info, 16).value = 0x2000
+    if not kernel.SetInformationJobObject(job, 9, info, len(info)) or not kernel.AssignProcessToJobObject(job, w.HANDLE(int(proc._handle))):
+        error = ctypes.get_last_error()
+        kernel.CloseHandle(job)
+        raise ctypes.WinError(error)
+    return job
+
+
+class Server:
+    def __init__(self, ctx=8192, cache="f16"):
+        self.proc = self.job = self.engine = None
+        self.ctx, self.cache = ctx, cache
+
+    def start(self, cancel=None):
+        cancel = cancel or Event()
+        if self.proc and self.proc.poll() is None:
+            return self.engine
+        self.close()
+        binary = checked(ROOT / "runtime" / (BUILD + "-vulkan") / "llama-server.exe")
+        if not binary.is_file():
+            raise RuntimeError("Motor ausente. Execute python scripts/runtime.py")
+        if not checked(MODEL).is_file() or MODEL.stat().st_size != 2648593216:
+            raise RuntimeError("Qwen3.5 4B esperado não encontrado no Ollama. Nenhum download foi feito.")
+        started = time.perf_counter()
+        self.snapshot = resources()
+        guard(self.snapshot)
+        if cancel.is_set():
+            raise InterruptedError()
+        with socket.socket() as s:
+            s.bind(("127.0.0.1", 0))
+            port = s.getsockname()[1]
+        key = secrets.token_hex(32)
+        env = {k: v for k,v in os.environ.items() if not k.upper().startswith(("LLAMA_", "GGML_"))}
+        env["LLAMA_API_KEY"] = key
+        args = [str(binary), "-m", str(MODEL), "--alias", "qwen-local", "--offline",
+                "--host", "127.0.0.1", "--port", str(port), "--no-webui", "--no-agent",
+                "--no-slots", "--no-mmproj", "--jinja", "--reasoning", "off", "-np", "1",
+                "-ngl", "all", "-t", "6", "-c", str(self.ctx), "-ctk", self.cache, "-ctv", self.cache]
+        try:
+            self.proc = subprocess.Popen(args, cwd=binary.parent, env=env, creationflags=HIDDEN,
+                                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            self.job = job_handle(self.proc)
+            while time.perf_counter() - started < 90:
+                if self.proc.poll() is not None:
+                    raise RuntimeError(f"Motor local encerrou com código {self.proc.returncode}.")
+                if cancel.wait(.12):
+                    raise InterruptedError()
+                conn = http.client.HTTPConnection("127.0.0.1", port, timeout=.6)
+                try:
+                    conn.request("GET", "/v1/models", headers={"Authorization": "Bearer " + key})
+                    reply = conn.getresponse()
+                    if reply.status == 200 and any(x["id"] == "qwen-local" for x in json.loads(reply.read(65536))["data"]):
+                        self.engine = LocalEngine(f"http://127.0.0.1:{port}", "qwen-local", key=key)
+                        self.load_ms = round((time.perf_counter()-started)*1000)
+                        return self.engine
+                except (OSError, http.client.HTTPException):
+                    pass
+                finally:
+                    conn.close()
+            raise TimeoutError("Tempo esgotado ao carregar o Qwen.")
+        except BaseException:
+            self.close()
+            raise
+
+    def close(self):
+        if self.proc is not None:
+            if self.proc.poll() is None:
+                self.proc.terminate()
+            self.proc.wait(timeout=5)
+            self.proc = self.engine = None
+        if self.job:
+            ctypes.windll.kernel32.CloseHandle(self.job)
+            self.job = None
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        self.close()

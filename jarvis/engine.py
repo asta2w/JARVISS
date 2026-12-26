@@ -1,32 +1,101 @@
+import http.client
 import json
-import urllib.request
+import socket
+from threading import Event, Thread
+from time import monotonic
 from urllib.parse import urlsplit
-from typing import Protocol
 
-class Engine(Protocol):
-    def complete(self, messages: list, tools: list) -> dict: ...
-
-class NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        return None
 
 class LocalEngine:
-    def __init__(self, url="http://127.0.0.1:8080", model="local", timeout=60):
+    def __init__(self, url="http://127.0.0.1:8080", model="local", timeout=60, key=None):
         p = urlsplit(url)
-        if p.scheme != "http" or p.hostname not in ("127.0.0.1", "::1") or p.username or p.password or p.query or p.fragment or p.path not in ("", "/"):
+        if (p.scheme != "http" or p.hostname not in ("127.0.0.1", "::1") or p.username is not None
+                or p.password is not None or p.query or p.fragment or p.path not in ("", "/")):
             raise ValueError("Somente servidor HTTP loopback explícito.")
-        self.url = url.rstrip("/") + "/v1/chat/completions"
+        self.host, self.port, self.key = p.hostname, p.port or 80, key
         self.model, self.timeout = model, timeout
-        self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
 
     def complete(self, messages, tools):
-        body = dict(model=self.model, messages=messages, temperature=0, max_tokens=512, stream=False)
+        return self.request(messages, tools, Event(), None)
+
+    def stream(self, messages, tools, cancel, callback):
+        return self.request(messages, tools, cancel, callback)
+
+    def request(self, messages, tools, cancel, callback):
+        body = dict(model=self.model, messages=messages, temperature=0, max_tokens=512,
+                    stream=callback is not None, chat_template_kwargs={"enable_thinking":False})
         if tools:
             body.update(tools=tools, tool_choice="auto")
-        req = urllib.request.Request(self.url, data=json.dumps(body).encode(), headers={"Content-Type":"application/json"})
-        with self.opener.open(req, timeout=self.timeout) as response:
-            data = json.loads(response.read(4_000_000))
-        msg = data["choices"][0]["message"]
-        if not isinstance(msg, dict) or msg.get("role") != "assistant":
-            raise ValueError("Resposta do modelo inválida.")
-        return msg
+        headers = {"Content-Type":"application/json"}
+        if self.key:
+            headers["Authorization"] = "Bearer " + self.key
+        conn = http.client.HTTPConnection(self.host, self.port, timeout=self.timeout)
+        done = Event()
+        deadline = monotonic() + self.timeout
+        try:
+            conn.connect()
+            sock = conn.sock
+            def watch():
+                while not done.wait(.05):
+                    if cancel.is_set() or monotonic() > deadline:
+                        try:
+                            sock.shutdown(socket.SHUT_RDWR)
+                        except OSError:
+                            pass
+                        return
+            Thread(target=watch, daemon=True).start()
+            conn.request("POST", "/v1/chat/completions", json.dumps(body).encode(), headers)
+            response = conn.getresponse()
+            if response.status != 200:
+                raise RuntimeError(f"HTTP local {response.status}")
+            if callback is not None:
+                return parse_stream(response, callback)
+            choice = json.loads(response.read(4_000_000))["choices"][0]
+            msg = choice["message"]
+            if not isinstance(msg, dict) or msg.get("role") != "assistant" or choice.get("finish_reason") == "length":
+                raise ValueError("Resposta inválida ou truncada.")
+            return msg
+        finally:
+            done.set()
+            conn.close()
+
+
+def parse_stream(response, callback):
+    content, calls, reason, size = [], {}, None, 0
+    while True:
+        line = response.readline(65537)
+        size += len(line)
+        if not line or len(line)>65536 or size>4_000_000:
+            raise ValueError("Fluxo incompleto ou excessivo")
+        if not line.startswith(b"data:"):
+            continue
+        data = line[5:].strip()
+        if data == b"[DONE]":
+            break
+        chunk = json.loads(data)
+        if "error" in chunk:
+            raise ValueError("Erro durante geração")
+        if not chunk.get("choices"):
+            continue
+        choice = chunk["choices"][0]
+        reason = choice.get("finish_reason") or reason
+        part = choice.get("delta", {})
+        if part.get("role","assistant") != "assistant":
+            raise ValueError("Papel inválido")
+        if part.get("content"):
+            content.append(part["content"])
+            callback(part["content"])
+        for call in part.get("tool_calls", []):
+            idx = call["index"]
+            if type(idx) is not int or not 0 <= idx < 4:
+                raise ValueError("Índice de ferramenta inválido")
+            item = calls.setdefault(idx, {"id":"","type":"function","function":{"name":"","arguments":""}})
+            item["id"] += call.get("id") or ""
+            for key in ("arguments","name"):
+                item["function"][key] += call.get("function",{}).get(key) or ""
+    if reason not in ("stop","tool_calls") or (reason=="tool_calls" and not calls):
+        raise ValueError("Geração truncada ou inválida.")
+    result = {"role":"assistant","content":"".join(content)}
+    if calls:
+        result["tool_calls"] = [calls[k] for k in sorted(calls)]
+    return result

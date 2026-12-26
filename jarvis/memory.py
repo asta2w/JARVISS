@@ -9,7 +9,19 @@ class Memory:
             id INTEGER PRIMARY KEY, kind TEXT NOT NULL, text TEXT NOT NULL,
             source TEXT NOT NULL, created TEXT NOT NULL, supersedes INTEGER,
             active INTEGER NOT NULL DEFAULT 1)""")
+        self.db.execute("""CREATE TABLE IF NOT EXISTS tasks (
+            id TEXT PRIMARY KEY, status TEXT NOT NULL, updated TEXT NOT NULL)""")
         self.db.commit()
+
+    def task(self, ident, status):
+        with self.db:
+            self.db.execute("INSERT OR REPLACE INTO tasks VALUES (?,?,?)",
+                            (ident,status,datetime.now(timezone.utc).isoformat()))
+            self.db.execute("DELETE FROM tasks WHERE rowid NOT IN (SELECT rowid FROM tasks ORDER BY rowid DESC LIMIT 100)")
+
+    def recover(self):
+        with self.db:
+            return self.db.execute("UPDATE tasks SET status='interrupted' WHERE status IN ('running','executing')").rowcount
 
     def remember(self, kind, text, supersedes=None):
         if kind not in ("personal","semantic","episodic","procedural","reflective"):

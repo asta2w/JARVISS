@@ -1,9 +1,11 @@
 import json
 import platform
-import subprocess
+import stat
+import os
+from .server import checked
 import time
 from datetime import datetime
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from dataclasses import dataclass
 from typing import Callable
 
@@ -33,39 +35,49 @@ class Registry:
             result = tool.run(**args)
             return {"ok":True,"evidence":result,"ms":round((time.perf_counter()-start)*1000,3)}
         except Exception as exc:
-            return {"ok":False,"error":f"{type(exc).__name__}: {exc}","ms":round((time.perf_counter()-start)*1000,3)}
+            return {"ok":False,"error":"Arquivo inexistente" if isinstance(exc,FileNotFoundError) else type(exc).__name__,"ms":round((time.perf_counter()-start)*1000,3)}
+
+def system_info():
+    import ctypes, shutil
+    buf=(ctypes.c_ulonglong*8)()
+    buf[0]=64
+    if not ctypes.windll.kernel32.GlobalMemoryStatusEx(buf):
+        raise ctypes.WinError()
+    return {"os":platform.system(),"release":platform.release(),"arch":platform.machine(),
+            "ram_livre_GiB":round(buf[2]/2**30,2),"C_livre_GiB":round(shutil.disk_usage("C:/").free/2**30,2)}
+
 
 def build_registry(workspace, memory, apps=None):
-    root = Path(workspace).resolve()
+    root = checked(Path(workspace).absolute())
     def resolve(path):
-        if not path or Path(path).is_absolute() or ":" in path:
+        if not path or PureWindowsPath(path).anchor or ":" in path or "\x00" in path:
             raise ValueError("Use caminho relativo ao workspace")
-        p = (root / path).resolve()
-        if not p.is_relative_to(root): raise ValueError("Fora do workspace")
-        return p
+        for piece in PureWindowsPath(path).parts:
+            if piece == ".." or piece.endswith((" ", ".")) or os.path.isreserved(piece):
+                raise ValueError("Caminho inválido")
+        return checked(root / path)
     def read_text(path):
         p = resolve(path)
         if p.suffix.lower() not in (".txt",".md",".csv",".json"):
             raise ValueError("Formato não permitido")
+        info = p.lstat()
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+            raise ValueError("Exige arquivo regular sem outros links")
         with p.open("rb") as f: data = f.read(8193)
         if len(data)>8192: raise ValueError("Arquivo maior que 8 KiB")
         return {"path":path,"text":data.decode("utf-8"),"bytes":len(data)}
     def list_dir(path):
-        items = sorted(resolve(path).iterdir(),key=lambda p:p.name)
+        from itertools import islice
+        items = sorted(islice(resolve(path).iterdir(),101),key=lambda p:p.name)
         return {"path":path,"entries":[p.name for p in items[:100]],"truncated":len(items)>100}
     r = Registry()
     r.add(Tool("local_time","Consulta a data e a hora local reais.",{},lambda:{"time":datetime.now().astimezone().isoformat()}))
-    r.add(Tool("system_info","Consulta o sistema operacional e arquitetura.",{},lambda:{"os":platform.system(),"release":platform.release(),"arch":platform.machine()}))
+    r.add(Tool("system_info","Consulta sistema, arquitetura, RAM livre e espaço do disco C.",{},system_info))
     r.add(Tool("list_files","Lista arquivos em pasta do workspace autorizado.",{"path":"Caminho relativo; use . para raiz."},list_dir))
     r.add(Tool("read_text","Lê texto local no workspace autorizado, até 8 KiB.",{"path":"Caminho relativo."},read_text))
     r.add(Tool("search_memory","Recupera memórias explícitas do proprietário.",{"query":"Termos para recuperar."},memory.search))
     if apps:
-        approved = dict(apps)
-        def launch(app):
-            if platform.system()!="Windows": raise RuntimeError("Disponível apenas no Windows")
-            exe = Path(approved[app]).resolve(strict=True)
-            if exe.suffix.lower()!=".exe": raise ValueError("Executável inválido")
-            p = subprocess.Popen([str(exe)],shell=False)
-            return {"pid":p.pid,"app":app,"observed":"Processo solicitado ao sistema; janela não verificada."}
-        r.add(Tool("launch_app","Solicita abertura de aplicativo pré-autorizado; não verifica janela.",{"app":"Identificador exato: "+", ".join(approved)},launch))
+        from .panel import launch
+        r.add(Tool("launch_app","Abre apenas o painel de teste do JARVIS e verifica a janela.",
+                   {"app":"Valor permitido: painel"},launch))
     return r
