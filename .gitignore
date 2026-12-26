@@ -5,3 +5,5 @@ state/
 results/
 models/
 *.gguf
+runtime/
+*.log

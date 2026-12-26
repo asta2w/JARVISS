@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-12-26T13:52:42.4043715-03:00",
+  "cpu": [
+    {
+      "Name": "AMD Ryzen 5 5500                               ",
+      "NumberOfCores": 6,
+      "NumberOfLogicalProcessors": 12
+    }
+  ],
+  "gpu": [
+    {
+      "Name": "AMD Radeon RX 7600",
+      "DriverVersion": "32.0.32031.5009"
+    }
+  ],
+  "ram": [
+    {
+      "Capacity": 8589934592,
+      "Speed": 3200,
+      "ConfiguredClockSpeed": 3200
+    },
+    {
+      "Capacity": 8589934592,
+      "Speed": 3200,
+      "ConfiguredClockSpeed": 3200
+    }
+  ],
+  "os": {
+    "Caption": "Microsoft Windows 10 Pro",
+    "Version": "10.0.19045",
+    "BuildNumber": "19045",
+    "FreePhysicalMemory": 9235920,
+    "TotalVisibleMemorySize": 16645420
+  },
+  "disks": [
+    {
+      "DeviceID": "C:",
+      "Size": 499400589312,
+      "FreeSpace": 13893296128
+    }
+  ],
+  "model_processes": []
+}
