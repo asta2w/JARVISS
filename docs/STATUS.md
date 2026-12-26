@@ -1,4 +1,10 @@
-# JARVIS Local · v0.3.0 · 26/12/2026
+# JARVIS Local · 0.4.0 · 26/12/2026
+
+**Versão de testes integrada.** Abra JARVIS.exe ou execute python -m jarvis --chat. O modelo Qwen 4B é carregado ao abrir o chat. A barra anterior foi preservada. Dados do usuário e binários permanecem fora do Git.
+
+A evolução desta versão está em docs/ENSAIOS-04.md. Os testes exigem instâncias separadas dos editores. Não execute benchmarks com o chat ou outro modelo aberto. O teste de controle do Windows rejeita mudanças de janela e exige aprovação para escrever. A confirmação automática dos ensaios fica restrita a dados e janelas de teste. A aplicação normal não contém roteamento por nome de aplicativo.
+
+## Histórico da versão 0.3
 
 **Entrega utilizável. Projeto completo ainda parcial.** Inicie por Iniciar JARVIS.cmd. Confira o commit com git log -1 --oneline.
 

@@ -10,7 +10,7 @@ from pathlib import Path
 import subprocess
 import time
 import winreg
-from .server import checked, ROOT, PS, HIDDEN
+from .server import checked, BUNDLE, PS, HIDDEN
 from .tools import Tool
 
 USER = c.WinDLL("user32")
@@ -86,6 +86,37 @@ def windows(pid=None):
     return entries
 
 
+def shortcuts():
+    """MS-SHLLINK 2.5.4, somente blocos de destino nos acessórios comuns.
+    Não executa o atalho, não segue links e nunca reaproveita seus argumentos.
+    """
+    import struct
+    base=checked(Path("C:/ProgramData/Microsoft/Windows/Start Menu/Programs/Accessories"))
+    roots={"%windir%":Path("C:/Windows"),"%systemroot%":Path("C:/Windows"),
+           "%programfiles%":Path("C:/Program Files"),"%programfiles(x86)%":Path("C:/Program Files (x86)")}
+    marker=struct.pack("<II",0x314,0xa0000001)
+    for item in base.glob("*.lnk"):
+        try:
+            if checked(item).stat().st_size>65536:
+                continue
+            data=item.read_bytes()
+            start=data.find(marker)
+            if start<0 or data.count(marker)!=1 or start+0x314>len(data):
+                continue
+            raw=data[start+268:start+0x314].decode("utf-16-le").split("\0")[0]
+            prefix,_,rest=raw.partition("\\")
+            anchor=roots.get(prefix.casefold())
+            if anchor is None or not rest or Path(rest).anchor or ":" in rest:
+                continue
+            path=checked(anchor/rest)
+            if anchor.name=="Windows" and path.parent!=anchor/"System32":
+                continue
+            if path.suffix.lower()==".exe" and path.is_file() and path.stem.casefold()==item.stem.casefold():
+                yield item.stem.casefold(),str(path)
+        except (OSError,ValueError):
+            continue
+
+
 def applications():
     """Somente App Paths registrados em diretórios confiáveis. Sem resolução de atalhos."""
     roots=(Path("C:/Program Files"),Path("C:/Program Files (x86)"),Path.home()/"AppData/Local/Programs")
@@ -134,6 +165,8 @@ def applications():
                     continue
     except OSError:
         pass
+    for name,exe in shortcuts():
+        apps.setdefault(name,exe)
     return apps
 
 
@@ -141,6 +174,7 @@ class Apps:
     def __init__(self,approve,cancel):
         self.approve,self.cancel=approve,cancel
         self.items={}
+        self.attached=False
 
     def discover(self):
         self.items={}
@@ -152,8 +186,13 @@ class Apps:
             self.items.setdefault(name,(path,None))
         return [{"app":name,"aberto":bool(item[1])} for name,item in list(self.items.items())[:100]]
 
+    def lookup(self,app):
+        if not self.items:
+            self.discover()
+        return self.items[app.casefold()]
+
     def activate(self,app):
-        path,win=self.items[app.casefold()]
+        path,win=self.lookup(app)
         detail="Trazer janela para frente\n"+win.title if win else "Iniciar aplicativo sem argumentos\n"+path
         if not self.approve(detail) or self.cancel.is_set():
             raise PermissionError()
@@ -166,18 +205,38 @@ class Apps:
             time.sleep(.12)
             if USER.GetForegroundWindow()!=win.hwnd:
                 raise RuntimeError("Foco não confirmado")
-            return {"aplicativo":app,"em_foco":True}
+            return {"aplicativo":app,"em_foco":True,"leitura_e_edicao":"Use attach_window para observar antes de editar."}
         if applications().get(app.casefold())!=path:
             raise PermissionError()
         proc=subprocess.Popen([path],cwd=str(Path(path).parent),shell=False)
         for _ in range(32):
             if self.cancel.wait(.2):
                 raise InterruptedError()
-            if any(program(x.pid).casefold()==path.casefold() for x in windows(proc.pid)):
-                return {"aplicativo":app,"janela_visivel":True}
+            for opened in windows(proc.pid):
+                if program(opened.pid).casefold()==path.casefold():
+                    self.items[app.casefold()]=(path,opened)
+                    return {"aplicativo":app,"janela_visivel":True,"leitura_e_edicao":"Use attach_window para observar antes de editar."}
         raise RuntimeError("Janela não confirmada")
 
+    def attach(self,app):
+        path,win=self.lookup(app)
+        if win is None or self.attached:
+            raise ValueError("Primeiro encontre a janela aberta")
+        win.check()
+        if not self.approve(f"Ler o texto e os controles da janela para este pedido?\n{win.title}\n{path}\nAlterações exigem outra confirmação."):
+            raise PermissionError()
+        if self.cancel.is_set() or program(win.pid).casefold()!=path.casefold():
+            raise InterruptedError()
+        ui=Controls(win,self.approve,self.cancel)
+        info=ui.inspect()
+        ui.register(self.registry)
+        self.attached=True
+        return info
+
     def register(self,reg):
+        self.registry=reg
+        reg.add(Tool("attach_window","Para ler ou editar um aplicativo aberto, observe a janela. Primeiro use list_apps. Pede permissão por tarefa e disponibiliza ferramentas de controle.",
+                     {"app":"Identificador exato de aplicativo aberto"},self.attach),effect=True)
         reg.add(Tool("list_apps","Descobre aplicativos abertos e instalados no Windows, sem títulos. Use antes de ativar.",{},self.discover))
         reg.add(Tool("activate_app","Ativa ou inicia um aplicativo descoberto, com confirmação do usuário.",
                      {"app":"Nome exato obtido de list_apps"},self.activate),effect=True)
@@ -192,21 +251,35 @@ class Controls:
         self.win.check()
         if self.cancel.is_set():
             raise InterruptedError()
-        script=checked(ROOT/"scripts"/"controls.ps1").read_text(encoding="utf8")
+        worker=checked(BUNDLE/"runtime"/"Access.exe")
+        if worker.is_file():
+            cmd=[str(worker)]
+        else:
+            script=checked(BUNDLE/"scripts"/"controls.ps1").read_text(encoding="utf8")
+            cmd=[PS,"-NoProfile","-NonInteractive","-Command",script]
         body=json.dumps(dict(vars(self.win),**extra)).encode("ascii")+b"\n"
-        proc=subprocess.run([PS,"-NoProfile","-NonInteractive","-Command",script],input=body,
+        proc=subprocess.run(cmd,input=body,
                             stdout=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=HIDDEN,timeout=7)
         if proc.returncode:
             raise RuntimeError("Controle indisponível ou alterado")
-        self.win.check()
-        return json.loads(proc.stdout)
+        response=json.loads(proc.stdout)
+        if extra.get("desired")=="append" and response.get("verified"):
+            current=identify(self.win.hwnd)
+            if current.pid!=self.win.pid:
+                raise RuntimeError("Alvo mudou")
+            self.win=current
+        else:
+            self.win.check()
+        return response
 
     def inspect(self):
         self.snapshot={}
         data=self._call()
         self.snapshot={x["id"]:x for x in data["controls"]}
-        return {"janela":self.win.title,"limite":data["limited"],
-                "controles":[{k:v for k,v in x.items() if k!="runtime" and v} for x in data["controls"]]}
+        useful=[x for x in data["controls"] if x["type"] not in ("TitleBar","Window","MenuBar")]
+        useful.sort(key=lambda x:0 if x.get("action") or x["type"] in ("Edit","Document") else 1)
+        rows=[{k:v for k,v in x.items() if k!="runtime" and v} for x in useful[:26]]
+        return {"janela":self.win.title,"limite":data["limited"] or len(useful)>26,"controles":rows}
 
     def change(self,id,desired):
         target=self.snapshot[id]
@@ -220,9 +293,21 @@ class Controls:
             raise PermissionError()
         return self._call(target=target,desired=desired)
 
+    def append(self,id,text):
+        target=self.snapshot[id]
+        if target["action"]!="append" or not text.strip() or len(text)>800 or any(ord(ch)<32 and ch not in "\n\r\t" for ch in text):
+            raise ValueError("Texto ou campo inválido")
+        self.snapshot={}
+        if not self.approve(f'Acrescentar texto ao final do campo {id} • {target["name"]}\n{self.win.title}\n\n{text}'):
+            raise PermissionError()
+        return self._call(target=target,desired="append",text=text)
+
     def register(self,reg):
         reg.private=True
         reg.observe="inspect_window"
         reg.add(Tool("inspect_window","Atualiza a observação da janela caso necessário. O estado inicial já foi lido.",{},self.inspect))
         reg.add(Tool("change_control","Muda um controle observado após autorização e verifica o resultado. Não repita se falhar.",
                      {"id":"ID textual retornado por inspect_window","desired":"toggle: On ou Off. select: True. scroll: up ou down."},self.change),effect=True)
+
+        reg.add(Tool("append_text","Acrescenta uma linha ao final de um campo com action append. Copie literalmente o texto solicitado sem incluir delimitadores de citação nem adicionar explicações, pontuação ou quebras extras. Não envia nem salva.",
+                     {"id":"ID textual do campo editável","text":"Conteúdo a acrescentar, sem aspas extras"},self.append),effect=True)

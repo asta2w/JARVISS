@@ -21,9 +21,16 @@ class LocalEngine:
     def stream(self, messages, tools, cancel, callback):
         return self.request(messages, tools, cancel, callback)
 
-    def request(self, messages, tools, cancel, callback):
-        body = dict(model=self.model, messages=messages, temperature=0, max_tokens=512,
+    def prime(self,messages,tools,cancel):
+        # Uma geração descartável compila os kernels e aquece o prefixo do chat.
+        # Nenhuma ferramenta é executada nessa chamada.
+        return self.request(messages,tools,cancel,None,prime=True)
+
+    def request(self, messages, tools, cancel, callback, prime=False):
+        body = dict(model=self.model, messages=messages, temperature=0, max_tokens=1 if prime else 512,
                     stream=callback is not None, chat_template_kwargs={"enable_thinking":False})
+        if callback is not None:
+            body["stream_options"]={"include_usage":True}
         if tools:
             body.update(tools=tools, tool_choice="auto")
         headers = {"Content-Type":"application/json"}
@@ -52,6 +59,8 @@ class LocalEngine:
                 self.timings = {}
                 return parse_stream(response, callback, self.timings)
             choice = json.loads(response.read(4_000_000))["choices"][0]
+            if prime:
+                return None
             msg = choice["message"]
             if not isinstance(msg, dict) or msg.get("role") != "assistant" or choice.get("finish_reason") == "length":
                 raise ValueError("Resposta inválida ou truncada.")
@@ -76,6 +85,9 @@ def parse_stream(response, callback, timings=None):
         chunk = json.loads(data)
         if timings is not None:
             timings.update(chunk.get("timings") or {})
+            usage=chunk.get("usage") or {}
+            if usage:
+                timings.update({k:usage[k] for k in ("prompt_tokens","completion_tokens") if k in usage})
         if "error" in chunk:
             raise ValueError("Erro durante geração")
         if not chunk.get("choices"):

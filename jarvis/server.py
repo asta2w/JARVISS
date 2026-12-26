@@ -9,12 +9,14 @@ import shutil
 import socket
 import stat
 import subprocess
+import sys
 import time
 from threading import Event
 
 from .engine import LocalEngine
 
-ROOT = Path(__file__).absolute().parents[1]
+BUNDLE = Path(__file__).absolute().parents[1]
+ROOT = Path(sys.executable).parent if getattr(sys,"frozen",False) else BUNDLE
 STATE = ROOT / "state"
 BUILD = "b13721"
 SHA = "a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50"
@@ -84,6 +86,7 @@ def job_handle(proc):
 class Server:
     def __init__(self, ctx=8192, cache="f16", model="4B", vision=False):
         self.model, self.vision = model, vision
+        self.auto_vision = vision is None
         self.proc = self.job = self.engine = None
         self.ctx, self.cache = ctx, cache
 
@@ -102,6 +105,9 @@ class Server:
         started = time.perf_counter()
         self.snapshot = resources()
         guard(self.snapshot)
+        if self.auto_vision:
+            self.vision = (self.snapshot["vram"]<=3*1024**3 and self.snapshot["ram"]>=6*1024**3
+                           and checked(projector).is_file() and projector.stat().st_size==visual_size)
         if self.vision:
             if not checked(projector).is_file() or projector.stat().st_size != visual_size:
                 raise RuntimeError("Projetor visual local ausente")
@@ -117,7 +123,7 @@ class Server:
         env["LLAMA_API_KEY"] = key
         args = [str(binary), "-m", str(model), "--alias", "qwen-local", "--offline",
                 "--host", "127.0.0.1", "--port", str(port), "--no-webui", "--no-agent",
-                "--no-slots", "--jinja", "--reasoning", "off", "-np", "1",
+                "--no-slots", "--no-warmup", "--jinja", "--reasoning", "off", "-np", "1",
                 "-ngl", "all", "-t", "6", "-c", str(self.ctx), "-ctk", self.cache, "-ctv", self.cache]
         args += ["--mmproj",str(projector)] if self.vision else ["--no-mmproj"]
         try:

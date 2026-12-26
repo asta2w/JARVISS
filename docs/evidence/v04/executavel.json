@@ -1,0 +1,35 @@
+{
+  "sha256": "4ee26847cf398b7bd2718e242ca11dfbf3ab477e5b17b996cdc18074d9b98ac5",
+  "size": 47309127,
+  "window_ms": 1270,
+  "exit_code": 0,
+  "events": [
+    {
+      "at": "2026-12-26T17:31:25",
+      "type": "start",
+      "model": "4B",
+      "ms": 12979,
+      "vision": true
+    },
+    {
+      "at": "2026-12-26T17:31:27",
+      "type": "prime",
+      "ms": 2213
+    },
+    {
+      "at": "2026-12-26T17:31:28",
+      "type": "turn",
+      "model": "4B",
+      "status": "answered",
+      "total_ms": 1050,
+      "load_ms": 0,
+      "inputs": 1289,
+      "outputs": 12,
+      "tokens_s": 12.56,
+      "first_text_ms": 137.932,
+      "calls": 1,
+      "prompt_ms": 132.7,
+      "tools": []
+    }
+  ]
+}

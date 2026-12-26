@@ -48,6 +48,9 @@ class Registry:
         except Exception as exc:
             if isinstance(exc, PermissionError):
                 self.blocked=True
+            if isinstance(exc,KeyError) and name in ("activate_app","attach_window"):
+                return {"ok":False,"error":"Nenhum efeito. Consulte list_apps e use o identificador exato.",
+                        "precondition":True,"ms":round((time.perf_counter()-start)*1000,3)}
             message = {FileNotFoundError:"Arquivo inexistente",PermissionError:"Permissão negada. Pare.",
                        RuntimeError:"Resultado não confirmado. Não repita.",
                        KeyError:"Alvo ou ferramenta ausente",ValueError:"Argumentos ou caminho inválidos"}

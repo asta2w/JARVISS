@@ -50,7 +50,7 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }
 MINT="#83edd0"
 DIM="#9bafc7"
 CORAL="#ffaea4"
-LABELS={"local_time":"Relógio","system_info":"Sistema","list_files":"Pasta local",
+LABELS={"attach_window":"Conectar janela","append_text":"Acrescentar texto","local_time":"Relógio","system_info":"Sistema","list_files":"Pasta local",
         "read_text":"Leitura de arquivo","search_memory":"Memória","remember":"Salvar memória",
         "search_research":"Pesquisa local","list_apps":"Aplicativos","activate_app":"Ativar aplicativo",
         "save_note":"Nova nota","inspect_window":"Ler janela","change_control":"Alterar controle"}
@@ -60,8 +60,9 @@ def button(label,slot,tip="",kind=""):
     b=QPushButton(label)
     if kind:
         b.setObjectName(kind)
-        side=36 if kind=="icon" else 40
-        b.setFixedSize(side,side)
+        if kind in ("icon","accent","stop"):
+            side=36 if kind=="icon" else 40
+            b.setFixedSize(side,side)
     b.setToolTip(tip or label)
     b.setAccessibleName(tip or label)
     b.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -132,6 +133,16 @@ class Desktop(QWidget):
         self.model="4B"
         self.last_answer=""
         self.next_check=0
+        self.layout_ui()
+        self.clock=QTimer(self)
+        self.clock.timeout.connect(self.tick)
+        self.clock.start(120)
+        QShortcut(QKeySequence("Escape"),self,activated=self.stop)
+        if interrupted:
+            self.line("Sessão anterior interrompida. Nenhuma ação foi repetida.",CORAL)
+            self.expand(True)
+
+    def layout_ui(self):
         self.setMinimumWidth(505)
         self.setMaximumWidth(950)
         outer=QVBoxLayout(self)
@@ -190,14 +201,6 @@ class Desktop(QWidget):
         self.panel.hide()
         self.resize(655,70)
         self.position()
-        self.clock=QTimer(self)
-        self.clock.timeout.connect(self.tick)
-        self.clock.start(120)
-        QShortcut(QKeySequence("Escape"),self,activated=self.stop)
-        if interrupted:
-            self.line("Sessão anterior interrompida. Nenhuma ação foi repetida.",CORAL)
-            self.expand(True)
-
     def position(self):
         area=self.screen().availableGeometry()
         self.move(area.center().x()-self.width()//2,area.top()+22)
@@ -272,18 +275,32 @@ class Desktop(QWidget):
         self.state("Preparando o Qwen local…")
         def work():
             try:
-                if self.session.server.model!=self.model or self.session.server.vision:
+                if self.session.server.model!=self.model:
                     self.session.server.close()
-                    self.session.server=Server(model=self.model)
+                    self.session.server=Server(model=self.model,vision=None if self.session.auto_vision else False)
                 self.session.server.start(self.cancel)
+                self.queue.put({"event":"ready","ms":self.session.server.load_ms,"visual":bool(self.session.server.vision)})
+                if self.session.auto_vision and not self.pending and not self.cancel.is_set():
+                    self.queue.put({"event":"priming"})
+                    start=time.monotonic()
+                    try:
+                        self.session.prime(self.cancel)
+                        self.queue.put({"event":"primed","ms":round(1000*(time.monotonic()-start))})
+                    except Exception:
+                        if self.cancel.is_set():
+                            raise InterruptedError()
+                        self.queue.put({"event":"prime_failed"})
                 self.session.last=time.monotonic()
                 text="Modelo pronto"
             except InterruptedError:
                 text="Preparação cancelada"
             except Exception as err:
                 text=str(err)
-            self.queue.put({"event":"warm","text":text})
+            self.queue.put({"event":"warm","text":text,"ok":text=="Modelo pronto"})
         Thread(target=work,daemon=True).start()
+
+    def user_line(self,text):
+        self.line("Você   "+text,"#d3deef",True)
 
     def next_task(self):
         if not self.pending or self.busy or self.listening or self.paused or self.closing:
@@ -295,16 +312,16 @@ class Desktop(QWidget):
         self.busy=True
         self.clock.setInterval(30)
         self.cancel=Event()
-        self.line("Você   "+text,"#d3deef",True)
+        self.user_line(text)
         self.state("Analisando")
         self.started=time.monotonic()
         self.had_delta=False
         self.tool_name=""
         def work():
             try:
-                win,png=share or (None,None)
+                win,png,combined=share or (None,None,False)
                 result=self.session.run(text,self.queue.put,self.cancel,model=self.model,
-                                        window=win,png=png,approve=self.approve)
+                                        window=win,png=png,combined=combined,approve=self.approve)
             except Exception as exc:
                 result={"status":"error","answer":str(exc) or type(exc).__name__}
             self.queue.put({"event":"result",**result})
@@ -359,6 +376,9 @@ class Desktop(QWidget):
             self.voice.stop()
             self.audio.setText("Ler em voz alta")
 
+    def bot_line(self):
+        self.line("Jarvis   ",MINT,True)
+
     def handle(self,e):
         kind=e["event"]
         if kind=="warm":
@@ -390,7 +410,7 @@ class Desktop(QWidget):
         elif kind=="delta" and not self.cancel.is_set():
             if not self.had_delta:
                 self.had_delta=True
-                self.line("Jarvis   ",MINT,True)
+                self.bot_line()
                 self.reply_pos=self.output.textCursor().position()
                 self.state("Respondendo")
             self.append(e["text"])
@@ -511,35 +531,40 @@ class Desktop(QWidget):
         if not ok:
             return
         win=choices[labels.index(name)]
-        kind,ok=QInputDialog.getItem(self,"Acesso por um pedido","O que o JARVIS pode usar?",
-                                    ["Controles acessíveis • confirmar alterações","Uma imagem • somente leitura"],0,False)
+        kinds=["Controles e texto acessível • confirmar alterações","Uma imagem • somente leitura",
+               "Imagem e controles • confirmar alterações"]
+        kind,ok=QInputDialog.getItem(self,"Acesso por um pedido","O que o JARVIS pode usar?",kinds,0,False)
         if not ok:
             return
         png=None
+        combined=kind==kinds[2]
         self.expand()
         try:
-            if kind.startswith("Uma imagem"):
+            if kind!=kinds[0]:
                 png=win.png()
                 pix=QPixmap()
                 pix.loadFromData(png)
                 preview=QMessageBox(self)
-                preview.setWindowTitle("Compartilhar só esta imagem?")
+                preview.setWindowTitle("Imagem e controles" if combined else "Compartilhar só esta imagem?")
                 preview.setIconPixmap(pix.scaled(540,330,Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.SmoothTransformation))
                 preview.setText("Confira se há dados privados. A imagem será usada apenas no próximo pedido local.")
                 preview.setStandardButtons(QMessageBox.StandardButton.Ok|QMessageBox.StandardButton.Cancel)
                 preview.setDefaultButton(QMessageBox.StandardButton.Cancel)
                 if preview.exec()!=QMessageBox.StandardButton.Ok:
                     return
-            self.share=(win,png)
+            self.share=(win,png,combined)
             self.share_btn.setText("−")
-            self.state(("Imagem" if png else "Controles")+"   ·   "+win.title[:34])
+            self.state(("Imagem e controles" if combined else "Imagem" if png else "Controles")+"   ·   "+win.title[:34])
             self.entry.setFocus()
         except Exception as exc:
             self.line(str(exc),CORAL)
 
     def menu(self):
         menu=QMenu(self)
-        menu.addAction("Recolher" if self.panel.isVisible() else "Abrir conversa",lambda:self.expand(not self.panel.isVisible()))
+        if self.isWindow() and not self.windowFlags() & Qt.WindowType.FramelessWindowHint:
+            menu.addAction("Minimizar",self.showMinimized)
+        else:
+            menu.addAction("Recolher" if self.panel.isVisible() else "Abrir conversa",lambda:self.expand(not self.panel.isVisible()))
         menu.addAction("Preparar modelo agora",self.warm).setEnabled(not self.busy and not self.paused and not self.listening)
         menu.addAction("Memória pessoal",self.memory)
         menu.addAction("Limpar conversa e descarregar modelo",self.clear)

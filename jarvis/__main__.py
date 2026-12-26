@@ -15,6 +15,7 @@ def main():
     group.add_argument("--export-memory",action="store_true")
     group.add_argument("--once")
     group.add_argument("--gui", action="store_true")
+    group.add_argument("--chat", action="store_true")
     p.add_argument("--supersedes",type=int)
     p.add_argument("--panel",action="store_true",help="Permitir somente o painel do JARVIS nesta sessão CLI")
     a=p.parse_args()
@@ -36,6 +37,10 @@ def main():
             p.error("JARVIS já está em execução.")
         with storage() as mem:
             interrupted=mem.recover()
+        if a.chat:
+            from .chat import Chat
+            Chat(interrupted).run()
+            return
         if a.gui:
             from .desktop import Desktop
             Desktop(interrupted).run()

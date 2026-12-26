@@ -7,3 +7,6 @@ models/
 *.gguf
 runtime/
 *.log
+
+work/
+/JARVIS.exe

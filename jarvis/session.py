@@ -3,7 +3,7 @@ import time
 import uuid
 import base64
 from .server import checked, STATE, Server
-from .core import Agent
+from .core import Agent, CONTRACT
 from .memory import Memory
 from .tools import build_registry
 from .panel import shutdown
@@ -20,12 +20,21 @@ def storage():
 
 
 class Session:
-    def __init__(self):
-        self.server = Server()
+    def __init__(self, auto_vision=False):
+        self.auto_vision=auto_vision
+        self.server = Server(vision=None if auto_vision else False)
         self.history = []
         self.last = 0
 
-    def run(self, text, emit, cancel, panel=False, *, model="4B", window=None, png=None, approve=None):
+    def prime(self,cancel):
+        from .skills import install
+        folder=checked(STATE/"workspace")
+        folder.mkdir(exist_ok=True)
+        with storage() as mem:
+            reg=install(build_registry(folder,mem),folder,mem,lambda _:False,cancel)
+            self.server.engine.prime([{"role":"system","content":CONTRACT},{"role":"user","content":"Olá"}],reg.specs(),cancel)
+
+    def run(self, text, emit, cancel, panel=False, *, model="4B", window=None, png=None, combined=False, approve=None):
         ident = uuid.uuid4().hex
         with storage() as mem:
             mem.task(ident, "running")
@@ -33,12 +42,17 @@ class Session:
             try:
                 folder = checked(STATE/"workspace")
                 folder.mkdir(exist_ok=True)
-                if (model,bool(png)) != (self.server.model,self.server.vision):
+                if model!=self.server.model or (png and not self.server.vision and self.server.proc):
                     self.server.close()
-                    self.server=Server(model=model,vision=bool(png))
-                if self.server.proc is None:
+                    self.server=Server(model=model,vision=True if png else (None if self.auto_vision else False))
+                cold=self.server.proc is None or self.server.proc.poll() is not None
+                if cold:
+                    if png:
+                        self.server=Server(model=model,vision=True)
                     emit({"event":"loading"})
                 engine = self.server.start(cancel)
+                if cold:
+                    emit({"event":"ready","ms":self.server.load_ms,"visual":bool(self.server.vision)})
                 registry=build_registry(folder,mem,panel)
                 if window:
                     from .tools import Registry
@@ -46,10 +60,10 @@ class Session:
                 if approve is not None:
                     from .skills import install
                     install(registry,folder,mem,approve,cancel,window)
-                if png:
+                if png and not (window and combined):
                     from .tools import Registry
                     registry=Registry()  # Imagem avulsa é uma consulta somente leitura.
-                agent = Agent(engine, registry)
+                agent = Agent(engine, registry, max_steps=7 if approve else 5)
                 agent.history = self.history
                 def update(event):
                     if event["event"] == "tool_start":
@@ -65,7 +79,7 @@ class Session:
             finally:
                 mem.task(ident,status)
                 self.last = time.monotonic()
-                if status not in ("answered","denied") or png:
+                if status not in ("answered","denied","unconfirmed") or (png and not self.auto_vision):
                     self.server.close()
 
     def close(self):

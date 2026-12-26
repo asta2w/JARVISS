@@ -128,7 +128,7 @@ class Release(unittest.TestCase):
 
     def test_app_not_discovered(self):
         apps=Apps(lambda _:True,self.stop)
-        with self.assertRaises(KeyError):
+        with patch.object(apps,"discover",return_value=[]), self.assertRaises(KeyError):
             apps.activate("unknown")
 
     def test_no_unverified_window(self):

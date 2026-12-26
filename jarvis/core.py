@@ -63,6 +63,14 @@ class Agent:
                         if not cancel.is_set():
                             on_event({"event":"delta","text":piece})
                     msg=self.engine.stream(messages,self.registry.specs(),cancel,token)
+                    metrics=getattr(self.engine,"timings",None)
+                    if metrics:
+                        emit("usage",step=step,inputs=metrics.get("prompt_tokens",metrics.get("prompt_n",0)),
+                             outputs=metrics.get("completion_tokens",metrics.get("predicted_n",0)),
+                             decode_ms=round(metrics.get("predicted_ms",0),2),
+                             rate=metrics.get("predicted_per_second"),
+                             prompt_ms=round(metrics.get("prompt_ms",0),2),
+                             cached=metrics.get("cache_n",0),computed=metrics.get("prompt_n",0))
                 else:
                     msg=self.engine.complete(messages,self.registry.specs())
             except Exception as exc:
@@ -110,7 +118,7 @@ class Agent:
                     result={"ok":False,"error":"Argumentos JSON inválidos"}
                 emit("tool_end",tool=name if isinstance(name,str) and name in self.registry.entries else "invalid",ok=result["ok"],ms=result.get("ms"))
                 on_event({"event":"observation","result":result})
-                if not result["ok"] and isinstance(name,str) and name in self.registry.effects and not self.registry.blocked:
+                if not result["ok"] and not result.get("precondition") and isinstance(name,str) and name in self.registry.effects and not self.registry.blocked:
                     return finish("unconfirmed","Não foi possível confirmar o resultado. Confira o estado antes de repetir.")
                 if getattr(self.registry,"blocked",False):
                     return finish("denied","Permissão negada. A tarefa foi interrompida.")
