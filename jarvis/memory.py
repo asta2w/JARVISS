@@ -57,6 +57,8 @@ class Memory:
             id TEXT PRIMARY KEY, goal TEXT NOT NULL, status TEXT NOT NULL,
             steps TEXT NOT NULL, current_step INTEGER NOT NULL DEFAULT 0,
             created TEXT NOT NULL, updated TEXT NOT NULL)""")
+        from .consolidation import setup
+        setup(self.db)
         self.db.commit()
 
     def task(self, ident, status):
@@ -209,6 +211,7 @@ class Memory:
 
     def forget(self, ident):
         with self.db:
+            self.db.execute("DELETE FROM memory_reviews WHERE left_id=? OR right_id=? OR merged_id=?",(ident,)*3)
             count = self.db.execute("DELETE FROM memories WHERE id=?",(ident,)).rowcount
             if self.index is not None:
                 self.index.clear()

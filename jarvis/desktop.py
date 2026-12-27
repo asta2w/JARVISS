@@ -597,7 +597,7 @@ class Desktop(QWidget):
             return
         dialog=QDialog(self)
         dialog.setWindowTitle("Memória local")
-        dialog.resize(670,390)
+        dialog.resize(770,430)
         layout=QVBoxLayout(dialog)
         layout.addWidget(QLabel("Preferências da conversa e memórias salvas neste PC"))
         entries=QListWidget()
@@ -651,6 +651,11 @@ class Desktop(QWidget):
             refresh()
             for label,action in (("Adicionar","new"),("Corrigir","edit"),("Salvar estilo temporário","pin"),("Excluir","delete")):
                 actions.addWidget(button(label,lambda a=action:edit(a)))
+            def reconcile():
+                from .review import review_memories
+                review_memories(self,mem)
+                refresh()
+            actions.addWidget(button("Revisar pares",reconcile))
             actions.addStretch()
             actions.addWidget(button("Fechar",dialog.accept))
             dialog.exec()
