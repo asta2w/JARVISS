@@ -1,5 +1,7 @@
 # Roadmap cognitivo — 26/12/2026
 
+[Proposta de arquitetura integrada](ARQUITETURA-COGNITIVA.md) · [Pesquisa técnica](PESQUISA-COGNITIVA.md) · [Experimentos e migração](EXPERIMENTOS-COGNITIVOS.md). Auditoria da versão 0.10.0, sem mudança no aplicativo.
+
 Meta: assistente local que planeja, percebe, age, verifica, aprende com revisao e se adapta sem substituir a base existente. Hardware-alvo: Ryzen 5 5500, RX 7600 8 GB, 16 GB RAM.
 
 | Ordem | Avanco | Estado | Criterio de entrega |

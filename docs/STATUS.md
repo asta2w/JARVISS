@@ -1,5 +1,7 @@
 # JARVIS Local · 0.10
 
+[Proposta de arquitetura integrada](ARQUITETURA-COGNITIVA.md) · [Pesquisa técnica](PESQUISA-COGNITIVA.md) · [Experimentos e migração](EXPERIMENTOS-COGNITIVOS.md). Auditoria da versão 0.10.0, sem mudança no aplicativo.
+
 [Conversa sem atalhos e diagnóstico local](CONVERSA-010.md). Ativação com áudio sintético e teste do Qwen 2B na CPU. Falta validar o microfone físico e o desempenho em uso prolongado.
 
 # JARVIS Local · 0.9
