@@ -1,11 +1,11 @@
-"""Áudio mono PCM16 a 16 kHz. Buffer em RAM só após clique, sem envio automático."""
+"""Áudio PCM16 mono local. O modo de conversa é habilitado pelo usuário."""
 import ctypes as c
 import json
 import time
 from .server import ROOT, checked
 
 
-def recognize(pcm):
+def load_model():
     base = checked(ROOT/"runtime"/"voice")
     lib = c.CDLL(str(checked(base/"vosk"/"libvosk.dll")))
     ptr, char = c.c_void_p, c.c_char_p
@@ -22,21 +22,58 @@ def recognize(pcm):
     model = lib.vosk_model_new(str(checked(base/"vosk-model-small-pt-0.3")).encode())
     if not model:
         raise RuntimeError("Modelo de ditado indisponível")
-    try:
-        rec = lib.vosk_recognizer_new(model, 16000)
-        if not rec:
-            raise RuntimeError("Falha no reconhecedor")
+    return lib,model
+
+
+class Recognizer:
+    def __init__(self):
+        self.model=None
+
+    def decode(self,pcm):
+        if not self.model: self.lib,self.model=load_model()
+        lib=self.lib
+        rec=lib.vosk_recognizer_new(self.model,16000)
+        if not rec: raise RuntimeError("Falha no reconhecedor")
         try:
-            if lib.vosk_recognizer_accept_waveform(rec,pcm,len(pcm)) < 0:
+            if lib.vosk_recognizer_accept_waveform(rec,pcm,len(pcm))<0:
                 raise RuntimeError("Falha no áudio")
             return json.loads(lib.vosk_recognizer_final_result(rec))["text"]
         finally:
             lib.vosk_recognizer_free(rec)
-    finally:
-        lib.vosk_model_free(model)
+
+    def close(self):
+        if self.model:
+            self.lib.vosk_model_free(self.model)
+            self.model=None
 
 
-def record(stop, seconds=8):
+def recognize(pcm):
+    recognizer=Recognizer()
+    try: return recognizer.decode(pcm)
+    finally: recognizer.close()
+
+
+class Silence:
+    """Blocos de 100 ms. Descarta ruído curto e encerra após 800 ms de pausa."""
+    def __init__(self):
+        self.voiced=self.quiet=0
+        self.noise=100
+
+    def feed(self,pcm):
+        samples=memoryview(pcm).cast("h")
+        if not samples: return False
+        rms=(sum(v*v for v in samples)/len(samples))**.5
+        if rms>max(270,self.noise*2.5):
+            self.voiced+=1
+            self.quiet=0
+        else:
+            self.noise=.9*self.noise+.1*rms
+            self.quiet+=1
+            if self.voiced<3 and self.quiet>=3: self.voiced=0
+        return self.voiced>=3 and self.quiet>=8
+
+
+def record(stop, seconds=8, automatic=False):
     import struct
     from ctypes import wintypes as w
     class Header(c.Structure):
@@ -46,24 +83,30 @@ def record(stop, seconds=8):
     wave = c.WinDLL("winmm")
     handle = w.HANDLE()
     fmt = c.create_string_buffer(struct.pack("<HHIIHHH",1,1,16000,32000,2,16,0))
-    raw = c.create_string_buffer(32000*seconds)
-    header = Header(c.addressof(raw),len(raw))
+    raw=c.create_string_buffer(32000*seconds)
+    length=3200
+    blocks=[Header(c.addressof(raw)+offset,length) for offset in range(0,len(raw),length)]
+    prepared=[]
+    silence=Silence()
     def check(code):
-        if code:
-            raise RuntimeError(f"Microfone indisponível ({code})")
+        if code: raise RuntimeError(f"Microfone indisponível ({code})")
     check(wave.waveInOpen(c.byref(handle),-1,fmt,0,0,0))
-    args = handle,c.byref(header),c.sizeof(header)
     try:
-        check(wave.waveInPrepareHeader(*args))
-        try:
+        for header in blocks:
+            args=handle,c.byref(header),c.sizeof(header)
+            check(wave.waveInPrepareHeader(*args))
+            prepared.append(header)
             check(wave.waveInAddBuffer(*args))
-            check(wave.waveInStart(handle))
-            end = time.monotonic()+seconds
-            while not header.flags & 1 and time.monotonic()<end and not stop.wait(.04):
+        check(wave.waveInStart(handle))
+        end=time.monotonic()+seconds
+        for header in blocks:
+            while not header.flags & 1 and time.monotonic()<end and not stop.wait(.025):
                 pass
-        finally:
-            wave.waveInReset(handle)
-            wave.waveInUnprepareHeader(*args)
+            if stop.is_set() or time.monotonic()>=end: break
+            if automatic and silence.feed(c.string_at(header.data,header.recorded)): break
     finally:
+        wave.waveInReset(handle)
+        for header in prepared:
+            wave.waveInUnprepareHeader(handle,c.byref(header),c.sizeof(header))
         wave.waveInClose(handle)
-    return raw.raw[:header.recorded]
+    return b"".join(c.string_at(h.data,h.recorded) for h in prepared if h.recorded)

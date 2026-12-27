@@ -7,7 +7,9 @@ $ErrorActionPreference="Stop"
 Add-Type -AssemblyName System.Speech
 $s=New-Object System.Speech.Synthesis.SpeechSynthesizer
 try {
-    $s.SelectVoice("Microsoft Maria Desktop")
+    $v=$s.GetInstalledVoices() | Where-Object { $_.Enabled -and $_.VoiceInfo.Culture.Name -eq "pt-BR" } | Select-Object -First 1
+    if(!$v){throw "Voz pt-BR ausente"}
+    $s.SelectVoice($v.VoiceInfo.Name)
     $text=(New-Object IO.StreamReader([Console]::OpenStandardInput(),[Text.Encoding]::UTF8)).ReadToEnd()
     $s.Speak($text)
 } finally { $s.Dispose() }
@@ -45,5 +47,9 @@ class Voice:
         if test:
             out,_ = self.proc.communicate(data, timeout=10)
             return out
-        self.proc.stdin.write(data)
-        self.proc.stdin.close()
+        try:
+            self.proc.stdin.write(data)
+            self.proc.stdin.close()
+        except BrokenPipeError:
+            self.stop()
+            raise RuntimeError("Voz pt-BR indisponível")

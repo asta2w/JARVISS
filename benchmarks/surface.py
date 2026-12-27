@@ -11,6 +11,8 @@ layout.addWidget(QLabel("Preferências da maquete"))
 names=["Exibir grade","Mostrar legendas","Sincronizar relógio"]
 if "reverse" in sys.argv:
     names.reverse()
+    from PySide6.QtCore import Qt
+    win.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
 if "dynamic" in sys.argv:
     from pathlib import Path
     from PySide6.QtCore import Qt

@@ -1,0 +1,108 @@
+from unittest.mock import patch,Mock
+import unittest
+from threading import Event
+from PySide6.QtCore import Qt
+from jarvis.companion import Companion
+from jarvis.perception import attach_sight,Sight
+from jarvis.listen import Silence
+from jarvis.tools import Registry
+from jarvis.core import Agent
+from jarvis.windows import Window
+
+
+class Perception(unittest.TestCase):
+    def test_gate(self):
+        gate=Silence()
+        quiet=bytes(3200)
+        speech=b"\x22\x08"*1600
+        self.assertFalse(any(gate.feed(quiet) for i in range(12)))
+        self.assertFalse(any(gate.feed(speech) for i in range(4)))
+        self.assertFalse(any(gate.feed(quiet) for i in range(7)))
+        self.assertTrue(gate.feed(quiet))
+
+    def test_scope(self):
+        win=Window(11,22,"teste")
+        sight=Sight(win,Event(),focus=lambda:(11,77))
+        with patch.object(Window,"check"),patch.object(sight.ui,"inspect") as read:
+            with self.assertRaises(PermissionError): sight.read()
+            read.assert_not_called()
+
+    def test_stop(self):
+        stop=Event()
+        stop.set()
+        sight=Sight(None,stop)
+        with self.assertRaises(InterruptedError): sight.changes()
+
+    def test_change(self):
+        s=Sight(None,Mock())
+        s.cancel.wait.return_value=False
+        s.read=Mock(side_effect=["a","a","b"])
+        self.assertEqual(s.changes()["agora"],"b")
+
+    def test_no_passive_capture(self):
+        reg=Registry()
+        reg.compact=True
+        attach_sight(reg,None,Event())
+        engine=Mock(spec=["complete"])
+        engine.complete.return_value={"role":"assistant","content":"Olá"}
+        with patch.object(Sight,"read") as read:
+            Agent(engine,reg).run("Olá")
+            read.assert_not_called()
+        self.assertEqual(len(reg.specs()),1)
+
+    def test_no_window_content_in_history(self):
+        reg=Registry()
+        attach_sight(reg,None,Event())
+        engine=Mock(spec=["complete"])
+        engine.complete.side_effect=[dict(role="assistant",content="",tool_calls=[
+            dict(type="function",id="t",function=dict(name="observe_screen",arguments='{"mode":"ocr"}'))]),
+            dict(role="assistant",content="teste privado")]
+        agent=Agent(engine,reg)
+        with patch.object(Sight,"read",return_value={"ocr":"teste privado"}):
+            result=agent.run("Veja")
+        self.assertEqual(result["status"],"answered")
+        self.assertNotIn("privado",str(result["trace"]))
+        self.assertFalse(agent.history)
+
+
+class Bar(unittest.TestCase):
+    def setUp(self):
+        d=self.bar=Companion(auto=False)
+        d.setAttribute(Qt.WidgetAttribute.WA_DontShowOnScreen)
+        d.show()
+        d.app.processEvents()
+        self.addCleanup(d.close)
+
+    def test_default(self):
+        self.assertFalse(self.bar.listening)
+        self.assertTrue(self.bar.panel.isHidden())
+        self.assertTrue(self.bar.session.perception)
+        self.bar.toggle_sight()
+        self.assertFalse(self.bar.session.perception)
+
+    def test_turn(self):
+        d=self.bar
+        d.conversation=d.listening=True
+        with patch.object(d,"submit") as send:
+            d.handle({"event":"transcript","text":"Olá"})
+            send.assert_called_once()
+        self.assertEqual(d.entry.text(),"Olá")
+        d.stop()
+        self.assertFalse(d.conversation)
+
+    def test_continue_after_voice(self):
+        d=self.bar
+        d.conversation=True
+        d.voice.proc=Mock(returncode=0)
+        d.voice.proc.poll.return_value=0
+        with patch("jarvis.desktop.Desktop.listen") as listen:
+            d.tick()
+            listen.assert_called_once()
+            d.stop()
+            d.tick()
+            listen.assert_called_once()
+
+    def test_silence(self):
+        self.bar.listening=self.bar.conversation=True
+        self.bar.handle({"event":"transcript","text":""})
+        self.assertFalse(self.bar.conversation)

@@ -14,7 +14,7 @@ def run():
     if any(Path(program(x.pid))==exe for x in windows()):
         raise RuntimeError("Já aberto")
     start=time.monotonic()
-    p=subprocess.Popen([str(exe)],cwd=ROOT,creationflags=HIDDEN)
+    p=subprocess.Popen([str(exe),"--chat"],cwd=ROOT,creationflags=HIDDEN)
     target=None
     submitted=False
     try:

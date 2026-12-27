@@ -129,7 +129,7 @@ class Agent:
                     return finish("invalid","Modelo não forneceu resposta.")
                 if not image and not getattr(self.registry,"private",False):
                     self.history.append(turn)
-                elif not image and not observe:
+                elif not image and not observe and not getattr(self.registry,"saw_screen",False):
                     self.history.append([turn[0],msg])
                 return finish("answered",content)
             ids=set()

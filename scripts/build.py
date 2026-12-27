@@ -28,7 +28,7 @@ subprocess.run([str(fx/"csc.exe"),"/nologo","/target:exe","/platform:x64","/opti
 args=[sys.executable,"-m","PyInstaller","--noconfirm","--log-level","WARN","--onefile","--windowed",
       "--name","JARVIS","--icon",str(work/"jarvis.ico"),"--specpath",str(work),"--distpath",str(work/"bin"),
       "--workpath",str(work/"obj"),"--runtime-tmpdir",str(root/"state"/"tmp"),
-      "--add-data",str(root/"scripts"/"controls.ps1")+";scripts","--exclude-module","tkinter",
+      "--add-data",str(root/"scripts"/"ocr.ps1")+";scripts","--add-data",str(root/"scripts"/"controls.ps1")+";scripts","--exclude-module","tkinter",
       "--exclude-module","numpy","--exclude-module","matplotlib","--exclude-module","scipy","--exclude-module","torch"]
 if (root/"runtime"/"Access.exe").exists():
     args.extend(["--add-binary",str(root/"runtime"/"Access.exe")+";runtime"])
@@ -48,7 +48,16 @@ if output.exists() and not (work/"previous.sha256").exists():
 import hashlib
 if output.exists() and hashlib.sha256(output.read_bytes()).hexdigest()!=(work/"previous.sha256").read_text():
     raise SystemExit("Executável modificado fora do build.")
-(work/"bin"/"JARVIS.exe").replace(output)
+checksum=work/"previous.sha256"
+try:
+    (work/"bin"/"JARVIS.exe").replace(output)
+except PermissionError:
+    from jarvis import __version__
+    output=root/f"JARVIS-{__version__}.exe"
+    checksum=work/f"{__version__}.sha256"
+    if output.exists() and (not checksum.exists() or hashlib.sha256(output.read_bytes()).hexdigest()!=checksum.read_text()):
+        raise SystemExit("Destino alternativo não reconhecido")
+    (work/"bin"/"JARVIS.exe").replace(output)
 digest=hashlib.sha256(output.read_bytes()).hexdigest()
-(work/"previous.sha256").write_text(digest)
+checksum.write_text(digest)
 print(output.name,output.stat().st_size,digest)

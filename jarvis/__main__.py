@@ -34,6 +34,10 @@ def main():
         try:
             msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
         except OSError:
+            if a.gui or a.chat:
+                import ctypes
+                ctypes.windll.user32.MessageBoxW(None,"Já há uma sessão do JARVIS em execução. Encerre a sessão anterior para abrir esta versão.","JARVIS",64)
+                return
             p.error("JARVIS já está em execução.")
         with storage() as mem:
             interrupted=mem.recover()
@@ -42,8 +46,8 @@ def main():
             Chat(interrupted).run()
             return
         if a.gui:
-            from .desktop import Desktop
-            Desktop(interrupted).run()
+            from .companion import Companion
+            Companion(interrupted).run()
             return
         if interrupted:
             print("Sessão anterior interrompida. Nenhuma ação será repetida.")

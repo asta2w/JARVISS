@@ -52,7 +52,7 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }
 MINT="#83edd0"
 DIM="#9bafc7"
 CORAL="#ffaea4"
-LABELS={"start_plan":"Criar plano","revise_plan":"Revisar plano","update_plan":"Registrar progresso","get_plan":"Consultar plano","point_control":"Apontar com o mouse","adapt_style":"Estilo de resposta","locate_control":"Localizar controle","attach_window":"Conectar janela","append_text":"Acrescentar texto","local_time":"Relógio","system_info":"Sistema","list_files":"Pasta local",
+LABELS={"observe_screen":"Lendo janela","start_plan":"Criar plano","revise_plan":"Revisar plano","update_plan":"Registrar progresso","get_plan":"Consultar plano","point_control":"Apontar com o mouse","adapt_style":"Estilo de resposta","locate_control":"Localizar controle","attach_window":"Conectar janela","append_text":"Acrescentar texto","local_time":"Relógio","system_info":"Sistema","list_files":"Pasta local",
         "read_text":"Leitura de arquivo","search_memory":"Memória","remember":"Salvar memória",
         "search_research":"Pesquisa local","list_apps":"Aplicativos","activate_app":"Ativar aplicativo",
         "save_note":"Nova nota","inspect_window":"Ler janela","change_control":"Alterar controle"}
@@ -131,6 +131,9 @@ class Desktop(QWidget):
         self.micstop=Event()
         self.busy=self.listening=self.paused=self.closing=self.speak=False
         self.current=None
+        self.conversation=False
+        self.recognizer=None
+        self.foreground_pair=None
         self.share=None
         self.last_answer=""
         self.next_check=0
@@ -258,7 +261,11 @@ class Desktop(QWidget):
             self.state("Fila cheia")
             return
         self.entry.clear()
-        self.pending.append((text,self.share))
+        target=None
+        if self.session.perception and not self.share:
+            from .perception import foreground,pin
+            target=pin(foreground() or self.foreground_pair)
+        self.pending.append((text,self.share,target))
         self.share=None
         self.share_btn.setText("＋")
         if self.busy:
@@ -305,7 +312,7 @@ class Desktop(QWidget):
             return
         self.voice.stop()
         self.audio.setText("Ler em voz alta")
-        text,share=self.pending.popleft()
+        text,share,*scope=self.pending.popleft()
         self.current=text
         self.busy=True
         self.clock.setInterval(30)
@@ -319,7 +326,7 @@ class Desktop(QWidget):
             try:
                 win,png,combined=share or (None,None,False)
                 result=self.session.run(text,self.queue.put,self.cancel,
-                                        window=win,png=png,combined=combined,approve=self.approve)
+                                        window=win,png=png,combined=combined,approve=self.approve,target=scope[0] if scope else None)
             except Exception as exc:
                 result={"status":"error","answer":str(exc) or type(exc).__name__}
             self.queue.put({"event":"result",**result})
@@ -440,15 +447,17 @@ class Desktop(QWidget):
             if self.paused or self.closing:
                 self.session.server.close()
             self.state("Pausado" if self.paused else f'{time.monotonic()-self.started:.1f} s   ·   '+("Concluído" if ok else "Interrompido"))
-            if ok and self.speak and not self.pending and not self.closing and not self.paused:
+            if ok and (self.speak or self.conversation) and not self.pending and not self.closing and not self.paused:
                 self.read()
         elif kind=="transcript":
             self.listening=False
             if not self.cancel.is_set() and e.get("text"):
                 self.entry.setText(e["text"])
                 self.entry.setFocus()
-                self.state("Revise e pressione Enter")
+                if self.conversation: self.submit()
+                else: self.state("Revise e pressione Enter")
             else:
+                self.conversation=False
                 self.state("Ditado cancelado" if self.cancel.is_set() else "Não entendi o áudio")
             if e.get("error"):
                 self.line(e["error"],CORAL)
@@ -467,11 +476,17 @@ class Desktop(QWidget):
         self.listening=True
         self.micstop=Event()
         self.cancel=Event()
-        self.state("Ouvindo • clique no microfone para terminar")
+        self.state("Ouvindo • pause a fala para enviar • Esc interrompe" if self.conversation else "Ouvindo • clique no microfone para terminar")
         def work():
             try:
-                pcm=record(self.micstop)
-                text=recognize(pcm) if pcm and not self.cancel.is_set() else ""
+                if self.conversation:
+                    from .listen import Recognizer
+                    if not self.recognizer: self.recognizer=Recognizer()
+                    pcm=record(self.micstop,seconds=12,automatic=True)
+                    text=self.recognizer.decode(pcm) if pcm and not self.cancel.is_set() else ""
+                else:
+                    pcm=record(self.micstop)
+                    text=recognize(pcm) if pcm and not self.cancel.is_set() else ""
                 self.queue.put({"event":"transcript","text":text})
             except Exception as exc:
                 self.queue.put({"event":"transcript","error":str(exc)})
@@ -482,10 +497,15 @@ class Desktop(QWidget):
             self.voice.stop()
             self.audio.setText("Ler em voz alta")
         elif self.last_answer and not self.listening:
-            self.voice.speak(self.last_answer)
+            try: self.voice.speak(self.last_answer)
+            except (RuntimeError,OSError):
+                self.conversation=False
+                self.state("Voz pt-BR indisponível")
+                return
             self.audio.setText("Silenciar")
 
     def stop(self):
+        self.conversation=False
         self.pending.clear()
         self.cancel.set()
         self.micstop.set()
@@ -498,6 +518,7 @@ class Desktop(QWidget):
     def pause(self):
         if self.listening:
             return
+        self.conversation=False
         self.paused=not self.paused
         self.pause_btn.setText("Retomar" if self.paused else "Pausar")
         if self.paused:
@@ -573,6 +594,8 @@ class Desktop(QWidget):
         else:
             menu.addAction("Recolher" if self.panel.isVisible() else "Abrir conversa",lambda:self.expand(not self.panel.isVisible()))
         menu.addAction("Reativar assistente",self.warm).setEnabled(not self.busy and not self.paused and not self.listening)
+        if hasattr(self,"toggle_sight"):
+            menu.addAction(("✓  " if self.session.perception else "")+"Leitura da janela sob demanda",self.toggle_sight).setEnabled(not self.busy and not self.listening)
         menu.addAction("Memória e rotinas",self.memory)
         menu.addAction("Retomar" if self.paused else "Pausar",self.pause).setEnabled(not self.listening)
         menu.addAction("Nova conversa",self.clear)
@@ -672,6 +695,7 @@ class Desktop(QWidget):
             e.ignore()
             return
         self.clock.stop()
+        if self.recognizer: self.recognizer.close()
         self.session.close()
         e.accept()
 

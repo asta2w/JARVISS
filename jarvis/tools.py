@@ -40,7 +40,7 @@ class Registry:
         if effect:
             self.effects.add(tool.name)
     def specs(self):
-        visible={"local_time","system_info","discover_capabilities"} | self.revealed
+        visible={"observe_screen","local_time","system_info","discover_capabilities"} | self.revealed
         return [t.spec() for t in self.entries.values() if self.available(t.name)
                 and (not self.compact or self.observe or t.name in visible)]
     def invoke(self, name, args):

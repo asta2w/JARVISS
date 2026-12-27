@@ -17,6 +17,14 @@ if __name__=="__main__":
         app.processEvents()
         ok=ok and ui.rail.isVisible() and ui.session.server.proc is None
         ui.close()
+        from jarvis.companion import Companion
+        from jarvis.server import BUNDLE
+        bar=Companion(auto=False)
+        bar.setAttribute(Qt.WidgetAttribute.WA_DontShowOnScreen)
+        bar.show()
+        app.processEvents()
+        ok=ok and not bar.panel.isVisible() and not bar.grab().isNull() and (BUNDLE/"scripts"/"ocr.ps1").is_file()
+        bar.close()
         sys.exit(0 if ok else 2)
-    sys.argv=[sys.argv[0],"--chat"]
+    sys.argv=[sys.argv[0],"--chat" if sys.argv[1:]==["--chat"] else "--gui"]
     main()
