@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+import math
 import sqlite3
 import re
 import unicodedata
@@ -8,6 +9,23 @@ def terms(text):
     normalized=unicodedata.normalize("NFKD",text.casefold())
     folded="".join(char for char in normalized if not unicodedata.combining(char))
     return set(re.findall(r"\w+",folded))
+
+
+def _tokens(text):
+    normalized=unicodedata.normalize("NFKD",text.casefold())
+    folded="".join(char for char in normalized if not unicodedata.combining(char))
+    return re.findall(r"\w+",folded)
+
+
+_STOPWORDS={
+    "a","ao","aos","as","com","da","das","de","do","dos","e","ela","ele","em",
+    "eu","foi","isso","isto","me","meu","minha","na","nas","no","nos","o","os",
+    "ou","para","pela","pelas","pelo","pelos","por","qual","que","se","sua",
+    "suas","seu","seus","um","uma","umas","uns","voce","voces","the","an",
+    "and","are","for","from","in","is","it","of","on","or","that","to","was",
+    "what","which","with","you","your"
+}
+
 
 STYLE={
     "tom":("casual","formal","neutro","acolhedor","direto"),
@@ -137,11 +155,48 @@ class Memory:
         return self.remember("style",text,previous[0] if previous else None)
 
     def search(self, query):
-        words = terms(query)
-        rows = self.db.execute("SELECT id,kind,text,source,created FROM memories WHERE active=1").fetchall()
-        ranked = [(len(words & terms(r[2])),r) for r in rows]
-        ranked.sort(key=lambda item:(item[0],item[1][0]),reverse=True)
-        return [dict(zip(("id","kind","text","source","created"),r)) for score,r in ranked[:5] if score]
+        """Rank owner-approved memories with BM25-style lexical relevance.
+
+        Phrase matches and query coverage help short personal facts outrank
+        long records that merely share common words. This remains lexical:
+        synonyms require the optional embedding layer planned separately.
+        """
+        query_tokens=[t for t in _tokens(query) if t not in _STOPWORDS]
+        words=set(query_tokens)
+        if not words:
+            return []
+        rows=self.db.execute(
+            "SELECT id,kind,text,source,created FROM memories WHERE active=1"
+        ).fetchall()
+        if not rows:
+            return []
+        documents=[_tokens(row[2]) for row in rows]
+        lengths=[len(doc) for doc in documents]
+        average_length=max(1.0,sum(lengths)/len(lengths))
+        token_sets=[set(doc) for doc in documents]
+        document_frequency={word:sum(word in token_set for token_set in token_sets) for word in words}
+        normalized_query=" ".join(query_tokens)
+        ranked=[]
+        for row, tokens, length, token_set in zip(rows,documents,lengths,token_sets):
+            overlap=words & token_set
+            if not overlap:
+                continue
+            score=0.0
+            for word in overlap:
+                frequency=tokens.count(word)
+                df=document_frequency[word]
+                inverse=math.log(1+(len(rows)-df+0.5)/(df+0.5))
+                denominator=frequency+1.2*(1-0.75+0.75*length/average_length)
+                score+=inverse*(frequency*2.2)/denominator
+            coverage=len(overlap)/len(words)
+            score+=coverage*1.25
+            normalized_text=" ".join(tokens)
+            if normalized_query and normalized_query in normalized_text:
+                score+=2.0
+            ranked.append((score,row))
+        ranked.sort(key=lambda item:(item[0],item[1][4],item[1][0]),reverse=True)
+        return [dict(zip(("id","kind","text","source","created"),row))
+                for _,row in ranked[:5]]
 
     def forget(self, ident):
         with self.db:

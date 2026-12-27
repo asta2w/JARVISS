@@ -65,6 +65,14 @@ class Release(unittest.TestCase):
         self.assertTrue(self.reg.invoke("remember",{"text":"Minha cor é carvão."})["ok"])
         self.assertEqual(self.mem.search("carvao")[0]["text"],"Minha cor é carvão.")
 
+    def test_memory_relevance_prefers_specific_phrase(self):
+        self.mem.remember("personal","Chá aparece em uma lista de bebidas comuns.")
+        self.mem.remember("personal","Minha bebida favorita é chá.")
+        results=self.mem.search("qual é minha bebida favorita")
+        self.assertEqual(results[0]["text"],"Minha bebida favorita é chá.")
+        self.assertEqual(self.mem.search("bebida favorita")[0]["text"],"Minha bebida favorita é chá.")
+        self.assertEqual(self.mem.search("de a o que"),[])
+
     def test_no_write_after_cancel(self):
         self.stop.set()
         self.approved=True

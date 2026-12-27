@@ -1,0 +1,41 @@
+{
+  "verified": false,
+  "status": "unconfirmed",
+  "answer": "Não foi possível confirmar o resultado. Confira o estado antes de repetir.",
+  "trace": [
+    {
+      "event": "inference_start",
+      "elapsed_ms": 0.006,
+      "step": 0
+    },
+    {
+      "event": "usage",
+      "elapsed_ms": 3496.167,
+      "step": 0,
+      "inputs": 1301,
+      "outputs": 30,
+      "decode_ms": 1123.13,
+      "rate": 25.820628545328113,
+      "prompt_ms": 2367.02,
+      "cached": 0,
+      "computed": 1301
+    },
+    {
+      "event": "tool_start",
+      "elapsed_ms": 3496.194,
+      "tool": "activate_app"
+    },
+    {
+      "event": "tool_end",
+      "elapsed_ms": 3498.038,
+      "tool": "activate_app",
+      "ok": false,
+      "ms": 0.025
+    },
+    {
+      "event": "finished",
+      "elapsed_ms": 3498.043,
+      "status": "unconfirmed"
+    }
+  ]
+}

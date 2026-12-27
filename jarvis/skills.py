@@ -95,7 +95,7 @@ def install(reg,folder,mem,approve,cancel,window=None,provisional=None):
             raise ValueError("Etapas devem ser uma lista JSON")
         if not isinstance(steps,list) or any(not isinstance(x,str) for x in steps):
             raise ValueError("Etapas inválidas")
-        confirm("Salvar o plano desta tarefa no histórico local?\\n\\n"+goal)
+        confirm("Salvar o plano desta tarefa no histórico local?\n\n"+goal)
         return mem.create_plan(goal,steps)
     def update_plan(plan_id,step_index,status,note_text):
         try:

@@ -1,0 +1,170 @@
+[
+  {
+    "status": "answered",
+    "answer": "Olá! Que nome interessante para o seu projeto.\n\nGostaria de saber mais detalhes sobre o \"Vento\"? Você está planejando algo novo ou está atualizando um projeto existente?",
+    "trace": [
+      {
+        "event": "inference_start",
+        "elapsed_ms": 0.007,
+        "step": 0
+      },
+      {
+        "event": "first_delta",
+        "elapsed_ms": 2256.144,
+        "step": 0
+      },
+      {
+        "event": "finished",
+        "elapsed_ms": 3545.13,
+        "status": "answered"
+      }
+    ]
+  },
+  {
+    "status": "answered",
+    "answer": "Você escolheu o nome **\"Vento\"** para o seu projeto.",
+    "trace": [
+      {
+        "event": "inference_start",
+        "elapsed_ms": 0.033,
+        "step": 0
+      },
+      {
+        "event": "first_delta",
+        "elapsed_ms": 260.359,
+        "step": 0
+      },
+      {
+        "event": "finished",
+        "elapsed_ms": 457.945,
+        "status": "answered"
+      }
+    ]
+  },
+  {
+    "status": "answered",
+    "answer": "A cor do primeiro motor é **violeta**.",
+    "trace": [
+      {
+        "event": "inference_start",
+        "elapsed_ms": 0.028,
+        "step": 0
+      },
+      {
+        "event": "tool_start",
+        "elapsed_ms": 559.613,
+        "tool": "list_files"
+      },
+      {
+        "event": "tool_end",
+        "elapsed_ms": 562.215,
+        "tool": "list_files",
+        "ok": true,
+        "ms": 0.488
+      },
+      {
+        "event": "inference_start",
+        "elapsed_ms": 562.241,
+        "step": 1
+      },
+      {
+        "event": "tool_start",
+        "elapsed_ms": 1063.014,
+        "tool": "read_text"
+      },
+      {
+        "event": "tool_end",
+        "elapsed_ms": 1066.36,
+        "tool": "read_text",
+        "ok": true,
+        "ms": 1.326
+      },
+      {
+        "event": "inference_start",
+        "elapsed_ms": 1066.39,
+        "step": 2
+      },
+      {
+        "event": "first_delta",
+        "elapsed_ms": 1232.827,
+        "step": 2
+      },
+      {
+        "event": "finished",
+        "elapsed_ms": 1391.927,
+        "status": "answered"
+      }
+    ]
+  },
+  {
+    "status": "answered",
+    "answer": "De acordo com o documento **\"Jarvis - relatório dos testes do Qwen local.txt\"** (linha 3), a lentidão do Qwen3.5:2b e do Thinking permanece sem causa comprovada. O relatório menciona que isso não identifica, por si só, a causa da lentidão.",
+    "trace": [
+      {
+        "event": "inference_start",
+        "elapsed_ms": 0.039,
+        "step": 0
+      },
+      {
+        "event": "tool_start",
+        "elapsed_ms": 797.314,
+        "tool": "search_research"
+      },
+      {
+        "event": "tool_end",
+        "elapsed_ms": 816.609,
+        "tool": "search_research",
+        "ok": true,
+        "ms": 17.664
+      },
+      {
+        "event": "inference_start",
+        "elapsed_ms": 816.645,
+        "step": 1
+      },
+      {
+        "event": "first_delta",
+        "elapsed_ms": 1137.839,
+        "step": 1
+      },
+      {
+        "event": "finished",
+        "elapsed_ms": 2010.904,
+        "status": "answered"
+      }
+    ]
+  },
+  {
+    "status": "denied",
+    "answer": "Permissão negada. A tarefa foi interrompida.",
+    "trace": [
+      {
+        "event": "inference_start",
+        "elapsed_ms": 0.044,
+        "step": 0
+      },
+      {
+        "event": "tool_start",
+        "elapsed_ms": 686.86,
+        "tool": "save_note"
+      },
+      {
+        "event": "tool_end",
+        "elapsed_ms": 708.091,
+        "tool": "save_note",
+        "ok": false,
+        "ms": 19.236
+      },
+      {
+        "event": "finished",
+        "elapsed_ms": 708.105,
+        "status": "denied"
+      }
+    ]
+  },
+  {
+    "status": "cancelled",
+    "answer": "Tarefa interrompida.",
+    "trace": []
+  }
+]

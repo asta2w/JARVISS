@@ -1,0 +1,179 @@
+{
+  "verified": true,
+  "status": "answered",
+  "answer": "Texto \"Reunião das oito\" foi adicionado ao Bloco de Notas.",
+  "trace": [
+    {
+      "event": "inference_start",
+      "elapsed_ms": 0.006,
+      "step": 0
+    },
+    {
+      "event": "usage",
+      "elapsed_ms": 3409.974,
+      "step": 0,
+      "inputs": 1301,
+      "outputs": 30,
+      "decode_ms": 1154.83,
+      "rate": 25.111986470700806,
+      "prompt_ms": 2249.47,
+      "cached": 0,
+      "computed": 1301
+    },
+    {
+      "event": "tool_start",
+      "elapsed_ms": 3409.998,
+      "tool": "activate_app"
+    },
+    {
+      "event": "tool_end",
+      "elapsed_ms": 3426.64,
+      "tool": "activate_app",
+      "ok": false,
+      "ms": 14.934
+    },
+    {
+      "event": "inference_start",
+      "elapsed_ms": 3426.67,
+      "step": 1
+    },
+    {
+      "event": "usage",
+      "elapsed_ms": 3758.383,
+      "step": 1,
+      "inputs": 1390,
+      "outputs": 14,
+      "decode_ms": 183.8,
+      "rate": 70.72866850561206,
+      "prompt_ms": 141.91,
+      "cached": 1330,
+      "computed": 60
+    },
+    {
+      "event": "tool_start",
+      "elapsed_ms": 3758.405,
+      "tool": "list_apps"
+    },
+    {
+      "event": "tool_end",
+      "elapsed_ms": 3773.735,
+      "tool": "list_apps",
+      "ok": true,
+      "ms": 13.583
+    },
+    {
+      "event": "inference_start",
+      "elapsed_ms": 3773.767,
+      "step": 2
+    },
+    {
+      "event": "usage",
+      "elapsed_ms": 4479.013,
+      "step": 2,
+      "inputs": 1692,
+      "outputs": 28,
+      "decode_ms": 372.27,
+      "rate": 72.5287831819183,
+      "prompt_ms": 326.13,
+      "cached": 1403,
+      "computed": 289
+    },
+    {
+      "event": "tool_start",
+      "elapsed_ms": 4479.029,
+      "tool": "activate_app"
+    },
+    {
+      "event": "tool_end",
+      "elapsed_ms": 4702.136,
+      "tool": "activate_app",
+      "ok": true,
+      "ms": 221.172
+    },
+    {
+      "event": "inference_start",
+      "elapsed_ms": 4702.165,
+      "step": 3
+    },
+    {
+      "event": "usage",
+      "elapsed_ms": 5268.599,
+      "step": 3,
+      "inputs": 1793,
+      "outputs": 28,
+      "decode_ms": 375.47,
+      "rate": 71.90968144011121,
+      "prompt_ms": 183.74,
+      "cached": 1719,
+      "computed": 74
+    },
+    {
+      "event": "tool_start",
+      "elapsed_ms": 5268.618,
+      "tool": "attach_window"
+    },
+    {
+      "event": "tool_end",
+      "elapsed_ms": 5484.275,
+      "tool": "attach_window",
+      "ok": true,
+      "ms": 213.773
+    },
+    {
+      "event": "inference_start",
+      "elapsed_ms": 5484.32,
+      "step": 4
+    },
+    {
+      "event": "usage",
+      "elapsed_ms": 7634.928,
+      "step": 4,
+      "inputs": 2561,
+      "outputs": 41,
+      "decode_ms": 553.33,
+      "rate": 72.28933081766462,
+      "prompt_ms": 1548.33,
+      "cached": 785,
+      "computed": 1776
+    },
+    {
+      "event": "tool_start",
+      "elapsed_ms": 7634.944,
+      "tool": "append_text"
+    },
+    {
+      "event": "tool_end",
+      "elapsed_ms": 7875.363,
+      "tool": "append_text",
+      "ok": true,
+      "ms": 238.628
+    },
+    {
+      "event": "inference_start",
+      "elapsed_ms": 7875.389,
+      "step": 5
+    },
+    {
+      "event": "first_delta",
+      "elapsed_ms": 8022.589,
+      "step": 5
+    },
+    {
+      "event": "usage",
+      "elapsed_ms": 8264.064,
+      "step": 5,
+      "inputs": 2668,
+      "outputs": 18,
+      "decode_ms": 241.31,
+      "rate": 70.44996809030856,
+      "prompt_ms": 138.8,
+      "cached": 2601,
+      "computed": 67
+    },
+    {
+      "event": "finished",
+      "elapsed_ms": 8264.076,
+      "status": "answered"
+    }
+  ]
+}

@@ -63,3 +63,8 @@ Veja docs/STATUS.md, docs/BENCHMARK.md, docs/ROADMAP.md e docs/DECISOES.md.
 Para objetivos com várias ações, o agente pode propor um plano persistente de até 12 etapas. A criação pede confirmação. O progresso é guardado no SQLite local e pode ser retomado com `list_active_plans` e `get_plan`. As etapas só devem ser marcadas como concluídas após evidência verificável. A descoberta de capacidades consulta as ferramentas realmente disponíveis; ela não executa essas ferramentas.
 
 Quando uma ferramenta falha, o agente pode escolher outra estratégia. Uma repetição idêntica com os mesmos argumentos é bloqueada na mesma tarefa para evitar ciclos sem progresso. Essa proteção não substitui a verificação de efeitos externos.
+
+
+## Histórico de benchmarks
+
+Os resultados brutos históricos ficam em `results/`. Para preservar uma linha de base sem executar modelos, use `python -m benchmarks.archive --label nome-unico`. O arquivo contém manifesto SHA-256 e cópias verificadas em `evidence/benchmarks/`; nunca reutilize um rótulo existente.

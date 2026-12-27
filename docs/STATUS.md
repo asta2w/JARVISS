@@ -45,3 +45,24 @@ A base 0.4 foi preservada. Foi criada a branch local `safety/before-cognitive-la
 - `python scripts/build.py`: concluído com código 0.
 - Novo `JARVIS.exe`: 49.787.781 bytes; SHA-256 `9a6bf24faafb92be90faeff7549fca4d5a3d9d7162796c80949c7fd9e450159a`.
 - O smoke test de abertura real ficou pendente porque havia jogos em execução; não iniciar o JARVIS nem benchmarks pesados enquanto o usuário estiver jogando. Fazer esse teste quando houver uma janela segura.
+
+
+## Memória contextual e arquivo de benchmarks · 26/12/2026
+
+- Busca de memória evoluída de sobreposição simples de palavras para ranking lexical BM25, com cobertura da consulta, bônus de frase exata, remoção de palavras funcionais em português/inglês e desempate temporal.
+- Mantém somente memórias ativas explicitamente registradas; não cria memórias a partir de inferências do modelo.
+- Ainda não é busca semântica por embeddings: sinônimos e paráfrases exigem etapa vetorial futura e avaliação separada.
+- Criado `benchmarks/archive.py`: arquiva sem executar testes, nunca sobrescreve snapshots e verifica SHA-256 de cada cópia.
+- Arquivo de linha de base: `evidence/benchmarks/baseline-2026-12-26/`, 44 artefatos, 1.022.189 bytes, todas as cópias verificadas.
+- Testes após as alterações: 55/55 aprovados; compilação Python aprovada.
+- Nenhum benchmark pesado foi iniciado porque Roblox e Ride estavam ativos. O novo EXE ainda precisa ser recompilado e submetido a smoke test depois de uma janela segura.
+
+
+## Verificação incremental seguinte · 26/12/2026
+
+- A suíte completa após o ranking BM25 e o arquivador passou em 55/55 testes.
+- `compileall` e `git diff --check` aprovados.
+- Snapshot imutável de benchmarks preservado e verificado. Manifesto SHA-256: `d751bd2254e2f2d10afec65b510985b9e24404801d781e2c600c6d4992d7f913`.
+- A busca semântica por embeddings ainda não foi ativada. O ranking BM25 é lexical e não deve ser descrito como compreensão de sinônimos.
+- O executável atualmente instalado ainda corresponde ao build anterior à última alteração de memória. Recompilar e testar abertura real em sessão sem jogos ativos.
+- Nenhum modelo foi iniciado nesta rodada; nenhum benchmark novo de inferência foi produzido. A linha de base histórica foi arquivada, não reexecutada.

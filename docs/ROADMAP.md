@@ -22,3 +22,15 @@ A versão 0.4 já validou editores locais e captura de janelas. Priorizar mais e
 8. **Roteamento de modelos.** Decisão por capacidade necessária, custo de contexto, latência, VRAM/RAM e disponibilidade; fallback sem obrigar escolha manual.
 
 Cada etapa precisa de testes de regressão, medições no hardware real, evidências reproduzíveis e rollback. Não trocar o modelo padrão nem introduzir serviços externos sem comparação e autorização.
+
+
+## Memória contextual — evolução incremental
+
+- **Busca lexical BM25 (implementada).** Stopwords, cobertura, frequência, frase exata e recência como desempate; preserva a API de resultados e os registros ativos confirmados.
+- **Busca vetorial local (pendente).** Primeiro verificar a presença, licença, dimensão e consumo do Nomic já instalado. Implementar índice reconstruível, fallback lexical, sem serviços externos e sem alterar o SQLite original. Medir recall@k em perguntas e paráfrases fictícias.
+- **Proveniência e confiança (pendente).** Expor internamente origem e data; distinguir fato confirmado, preferência temporária e procedimento. Não inferir confiança a partir da frequência.
+- **Consolidação (pendente).** Sugerir duplicatas e contradições; nenhuma fusão ou exclusão automática.
+
+## Benchmark contínuo
+
+Cada rodada tem rótulo imutável, artefatos brutos, manifesto SHA-256, commit e hash do executável. Comparar p50/p95, sucesso por caso, seleção de ferramentas, evidência, memória, latência de primeira ação e consumo de RAM/VRAM. Separar aquecimento e carga de inferência. Nunca misturar sessões com jogo aberto e ensaios isolados.

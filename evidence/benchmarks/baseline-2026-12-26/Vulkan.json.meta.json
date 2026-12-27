@@ -1,0 +1,27 @@
+{
+  "bench": "C:\\Users\\Kaua\\JARVIS\\runtime\\b13721-Vulkan\\llama-bench.exe",
+  "sha256_model": "A9D0A3E1D8C91732A3812BECD31F8D4A8FF57414903F226306069F0437E2AC50",
+  "model": "C:\\Users\\Kaua\\.ollama\\models\\blobs\\sha256-a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50",
+  "threads": 6,
+  "timestamp": "2026-12-26T13:53:03.5518810-03:00",
+  "backend_requested": "Vulkan",
+  "args": [
+    "-m",
+    "C:\\Users\\Kaua\\.ollama\\models\\blobs\\sha256-a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50",
+    "-p",
+    "128",
+    "-n",
+    "64",
+    "-r",
+    "3",
+    "-t",
+    "6",
+    "-ngl",
+    "999",
+    "-o",
+    "json",
+    "-v"
+  ],
+  "sha256_executable": "7A82BB66E2611D1D93446C5D1252D846541832E8C73A05E882419815870D7E31",
+  "repeats": 3
+}

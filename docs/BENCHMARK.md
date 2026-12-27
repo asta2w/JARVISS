@@ -47,3 +47,39 @@ python -m benchmarks.check
 ```
 
 A suíte sintética não substitui um ensaio de uso prolongado, consumo elétrico, monitoramento independente de rede, comparação com jogos abertos ou autorização para interagir com contas.
+
+
+## Arquivo imutável de evidências · 26/12/2026
+
+Os 44 artefatos que já existiam em `results/` foram copiados para `evidence/benchmarks/baseline-2026-12-26/`. Total: 1.022.189 bytes. Cada cópia foi verificada comparando SHA-256 com o arquivo de origem. O manifesto registra hash, tamanho, commit e hash do executável usado como referência.
+
+A operação de arquivo não iniciou modelos nem executou medições. Os números abaixo continuam sendo resultados históricos, não uma nova rodada:
+
+| Linha de base | Resultado registrado |
+|---|---:|
+| Núcleo: ferramenta e evidência esperadas | 50/50 |
+| Núcleo: p50 até o fim da tarefa | 0,832 s |
+| Núcleo: p95 até o fim da tarefa | 0,943 s |
+| UI em maquete: tarefas verificadas | 6/6 |
+| UI em maquete: mediana | 1,88 s |
+| Qwen 4B Vulkan: prompt 128 tokens | 1.161,29 tokens/s |
+| Qwen 4B Vulkan: geração 64 tokens | 77,36 tokens/s |
+| Qwen 4B CPU: prompt 128 tokens | 74,32 tokens/s |
+| Qwen 4B CPU: geração 64 tokens | 10,06 tokens/s |
+| Voz sintética: WER | 17,1% |
+
+O arquivo preserva JSON, JSONL, logs, imagens e resultados brutos. Consulte `manifest.json` para os hashes individuais e `README.md` para o resumo. A próxima rodada deverá usar um rótulo novo; nunca sobrescrever a linha de base.
+
+### Procedimento de arquivamento
+
+Depois de cada bateria concluída, execute:
+
+```powershell
+python -m benchmarks.archive --label nome-unico-da-rodada
+```
+
+Esse comando somente arquiva os resultados existentes. Não inicia benchmarks. Para comparações futuras, registre também o commit, hash do executável, modelo, quantização, backend, contexto, condição térmica e processos concorrentes. Não comparar medições feitas com jogos abertos com as rodadas isoladas como se fossem equivalentes.
+
+### Próxima rodada
+
+A bateria 0.4 cognitiva ainda não foi executada. Há jogos abertos nesta sessão; não iniciar llama-server, benchmarks de modelo ou testes de carga até a sessão de jogo terminar. A próxima execução deve começar pela suíte unitária e smoke test do executável, depois núcleo, controle em maquete, integração, voz e modelos em sessões isoladas.

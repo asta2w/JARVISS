@@ -36,3 +36,13 @@ Referências consultadas
 - Testes atuais: 51/51 passaram após as alterações.
 - Build concluído: JARVIS.exe com SHA-256 `9a6bf24faafb92be90faeff7549fca4d5a3d9d7162796c80949c7fd9e450159a`. 51/51 testes passaram. Smoke test de abertura real pendente até o usuário terminar os jogos em execução.
 - Próximo: executar `python -m benchmarks.executable` em janela segura; depois avançar memória contextual e adaptação em maquetes.
+
+
+## Continuação · arquivo e memória · 26/12/2026
+
+- `benchmarks/archive.py` e `tests/test_archive.py` criados.
+- 44 artefatos históricos copiados e SHA-256 verificado em `evidence/benchmarks/baseline-2026-12-26/`.
+- Busca de memória atualizada para BM25 lexical, stopwords PT/EN, cobertura da consulta, frase exata e desempate temporal.
+- Suíte: 55/55; `compileall` e `git diff --check` aprovados.
+- Próximo passo: depois de fechar Roblox/Ride, recompilar o EXE, executar benchmark de abertura real e iniciar nova bateria isolada com rótulo exclusivo.
+- Não foi feita inferência ou benchmark pesado durante a sessão de jogo.

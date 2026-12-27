@@ -1,0 +1,37 @@
+test_absolute_path (test_core.CoreTests.test_absolute_path) ... ok
+test_app_off_default (test_core.CoreTests.test_app_off_default) ... ok
+test_budget (test_core.CoreTests.test_budget) ... ok
+test_cancel (test_core.CoreTests.test_cancel) ... ok
+test_complete_turns (test_core.CoreTests.test_complete_turns) ... ok
+test_extra_args (test_core.CoreTests.test_extra_args) ... ok
+test_invalid_call_id (test_core.CoreTests.test_invalid_call_id) ... ok
+test_memory_revision (test_core.CoreTests.test_memory_revision) ... ok
+test_missing_file (test_core.CoreTests.test_missing_file) ... ok
+test_no_cloud (test_core.CoreTests.test_no_cloud) ... ok
+test_read_chain (test_core.CoreTests.test_read_chain) ... ok
+test_symlink (test_core.CoreTests.test_symlink) ... skipped 'symlink indisponível'
+test_traversal (test_core.CoreTests.test_traversal) ... ok
+test_unknown (test_core.CoreTests.test_unknown) ... ok
+test_wrong_args (test_core.CoreTests.test_wrong_args) ... ok
+test_loopback_contract (test_http.HTTPTests.test_loopback_contract) ... ok
+test_app_not_discovered (test_release.Release.test_app_not_discovered) ... ok
+test_bad_paths (test_release.Release.test_bad_paths) ... ok
+test_denied_write (test_release.Release.test_denied_write) ... ok
+test_effect_batch_blocked (test_release.Release.test_effect_batch_blocked) ... ok
+test_fragments (test_release.Release.test_fragments) ... ok
+test_hard_link (test_release.Release.test_hard_link) ... ok
+test_image_not_in_history (test_release.Release.test_image_not_in_history) ... ok
+test_inspect_before_decision (test_release.Release.test_inspect_before_decision) ... ok
+test_invalid_and_truncated (test_release.Release.test_invalid_and_truncated) ... ok
+test_memory_diacritics (test_release.Release.test_memory_diacritics) ... ok
+test_no_unverified_window (test_release.Release.test_no_unverified_window) ... ok
+test_no_write_after_cancel (test_release.Release.test_no_write_after_cancel) ... ok
+test_note_roundtrip (test_release.Release.test_note_roundtrip) ... ok
+test_recover_once (test_release.Release.test_recover_once) ... ok
+test_resource_limits (test_release.Release.test_resource_limits) ... ok
+test_stale_control_blocked (test_release.Release.test_stale_control_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.700s
+
+OK (skipped=1)
