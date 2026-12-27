@@ -1,3 +1,7 @@
+# JARVIS Local · 0.6 · 26/12/2026
+
+A [versão 0.6](APRENDIZADO-06.md) adiciona revisão de memórias, rotinas de leitura com autorização, roteamento de modelos na carga e chat redesenhado. Nomic continua em avaliação. As seções de versões anteriores registram o estado histórico.
+
 # JARVIS Local · 0.4.0 · 26/12/2026
 
 **Versão de testes integrada.** Abra JARVIS.exe ou execute python -m jarvis --chat. O modelo Qwen 4B é carregado ao abrir o chat. A barra anterior foi preservada. Dados do usuário e binários permanecem fora do Git.

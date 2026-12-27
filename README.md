@@ -1,12 +1,12 @@
-# JARVIS Local · 0.4
+# JARVIS Local · 0.6
 
 Assistente pessoal para Windows. Conversa por texto, recebe ditado, lê respostas, busca arquivos e memórias, consulta a pesquisa do projeto e interage com controles acessíveis. O Qwen local escolhe ferramentas. Nenhum comando de terminal é fornecido ao modelo.
 
 ## Abrir
 
-Dê dois cliques em **JARVIS.exe** na raiz do projeto. O chat inicia o motor local do Qwen e, havendo margem, o projetor de visão. Digite durante a carga para colocar o pedido na fila. **Enter** envia, **Shift + Enter** quebra a linha e **Esc** interrompe. O menu **•••** abre as opções. A barra flutuante anterior continua em **Iniciar JARVIS.cmd**. Feche uma interface antes de iniciar a outra.
+Dê dois cliques em **JARVIS.exe** na raiz do projeto. O chat inicia o motor local do Qwen e, havendo margem, o projetor de visão. Digite durante a carga para colocar o pedido na fila. **Enter** envia, **Shift + Enter** quebra a linha e **Esc** interrompe. O botão de ajustes abre as opções. A seleção do modelo é automática. A barra flutuante anterior continua em **Iniciar JARVIS.cmd**. Feche uma interface antes de iniciar a outra.
 
-O painel à direita mostra a atividade e as métricas do último pedido. Entrada e saída somam as gerações, inclusive o contexto repetido e as chamadas de ferramentas. A taxa usa o tempo de geração informado pelo motor. Primeiro texto é o primeiro fragmento legível, que pode vir depois de uma ação. Tempo total inclui a espera por confirmação após o pedido começar. A fila e a carga automática anterior ficam fora desse tempo. A linha de atividade mostra o aquecimento separado da carga. O gráfico conta caracteres recebidos por intervalo, sem estimar tokens.
+O botão **Atividade** abre o painel à direita e mostra a atividade e as métricas do último pedido. Entrada e saída somam as gerações, inclusive o contexto repetido e as chamadas de ferramentas. A taxa usa o tempo de geração informado pelo motor. Primeiro texto é o primeiro fragmento legível, que pode vir depois de uma ação. Tempo total inclui a espera por confirmação após o pedido começar. A fila e a carga automática anterior ficam fora desse tempo. A linha de atividade mostra o aquecimento separado da carga. O gráfico conta caracteres recebidos por intervalo, sem estimar tokens.
 
 - **Microfone** inicia até 8 s de áudio. Clique de novo para encerrar antes. Revise e pressione Enter para enviar. Esc descarta. O ditado pode errar nomes.
 - **+** compartilha uma janela por um pedido. Escolha texto e controles, captura avulsa ou os dois juntos. Confira a prévia e evite dados privados. O modo de controles permite ler texto acessível, alternar opções, trocar abas, rolar ou acrescentar texto ao fim de um editor compatível. Um aplicativo pode expor conteúdo fora da área visível. Evite compartilhar janelas com dados confidenciais.
@@ -14,6 +14,14 @@ O painel à direita mostra a atividade e as métricas do último pedido. Entrada
 - **Enter durante a resposta** adiciona um pedido à fila. O quadrado ou **Esc** cancela o trabalho e limpa a fila. **Pausar** interrompe a tarefa, conserva a fila e devolve o pedido atual para revisão. **Retomar** reativa a fila. Reenvie o pedido interrompido se ainda fizer sentido. Parar não desfaz uma ação já executada.
 - **Memória** permite conferir, adicionar, corrigir ou excluir registros. Correções mantêm versões antigas inativas até exclusão. **Nova conversa** ou **Limpar** encerra o motor e limpa conversa e fila. **×** fecha o aplicativo.
 - **Repouso** descarrega o servidor próprio após 150 s sem tarefas na interface. Para jogar, use Pausar ou feche. Não há monitoramento de jogo ou garantia de FPS.
+
+## Memória e rotinas
+
+Abra o ícone de memória no topo do chat. Em **Revisar pares**, confira a origem, a data e o texto das duas memórias. Ajuste a versão final e confirme **Unir e salvar**, ou escolha **Manter separadas**. A união arquiva as versões anteriores. Use **Desfazer união** enquanto as duas origens existirem e a nova memória estiver ativa.
+
+Em **Rotinas**, examine as combinações de leituras observadas duas vezes em tarefas concluídas. O ensaio usa dados fictícios. A aprovação disponibiliza a combinação como uma ferramenta para os próximos pedidos. Os parâmetros são novos a cada chamada. É possível desativar uma rotina. Os detalhes e as restrições estão em [Aprendizado e testes](docs/APRENDIZADO-06.md).
+
+![Tela inicial do chat](docs/chat-06.png)
 
 ## Para experimentar
 
