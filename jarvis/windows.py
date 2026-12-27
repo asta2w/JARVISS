@@ -11,7 +11,7 @@ import subprocess
 import time
 import winreg
 from .server import checked, BUNDLE, PS, HIDDEN
-from .tools import Tool
+from .tools import Tool, StaleTarget
 
 USER = c.WinDLL("user32")
 KERNEL = c.WinDLL("kernel32")
@@ -255,6 +255,11 @@ class Controls:
     def __init__(self,win,approve,cancel):
         self.win,self.approve,self.cancel=win,approve,cancel
         self.snapshot={}
+        self.native={}
+        self.serial=0
+        self.previous={}
+        self.last_action=None
+        self.transitions={}
 
     def _call(self,**extra):
         self.win.check()
@@ -268,9 +273,16 @@ class Controls:
         else:
             script=checked(BUNDLE/"scripts"/"controls.ps1").read_text(encoding="utf8")
             cmd=[PS,"-NoProfile","-NonInteractive","-Command",script]
+        if "target" in extra:
+            target=extra["target"]
+            extra["target"]=dict(target,id=self.native[target["id"]])
         body=json.dumps(dict(vars(self.win),**extra)).encode("ascii")+b"\n"
         proc=subprocess.run(cmd,input=body,
                             stdout=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=HIDDEN,timeout=7)
+        if proc.returncode==3 and worker.is_file() and "target" in extra:
+            self.win.check()
+            self.snapshot={}
+            raise StaleTarget()
         if proc.returncode:
             raise RuntimeError("Controle indisponível ou alterado")
         response=json.loads(proc.stdout)
@@ -286,12 +298,44 @@ class Controls:
     def inspect(self):
         self.snapshot={}
         data=self._call()
-        self.snapshot={x["id"]:x for x in data["controls"]}
-        useful=[x for x in data["controls"] if x["type"] not in ("TitleBar","Window","MenuBar")]
+        # IDs de apresentação nunca são reciclados nesta conexão. O worker recebe o ID original.
+        self.native={}
+        current={}
+        public=[]
+        for x in data["controls"]:
+            self.serial+=1
+            key=str(self.serial)
+            self.native[key]=x["id"]
+            self.snapshot[key]=dict(x,id=key)
+            public.append(self.snapshot[key])
+            identity=(x.get("runtime"),x["type"],x["name"],x.get("action"))
+            current[identity]=(key,x.get("state"))
+        change={}
+        if self.previous:
+            change={"novos":[current[k][0] for k in current if k not in self.previous],
+                    "removidos":sum(k not in current for k in self.previous),
+                    "alterados":[v[0] for k,v in current.items() if k in self.previous and self.previous[k][1]!=v[1]]}
+            if self.last_action:
+                added=tuple(k for k in current if k not in self.previous and k[1] in
+                            ("Button","TabItem","CheckBox","RadioButton","ComboBox","MenuItem"))
+                if added:
+                    self.transitions[self.last_action]=added[:8]
+                    if len(self.transitions)>32: self.transitions.pop(next(iter(self.transitions)))
+        self.previous=current
+        self.last_action=None
+        useful=[x for x in public if x["type"] not in ("TitleBar","Window","MenuBar")]
         useful.sort(key=lambda x:0 if x.get("action") or x["type"] in ("Edit","Document") else 1)
         # Não truncar botões no fim da árvore. Os IDs são válidos só nesta janela.
         rows=[{k:v for k,v in x.items() if k!="runtime" and v} for x in useful]
-        return {"janela":self.win.title,"limite":data["limited"],"controles":rows}
+        for row in rows:
+            raw=self.snapshot[row["id"]]
+            revealed=self.transitions.get(self.key(raw))
+            if revealed:
+                row["revelou"]=[x[2][:48] for x in revealed if x not in current and x[2]][:4]
+        return {"janela":self.win.title,"limite":data["limited"],"controles":rows,"mudancas":change}
+
+    def key(self,row):
+        return (self.win,row.get("runtime"),row["type"],row.get("name"),row.get("action"),row.get("state"))
 
     def locate(self,id):
         result=self._call(target=self.snapshot[id],desired="locate")
@@ -305,10 +349,14 @@ class Controls:
             raise ValueError("Ação incompatível")
         self.snapshot={}
         if target["state"]==desired:
+            self._call(target=target,desired="locate")
             return {"estado_anterior":desired,"alterado":False}
         if not self.approve(f'{self.win.title}\n{target["type"]} · {target["name"]}\n{target["state"]} → {desired}'):
             raise PermissionError()
-        return self._call(target=target,desired=desired)
+        result=self._call(target=target,desired=desired)
+        if result.get("verified"):
+            self.last_action=self.key(target)
+        return result
 
     def append(self,id,text):
         target=self.snapshot[id]
@@ -337,6 +385,7 @@ class Controls:
 
     def register(self,reg):
         reg.private=True
+        self.transitions=getattr(reg,"navigation",self.transitions)
         reg.available=self.available
         reg.observe="inspect_window"
         reg.add(Tool("inspect_window","Atualiza a observação da janela caso necessário. O estado inicial já foi lido.",{},self.inspect))

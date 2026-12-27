@@ -107,8 +107,11 @@ public static class Access {
         return row;
     }
 
+    sealed class StaleTarget : Exception {}
     static object Act(E root,E node,Row row,object p,Request req) {
-        Check(row.Matches(req.target) && root.Current.Name==req.title && root.Current.ProcessId==req.pid);
+        Check(root.Current.Name==req.title && root.Current.ProcessId==req.pid);
+        // Código 3 é exclusivo de divergências anteriores a qualquer efeito.
+        if(!row.Matches(req.target)) throw new StaleTarget();
         Check(!node.Current.IsOffscreen && node.Current.IsEnabled && !node.Current.IsPassword);
         if(req.desired=="locate") {
             Rect area;
@@ -182,7 +185,7 @@ public static class Access {
             for(E child=walker.GetFirstChild(n);child!=null && seen+q.Count<220;child=walker.GetNextSibling(child))
                 q.Enqueue(child);
         }
-        Check(req.target==null);
+        if(req.target!=null) throw new StaleTarget();
         return new {controls=rows,limited=(q.Count>0 || seen>=220 || budget<=0)};
     }
 
@@ -195,6 +198,7 @@ public static class Access {
             if(req.capture) { Capture(req);return 0; }
             Console.WriteLine(json.Serialize(Run(req)));
             return 0;
-        } catch(Exception ex) { Console.Error.WriteLine(ex.GetType().Name);return 2; }
+        } catch(StaleTarget) {return 3;}
+        catch(Exception ex) { Console.Error.WriteLine(ex.GetType().Name);return 2; }
     }
 }

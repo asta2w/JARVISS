@@ -27,6 +27,7 @@ class Session:
         self.server = Server(model="auto",vision=None if auto_vision else False)
         self.history = []
         self.provisional = {}
+        self.navigation = {}
         self.last = 0
 
     def contract(self,mem):
@@ -67,6 +68,7 @@ class Session:
                 if window:
                     from .tools import Registry
                     registry=Registry()
+                registry.navigation=self.navigation
                 if approve is not None:
                     from .skills import install
                     install(registry,folder,mem,approve,cancel,window,provisional=self.provisional)
@@ -111,3 +113,4 @@ class Session:
         shutdown()
         self.history.clear()
         self.provisional.clear()
+        self.navigation.clear()

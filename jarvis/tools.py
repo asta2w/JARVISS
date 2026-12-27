@@ -20,6 +20,10 @@ class Tool:
             "parameters":{"type":"object","properties":{key:{"type":"string","description":val} for key,val in self.fields.items()},
                           "required":list(self.fields),"additionalProperties":False}}}
 
+class StaleTarget(Exception):
+    """O executor confirmou que não houve efeito."""
+
+
 class Registry:
     def __init__(self):
         self.entries = {}
@@ -47,6 +51,9 @@ class Registry:
                 self.private=True
             return {"ok":True,"evidence":result,"ms":round((time.perf_counter()-start)*1000,3)}
         except Exception as exc:
+            if isinstance(exc,StaleTarget):
+                return {"ok":False,"error":"Interface alterada antes da ação. Nenhum efeito.",
+                        "precondition":True,"stale":True,"ms":round((time.perf_counter()-start)*1000,3)}
             if isinstance(exc, PermissionError):
                 self.blocked=True
             if isinstance(exc,KeyError) and name in ("activate_app","attach_window"):
