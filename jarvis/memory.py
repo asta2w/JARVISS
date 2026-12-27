@@ -43,7 +43,9 @@ def style_pair(text):
 
 class Memory:
     """Owner-confirmed records; no automatic promotion of model-generated claims."""
-    def __init__(self, path):
+    def __init__(self, path, *, embedder=None):
+        from .retrieval import HybridIndex
+        self.index = HybridIndex(embedder) if embedder is not None else None
         self.db = sqlite3.connect(path)
         self.db.execute("""CREATE TABLE IF NOT EXISTS memories (
             id INTEGER PRIMARY KEY, kind TEXT NOT NULL, text TEXT NOT NULL,
@@ -134,6 +136,8 @@ class Memory:
                     raise ValueError("Memória anterior inexistente")
             c = self.db.execute("INSERT INTO memories(kind,text,source,created,supersedes) VALUES(?,?,?,?,?)",
                 (kind,text,"owner",datetime.now(timezone.utc).isoformat(),supersedes))
+            if self.index is not None:
+                self.index.clear()
             return c.lastrowid
 
     def styles(self):
@@ -159,8 +163,10 @@ class Memory:
 
         Phrase matches and query coverage help short personal facts outrank
         long records that merely share common words. This remains lexical:
-        synonyms require the optional embedding layer planned separately.
+        an explicitly supplied experimental embedder can add semantic ranking.
         """
+        if self.index is not None:
+            self.index.mode = "lexical"
         query_tokens=[t for t in _tokens(query) if t not in _STOPWORDS]
         words=set(query_tokens)
         if not words:
@@ -195,14 +201,23 @@ class Memory:
                 score+=2.0
             ranked.append((score,row))
         ranked.sort(key=lambda item:(item[0],item[1][4],item[1][0]),reverse=True)
+        ordered=[row for _,row in ranked]
+        if self.index is not None:
+            ordered=self.index.rank(query,rows,ordered)
         return [dict(zip(("id","kind","text","source","created"),row))
-                for _,row in ranked[:5]]
+                for row in ordered[:5]]
 
     def forget(self, ident):
         with self.db:
-            return self.db.execute("DELETE FROM memories WHERE id=?",(ident,)).rowcount
+            count = self.db.execute("DELETE FROM memories WHERE id=?",(ident,)).rowcount
+            if self.index is not None:
+                self.index.clear()
+            return count
 
     def export(self):
         return [dict(zip(("id","kind","text","source","created","active","supersedes"),r))
                 for r in self.db.execute("SELECT id,kind,text,source,created,active,supersedes FROM memories ORDER BY id")]
-    def close(self): self.db.close()
+    def close(self):
+        if self.index is not None:
+            self.index.clear()
+        self.db.close()

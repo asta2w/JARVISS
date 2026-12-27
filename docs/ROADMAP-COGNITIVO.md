@@ -1,0 +1,22 @@
+# Roadmap cognitivo — 26/12/2026
+
+Meta: assistente local que planeja, percebe, age, verifica, aprende com revisao e se adapta sem substituir a base existente. Hardware-alvo: Ryzen 5 5500, RX 7600 8 GB, 16 GB RAM.
+
+| Ordem | Avanco | Estado | Criterio de entrega |
+|---|---|---|---|
+| 1 | Planejamento persistente e retomada | Base implementada | Planos, checkpoints, evidencias e retomada sem repetir efeitos |
+| 2 | Recuperacao de falhas e descoberta de ferramentas | Base implementada | Alternativas fundamentadas, limite de repeticao e catalogo real |
+| 3 | Memoria hibrida | Experimental, codigo e testes unitarios | Comparar Nomic real com BM25 em PT-BR; medir recall, falsos positivos, p50/p95 e recursos; ativar so apos validar |
+| 4 | Proveniencia e consolidacao | Pendente | Sugerir duplicatas/contradicoes; manter origem, data, revisao e aprovacao; nunca fundir automaticamente |
+| 5 | Aprendizagem procedural | Pendente | Transformar sequencias verificadas em propostas tipadas; sandbox, revisao, aprovacao e rollback |
+| 6 | Adaptacao de interfaces | Pendente | Descoberta de controles, reobservacao apos mudanca, verificacao de efeitos em maquetes reais |
+| 7 | Planejamento adaptativo | Pendente | Replanejamento por evidencias, retomada segura, orcamento de acoes e cancelamento |
+| 8 | Roteamento 2B/4B e recursos | Pendente | Medir tarefas novas, contexto, latencia e RAM/VRAM; manter 4B por padrao ate comparar |
+| 9 | Voz e percepcao | Pendente | Avaliar PT-BR real, ruido, nomes, interromper fala e melhorar visao sem vigilancia continua |
+| 10 | Autoaperfeicoamento supervisionado | Pendente | Proposta separada de patch, testes em sandbox, comparacao, revisao humana, rollback; nunca autoaplicar permissao |
+| 11 | Estabilidade e distribuicao | Pendente | Recompilar, smoke test, testes prolongados, integracao e benchmarks isolados, documentar instalacao e reversao |
+
+Cada marco: preservar contratos existentes, testes de regressao, evidencia sanitizada e commit pequeno. Rodadas reais devem ser feitas sem jogos abertos. Nao tratar mocks como inferencia real. Dados privados, pesos e binarios locais permanecem fora do Git.
+
+## Proxima decisao
+Executar o ensaio Nomic real em sessao isolada; se o ganho de recall compensar latencia e falsos positivos, estudar a integracao controlada com o chat e o consumo concorrente. Caso contrario manter lexical e ajustar ou trocar o backend mediante comparacao. Em seguida, implementar catalogo de propostas de procedimentos com aprovacao.

@@ -66,3 +66,10 @@ A base 0.4 foi preservada. Foi criada a branch local `safety/before-cognitive-la
 - A busca semântica por embeddings ainda não foi ativada. O ranking BM25 é lexical e não deve ser descrito como compreensão de sinônimos.
 - O executável atualmente instalado ainda corresponde ao build anterior à última alteração de memória. Recompilar e testar abertura real em sessão sem jogos ativos.
 - Nenhum modelo foi iniciado nesta rodada; nenhum benchmark novo de inferência foi produzido. A linha de base histórica foi arquivada, não reexecutada.
+
+## Memoria hibrida experimental - 26/12/2026
+
+- Indice opcional em RAM, limite de 64 registros, vetores normalizados, fusao por ranking, limiar de similaridade provisoria 0,65 e fallback BM25. Nenhuma migracao SQLite; correcoes e exclusoes invalidam o cache. Chat padrao continua lexical.
+- Backend Nomic local experimental: blob de 274290656 bytes identificado no manifesto Ollama; arquivo de licenca local Apache 2.0. Hash verificado ao iniciar o ensaio, dimensao esperada 768 validada em resposta; ainda nao confirmada por inferencia. Motor CPU separado, dois threads, sem download, sem internet. Ajuda do binario confirmou as opcoes de embedding.
+- 63 testes unitarios aprovados, oito novos com vetores simulados. A porta de seguranca do benchmark recusou a execucao com jogos ativos; nenhum servidor Nomic iniciado, nenhum resultado de inferencia criado.
+- O executavel continua no build anterior. Nao ha ativacao automatica do Nomic. Recompilar e medir em sessao segura antes de promover. Roadmap atualizado em ROADMAP-COGNITIVO.md.

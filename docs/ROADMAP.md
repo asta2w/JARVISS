@@ -34,3 +34,7 @@ Cada etapa precisa de testes de regressão, medições no hardware real, evidên
 ## Benchmark contínuo
 
 Cada rodada tem rótulo imutável, artefatos brutos, manifesto SHA-256, commit e hash do executável. Comparar p50/p95, sucesso por caso, seleção de ferramentas, evidência, memória, latência de primeira ação e consumo de RAM/VRAM. Separar aquecimento e carga de inferência. Nunca misturar sessões com jogo aberto e ensaios isolados.
+
+## Atualizacao de 26/12/2026
+
+O nucleo hibrido opcional e o ensaio Nomic isolado foram implementados, com testes simulados aprovados. A avaliacao real e a ativacao no chat continuam pendentes. Consulte [ROADMAP-COGNITIVO.md](ROADMAP-COGNITIVO.md) para a sequencia atualizada, criterios e limites.

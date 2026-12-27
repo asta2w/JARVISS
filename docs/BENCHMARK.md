@@ -83,3 +83,7 @@ Esse comando somente arquiva os resultados existentes. Não inicia benchmarks. P
 ### Próxima rodada
 
 A bateria 0.4 cognitiva ainda não foi executada. Há jogos abertos nesta sessão; não iniciar llama-server, benchmarks de modelo ou testes de carga até a sessão de jogo terminar. A próxima execução deve começar pela suíte unitária e smoke test do executável, depois núcleo, controle em maquete, integração, voz e modelos em sessões isoladas.
+
+## Memoria hibrida experimental - 26/12/2026
+
+63/63 testes unitarios passaram, incluindo oito testes com vetores artificiais (nao inferencia). O comando `python -m benchmarks.memory_semantic --run --label nomic-isolated-01` recusou iniciar enquanto havia jogos ativos, como previsto. Nenhum resultado de recall/latencia Nomic real foi produzido. O ensaio futuro usa oito fatos ficticios e dez consultas, inclui dois negativos, mede recall@1, recall@5, p50/p95 e separa indice frio e quente. O limiar 0,65 e provisório. Com 10 amostras, o p95 por posto mais proximo corresponde ao maximo; a amostra nao permite generalizacao. Artefato JSON novo em results/ e apenas dados ficticios; o arquivo de evidencia historico permanece intacto.

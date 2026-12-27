@@ -68,3 +68,7 @@ Quando uma ferramenta falha, o agente pode escolher outra estratégia. Uma repet
 ## Histórico de benchmarks
 
 Os resultados brutos históricos ficam em `results/`. Para preservar uma linha de base sem executar modelos, use `python -m benchmarks.archive --label nome-unico`. O arquivo contém manifesto SHA-256 e cópias verificadas em `evidence/benchmarks/`; nunca reutilize um rótulo existente.
+
+## Memoria hibrida experimental
+
+A busca BM25 continua sendo o padrao. O indice opcional em RAM combina ranking lexical e vetorial por fusao de rankings, sem alterar o banco existente. Por enquanto, Nomic e avaliado exclusivamente em base ficticia, com CPU e dois threads, servidor local efemero e sem downloads. Nao inicia no chat normal. O ensaio recusa jogos conhecidos em execucao e outro motor ativo. Para avaliar em sessao isolada: `python -m benchmarks.memory_semantic --run --label nomic-isolated-01`. Veja `docs/ROADMAP-COGNITIVO.md`.
