@@ -33,6 +33,10 @@ class Memory:
             active INTEGER NOT NULL DEFAULT 1)""")
         self.db.execute("""CREATE TABLE IF NOT EXISTS tasks (
             id TEXT PRIMARY KEY, status TEXT NOT NULL, updated TEXT NOT NULL)""")
+        self.db.execute("""CREATE TABLE IF NOT EXISTS task_plans (
+            id TEXT PRIMARY KEY, goal TEXT NOT NULL, status TEXT NOT NULL,
+            steps TEXT NOT NULL, current_step INTEGER NOT NULL DEFAULT 0,
+            created TEXT NOT NULL, updated TEXT NOT NULL)""")
         self.db.commit()
 
     def task(self, ident, status):
@@ -44,6 +48,59 @@ class Memory:
     def recover(self):
         with self.db:
             return self.db.execute("UPDATE tasks SET status='interrupted' WHERE status IN ('running','executing')").rowcount
+
+    def create_plan(self, goal, steps):
+        import json, uuid
+        if not isinstance(goal, str) or not 1 <= len(goal.strip()) <= 500:
+            raise ValueError("Objetivo inválido")
+        if not isinstance(steps, list) or not 1 <= len(steps) <= 12:
+            raise ValueError("O plano deve conter de 1 a 12 etapas")
+        clean=[]
+        for step in steps:
+            if not isinstance(step, str) or not 1 <= len(step.strip()) <= 240:
+                raise ValueError("Etapa inválida")
+            clean.append({"title":step.strip(),"status":"pending","note":""})
+        ident=uuid.uuid4().hex[:16]
+        now=datetime.now(timezone.utc).isoformat()
+        with self.db:
+            self.db.execute("INSERT INTO task_plans VALUES (?,?,?,?,?,?,?)",
+                            (ident,goal.strip(),"active",json.dumps(clean,ensure_ascii=False),0,now,now))
+        return self.get_plan(ident)
+
+    def update_plan(self, ident, step_index, status, note=""):
+        import json
+        if status not in ("pending","in_progress","completed","blocked"):
+            raise ValueError("Estado inválido")
+        if not isinstance(note,str) or len(note)>500:
+            raise ValueError("Nota inválida")
+        if status=="completed" and not note.strip():
+            raise ValueError("Conclusão exige evidência resumida")
+        row=self.db.execute("SELECT steps,status FROM task_plans WHERE id=?",(ident,)).fetchone()
+        if not row:
+            raise ValueError("Plano inexistente")
+        steps=json.loads(row[0])
+        if type(step_index) is not int or not 0 <= step_index < len(steps):
+            raise ValueError("Etapa inexistente")
+        if status in ("in_progress","completed") and any(s["status"]!="completed" for s in steps[:step_index]):
+            raise ValueError("Conclua as etapas anteriores primeiro")
+        steps[step_index].update(status=status,note=note)
+        current=next((i for i,s in enumerate(steps) if s["status"] in ("pending","in_progress","blocked")),len(steps))
+        plan_status="completed" if all(s["status"]=="completed" for s in steps) else "blocked" if any(s["status"]=="blocked" for s in steps) else "active"
+        with self.db:
+            self.db.execute("UPDATE task_plans SET steps=?,current_step=?,status=?,updated=? WHERE id=?",
+                            (json.dumps(steps,ensure_ascii=False),current,plan_status,datetime.now(timezone.utc).isoformat(),ident))
+        return self.get_plan(ident)
+
+    def get_plan(self, ident):
+        import json
+        row=self.db.execute("SELECT id,goal,status,steps,current_step,created,updated FROM task_plans WHERE id=?",(ident,)).fetchone()
+        if not row:
+            raise ValueError("Plano inexistente")
+        return dict(zip(("id","goal","status","steps","current_step","created","updated"),row)) | {"steps":json.loads(row[3])}
+
+    def list_plans(self):
+        rows=self.db.execute("SELECT id,goal,status,current_step,updated FROM task_plans WHERE status IN ('active','blocked') ORDER BY updated DESC LIMIT 10").fetchall()
+        return [dict(zip(("id","goal","status","current_step","updated"),row)) for row in rows]
 
     def remember(self, kind, text, supersedes=None):
         if kind=="style":

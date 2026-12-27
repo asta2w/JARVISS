@@ -8,3 +8,17 @@ A versão 0.4 já validou editores locais e captura de janelas. Priorizar mais e
 4. **Contexto e memória.** Avaliar recuperação de trechos com Nomic já instalado, comparar com a lexical, medir correções e contradições. Permitir retomada de tarefas revisadas sem repetir efeitos.
 5. **Recursos.** Medir estabilidade prolongada e uso em repouso. Jogos exigem cena escolhida e condições comparáveis para medir FPS médio, 1% lows e frametimes. O modo manual de pausa já libera o motor.
 6. **Pesquisa.** Manter a escolha de arquitetura provisória até poder comparar A/B com Python suportado. Propostas de habilidades treináveis e controle físico só entram após avaliação isolada, revisão e possibilidade de desfazer.
+
+
+## Camada cognitiva — sequência de implementação
+
+1. **Planejamento persistente (implementado inicialmente).** Planos de até 12 etapas, confirmação na criação, checkpoints, retomada e encerramento verificável.
+2. **Recuperação controlada (implementado inicialmente).** Permitir estratégia alternativa após falha e impedir repetição idêntica sem mudança de contexto.
+3. **Descoberta de capacidades (implementado inicialmente).** Consultar ferramentas efetivamente registradas, incluindo as disponibilizadas por contexto.
+4. **Memória contextual.** Melhorar busca híbrida lexical/semântica, temporalidade, proveniência, confiança e consolidação sob autorização. Não promover automaticamente afirmações do modelo a fatos pessoais.
+5. **Aprendizagem procedural.** Propor habilidades a partir de sequências verificadas, executar em sandbox e exigir revisão/aprovação antes de disponibilizar.
+6. **Adaptação de interfaces.** Observação, hipóteses, exploração somente leitura, validação de controles e ações com aprovação individual; ampliar layouts e aplicativos de teste.
+7. **Autoaperfeiçoamento supervisionado.** Diagnóstico de gargalos, proposta de patch, testes isolados, comparação com baseline, revisão, rollback e promoção explícita.
+8. **Roteamento de modelos.** Decisão por capacidade necessária, custo de contexto, latência, VRAM/RAM e disponibilidade; fallback sem obrigar escolha manual.
+
+Cada etapa precisa de testes de regressão, medições no hardware real, evidências reproduzíveis e rollback. Não trocar o modelo padrão nem introduzir serviços externos sem comparação e autorização.

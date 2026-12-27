@@ -88,4 +88,40 @@ def install(reg,folder,mem,approve,cancel,window=None,provisional=None):
                      {"text":"Fato curto e não sensível"},remember),effect=True)
         reg.add(Tool("save_note","Cria um novo arquivo de texto no espaço do JARVIS após confirmação.",
                      {"text":"Texto completo da nota"},note),effect=True)
+    def start_plan(goal,steps_json):
+        try:
+            steps=json.loads(steps_json)
+        except (TypeError,json.JSONDecodeError):
+            raise ValueError("Etapas devem ser uma lista JSON")
+        if not isinstance(steps,list) or any(not isinstance(x,str) for x in steps):
+            raise ValueError("Etapas inválidas")
+        confirm("Salvar o plano desta tarefa no histórico local?\\n\\n"+goal)
+        return mem.create_plan(goal,steps)
+    def update_plan(plan_id,step_index,status,note_text):
+        try:
+            index=int(step_index)
+        except (TypeError,ValueError):
+            raise ValueError("Índice inválido")
+        return mem.update_plan(plan_id,index,status,note_text)
+    def get_plan(plan_id):
+        return mem.get_plan(plan_id)
+    reg.add(Tool("start_plan","Cria um plano local persistente para uma tarefa com várias etapas. steps_json deve ser uma lista JSON de títulos curtos. Requer confirmação.",
+                 {"goal":"Objetivo resumido","steps_json":"Lista JSON de 1 a 12 etapas"},start_plan),effect=True)
+    reg.add(Tool("update_plan","Atualiza o estado de uma etapa após verificar seu resultado. Conclusão exige evidência resumida. Status: pending, in_progress, completed ou blocked.",
+                 {"plan_id":"ID retornado por start_plan","step_index":"Índice da etapa começando em zero","status":"pending, in_progress, completed ou blocked","note_text":"Evidência resumida, sem dados privados"},update_plan),effect=True)
+    reg.add(Tool("get_plan","Recupera objetivo, etapas e progresso de um plano persistido.",
+                 {"plan_id":"ID do plano"},get_plan))
+    reg.add(Tool("list_active_plans","Lista tarefas persistidas que ainda estão ativas ou bloqueadas, para permitir retomada.",
+                 {},mem.list_plans))
+    def discover_capabilities(query):
+        wanted=terms(query)
+        rows=[]
+        for tool in reg.entries.values():
+            score=len(wanted & terms(tool.name+" "+tool.description))
+            if not wanted or score:
+                rows.append((score,{"name":tool.name,"description":tool.description,"effect":tool.name in reg.effects}))
+        rows.sort(key=lambda item:(item[0],item[1]["name"]),reverse=True)
+        return [item for _,item in rows[:12]]
+    reg.add(Tool("discover_capabilities","Pesquisa as ferramentas e habilidades atualmente disponíveis. Não executa nenhuma ação.",
+                 {"query":"Objetivo ou capacidade que deseja encontrar"},discover_capabilities))
     return reg

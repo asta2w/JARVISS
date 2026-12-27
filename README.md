@@ -56,3 +56,10 @@ Ambiente validado com Python 3.14.10 x64, PySide6 6.12.1 e Pillow 13.0.0 já pre
 Feche o JARVIS. Confira git status e preserve mudanças locais antes de trocar de versão. A versão 0.3 está no commit a2904dc, com a barra. O Git não altera o EXE local ignorado. Para desativar, basta manter o programa fechado. Para remoção, salve as notas e memórias que desejar e remova apenas a pasta deste projeto. Ollama, pesos originais, documentos do Skydive e Python são independentes.
 
 Veja docs/STATUS.md, docs/BENCHMARK.md, docs/ROADMAP.md e docs/DECISOES.md.
+
+
+## Planejamento e retomada de tarefas
+
+Para objetivos com várias ações, o agente pode propor um plano persistente de até 12 etapas. A criação pede confirmação. O progresso é guardado no SQLite local e pode ser retomado com `list_active_plans` e `get_plan`. As etapas só devem ser marcadas como concluídas após evidência verificável. A descoberta de capacidades consulta as ferramentas realmente disponíveis; ela não executa essas ferramentas.
+
+Quando uma ferramenta falha, o agente pode escolher outra estratégia. Uma repetição idêntica com os mesmos argumentos é bloqueada na mesma tarefa para evitar ciclos sem progresso. Essa proteção não substitui a verificação de efeitos externos.

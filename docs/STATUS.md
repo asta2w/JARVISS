@@ -22,3 +22,26 @@ A evolução desta versão está em docs/ENSAIOS-04.md. Os testes exigem instân
 ## Retomada
 
 Execute python -m unittest discover -s tests -v e confira git status. A próxima prioridade é ampliar os casos inéditos de uso de ferramentas e reduzir chamadas desnecessárias. Compare com as evidências da versão 0.3 antes de trocar o modelo padrão. Nenhum serviço precisa ficar ligado para retomar.
+
+
+## Camada cognitiva inicial · 26/12/2026
+
+A base 0.4 foi preservada. Foi criada a branch local `safety/before-cognitive-layer-20261226` antes das alterações.
+
+- Planejamento persistente: tabela `task_plans` no SQLite, planos de 1–12 etapas, estados pending/in_progress/completed/blocked, progresso e recuperação por ID.
+- `start_plan` grava um plano após confirmação do usuário; `update_plan`, `get_plan` e `list_active_plans` atualizam e recuperam o progresso.
+- `discover_capabilities` consulta o registro dinâmico de ferramentas sem executar ações.
+- O contrato do agente orienta planejamento para objetivos com três ou mais ações, recuperação de planos e uso contextual da memória.
+- Recuperação: uma ferramenta que falhou pode ser seguida por uma estratégia alternativa; a mesma chamada idêntica com os mesmos argumentos não é executada novamente na mesma tarefa.
+- A suíte completa passou: 51 testes. Inclui ciclo de plano, aprovação, limites, descoberta e recuperação.
+
+**Limites desta entrega:** não há aprendizagem autônoma de modelos, geração automática de novas ferramentas, memória semântica vetorial, adaptação visual geral ou autoedição do núcleo. Essas etapas permanecem no roadmap e exigem ensaios próprios. O executável precisa ser recompilado para incorporar o código novo.
+
+
+## Build da camada cognitiva · 26/12/2026
+
+- `python -m compileall -q jarvis tests`: aprovado.
+- `python -m unittest discover -s tests -v`: 51/51 aprovados.
+- `python scripts/build.py`: concluído com código 0.
+- Novo `JARVIS.exe`: 49.787.781 bytes; SHA-256 `9a6bf24faafb92be90faeff7549fca4d5a3d9d7162796c80949c7fd9e450159a`.
+- O smoke test de abertura real ficou pendente porque havia jogos em execução; não iniciar o JARVIS nem benchmarks pesados enquanto o usuário estiver jogando. Fazer esse teste quando houver uma janela segura.

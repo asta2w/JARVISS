@@ -12,3 +12,7 @@ Projeto novo; não restaurar projetos apagados. Dados antigos são hipóteses, n
 - Registrar build, parâmetros, hardware, p50/p95, sucesso real, falhas e resultados brutos. Não misturar teste simulado com inferência ou benchmark Windows.
 - Antes de editar: leia README, docs/STATUS.md e docs/BENCHMARK.md. Rode python -m unittest discover -s tests -v após mudanças.
 - Entregue incrementos pequenos, commit local e status honesto. Não avance para integração ampla até validar P0/P1.
+- Para objetivos com três ou mais ações, use planos persistentes apenas após confirmação; atualize checkpoints com evidência e permita retomada por list_active_plans/get_plan.
+- Após falha, escolha alternativa fundamentada; não repita chamada idêntica com os mesmos argumentos na mesma tarefa.
+- Descoberta de capacidades deve refletir somente ferramentas registradas e nunca executar durante a descoberta.
+- Aprendizagem procedural e autoaperfeiçoamento exigem sandbox, testes, revisão, autorização e rollback; nunca promover automaticamente afirmações do modelo a memória pessoal.

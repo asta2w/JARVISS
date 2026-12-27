@@ -50,6 +50,17 @@ class CoreTests(unittest.TestCase):
     def test_cancel(self):
         c=Event(); c.set()
         self.assertEqual(Agent(Scripted(),self.r).run("teste",cancel=c)["status"],"cancelled")
+    def test_recovery_allows_alternative_tool(self):
+        e=Scripted(call("read_text",{"path":"no.txt"}),call("local_time",{}),answer("horário consultado"))
+        result=Agent(e,self.r).run("consulte")
+        self.assertEqual(result["status"],"answered")
+        self.assertEqual(sum(1 for event in result["trace"] if event["event"]=="tool_end"),2)
+    def test_recovery_stops_identical_failed_call(self):
+        failed=call("read_text",{"path":"no.txt"})
+        e=Scripted(failed,failed)
+        result=Agent(e,self.r).run("leia")
+        self.assertEqual(result["status"],"recovery_stopped")
+        self.assertEqual(sum(1 for event in result["trace"] if event["event"]=="tool_end"),1)
     def test_budget(self):
         e=Scripted(call("local_time",{}),call("local_time",{}))
         self.assertEqual(Agent(e,self.r,max_steps=2).run("teste")["status"],"budget_exhausted")

@@ -24,3 +24,15 @@ Referências consultadas
 - [Acessibilidade no Electron](https://www.electronjs.org/docs/latest/tutorial/accessibility)
 - [Proteção do PyAutoGUI](https://pyautogui.readthedocs.io/en/latest/index.html)
 - [Regras do Discord](https://support.discord.com/hc/en-us/articles/115002192352-Automated-User-Accounts-Self-Bots)
+
+
+## Retomada após camada cognitiva inicial · 26/12/2026
+
+- Branch de segurança: `safety/before-cognitive-layer-20261226`.
+- Novos arquivos: `tests/test_planning.py`.
+- Alterados: `jarvis/memory.py`, `jarvis/skills.py`, `jarvis/core.py`, `tests/test_core.py`.
+- O SQLite cria a tabela `task_plans` automaticamente; as memórias existentes não são apagadas nem migradas destrutivamente.
+- Ferramentas novas: `start_plan`, `update_plan`, `get_plan`, `list_active_plans`, `discover_capabilities`.
+- Testes atuais: 51/51 passaram após as alterações.
+- Build concluído: JARVIS.exe com SHA-256 `9a6bf24faafb92be90faeff7549fca4d5a3d9d7162796c80949c7fd9e450159a`. 51/51 testes passaram. Smoke test de abertura real pendente até o usuário terminar os jogos em execução.
+- Próximo: executar `python -m benchmarks.executable` em janela segura; depois avançar memória contextual e adaptação em maquetes.
