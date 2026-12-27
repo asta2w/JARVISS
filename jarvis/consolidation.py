@@ -12,18 +12,22 @@ def setup(db):
         PRIMARY KEY(left_id,right_id))""")
 
 
-def reason(a,b):
-    if a["kind"]!=b["kind"] or a["kind"]=="style": return None
-    def normalize(text):
-        return " ".join(unicodedata.normalize("NFC",text).casefold().split())
-    x,y=map(normalize,(a["text"],b["text"]))
-    if x==y: return "Duplicata provável"
+def features(row):
+    value=" ".join(unicodedata.normalize("NFC",row["text"]).casefold().split())
+    keys=set()
     for sep in ("=",":"):
-        key,mark,value=x.partition(sep)
-        other,_,second=y.partition(sep)
-        if mark and key.strip() and key.strip()==other.strip() and value.strip() and second.strip():
-            return "Valores a comparar"
-    u,v=(set(_tokens(t))-_STOPWORDS for t in (x,y))
+        key,mark,other=value.partition(sep)
+        if mark and key.strip() and other.strip():
+            keys.add((sep,key.strip()))
+    return row["kind"],value,keys,set(_tokens(value))-_STOPWORDS
+
+
+def compare(first,second):
+    kind,x,keys,u=first
+    other,y,more,v=second
+    if kind!=other or kind=="style": return None
+    if x==y: return "Duplicata provável"
+    if keys & more: return "Valores a comparar"
     shared=len(u & v)
     if shared>=2 and shared/max(len(u),len(v))>=.65:
         return "Possível divergência ou repetição"
@@ -34,12 +38,12 @@ def suggestions(mem,limit=24):
     seen=defaultdict(list)
     reviewed=set(mem.db.execute("SELECT left_id,right_id FROM memory_reviews WHERE undone IS NULL"))
     pairs=[]
+    cache={}
     for right in reversed(mem.export()):
         if not right["active"] or right["kind"]=="style": continue
-        keys=set(_tokens(right["text"]))-_STOPWORDS
-        keys.add(("exact"," ".join(right["text"].casefold().split())))
-        for sep in ("=",":"):
-            if sep in right["text"]: keys.add((sep,right["text"].split(sep,1)[0].strip().casefold()))
+        desc=features(right)
+        cache[right["id"]]=desc
+        keys=desc[3] | desc[2] | {("exact",desc[1])}
         candidates={}
         for key in keys:
             for newer in seen[key][-24:]:
@@ -48,7 +52,7 @@ def suggestions(mem,limit=24):
         for ident in sorted(candidates,reverse=True):
             if (right["id"],ident) in reviewed: continue
             newer=candidates[ident]
-            why=reason(right,newer)
+            why=compare(desc,cache[ident])
             if why: pairs.append((why,right,newer))
             if len(pairs)>=limit: return pairs
     return pairs
@@ -58,7 +62,7 @@ def review(mem,pair,text,*,approved=False):
     """Texto ausente registra uma decisão de manter as duas memórias."""
     if approved is not True: raise PermissionError()
     why,a,b=pair
-    if a["id"]>=b["id"] or not why or reason(a,b)!=why: raise ValueError("Par inválido")
+    if a["id"]>=b["id"] or not why or compare(features(a),features(b))!=why: raise ValueError("Par inválido")
     if text is not None and not 1<=len(text.strip())<=2000: raise ValueError("Texto inválido")
     db=mem.db
     now=datetime.now(timezone.utc).isoformat()

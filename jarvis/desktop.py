@@ -39,9 +39,12 @@ QMenu { padding:6px; }
 QMenu::item { padding:8px 22px; border-radius:6px; }
 QMenu::item:selected { background:#2a394d; }
 QMenu::separator { height:1px; background:#334153; margin:4px; }
-QListWidget,QDialog QLineEdit { border:1px solid #354051; background:#0e141f; padding:6px; }
+QListWidget,QDialog QLineEdit,QDialog QPlainTextEdit,QDialog QTextEdit {
+  border:1px solid #354051; background:#0e141f; padding:8px; color:#eff3ff;
+  selection-background-color:#3e5389; selection-color:#ffffff; border-radius:7px;
+}
 QListWidget::item { padding:8px; }
-QListWidget::item:selected { background:#28455a; }
+QListWidget::item:selected { background:#334370; color:#ffffff; }
 QScrollBar:vertical { width:6px; background:transparent; }
 QScrollBar::handle:vertical { background:#476074; border-radius:3px; min-height:20px; }
 QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }

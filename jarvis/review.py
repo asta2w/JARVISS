@@ -47,7 +47,9 @@ def review_memories(owner,mem):
         if not pair: return
         why,a,b=pair
         def show(row):
-            return f"#{row['id']}   ·   {row['source']}   ·   {row['created'][:19]} UTC\n{row['text']}"
+            origin={"owner":"Registro pessoal","owner-review":"Revisão manual"}.get(row["source"],row["source"])
+            date=row["created"][:19].replace("T"," ")
+            return f"#{row['id']}   ·   {origin}   ·   {date} UTC\n{row['text']}"
         preview.setPlainText(show(a)+"\n\n"+(show(b) if why else f"Restaurar #{b[0]} e #{b[1]}"))
         edit.setPlainText(b["text"] if why else "")
 
