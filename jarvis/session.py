@@ -3,7 +3,7 @@ import time
 import uuid
 import base64
 from .server import checked, STATE, Server
-from .core import Agent, CONTRACT
+from .core import Agent, CONTRACT, ECONOMY_CONTRACT
 from .memory import Memory
 from .procedures import valid, record
 import sqlite3
@@ -33,9 +33,16 @@ class Session:
     def contract(self,mem):
         prefs={axis:value for axis,(_,value) in mem.styles().items()}
         prefs.update(self.provisional)
-        if not prefs: return CONTRACT
-        return CONTRACT+"\nEstilo preferido, salvo se o pedido atual indicar outro. "+", ".join(
+        base=ECONOMY_CONTRACT if self.server.backend=="cpu" else CONTRACT
+        if not prefs: return base
+        return base+"\nEstilo preferido, salvo se o pedido atual indicar outro. "+", ".join(
             f"{key} = {value}" for key,value in sorted(prefs.items()))
+
+    def optimize(self,reg):
+        if self.server.backend=="cpu" and "discover_capabilities" in reg.entries and not reg.observe:
+            reg.compact=True
+            reg.entries["discover_capabilities"].description=(
+                "Descubra e habilite ferramentas para arquivos, aplicativos, planos, notas, pesquisa, memória ou preferências antes de usá-las.")
 
     def prime(self,cancel):
         from .skills import install
@@ -43,6 +50,7 @@ class Session:
         folder.mkdir(exist_ok=True)
         with storage() as mem:
             reg=install(build_registry(folder,mem),folder,mem,lambda _:False,cancel,provisional=self.provisional)
+            self.optimize(reg)
             self.server.engine.prime([{"role":"system","content":self.contract(mem)},{"role":"user","content":"Olá"}],reg.specs(),cancel)
 
     def run(self, text, emit, cancel, panel=False, *, model="auto", window=None, png=None, combined=False, approve=None):
@@ -53,6 +61,13 @@ class Session:
             try:
                 folder = checked(STATE/"workspace")
                 folder.mkdir(exist_ok=True)
+                if self.server.monitor and self.server.monitor.state!="ok":
+                    self.server.close()
+                if png and self.server.proc and self.server.backend=="cpu" and self.server.proc.poll() is None:
+                    from .budget import GIB,free_ram,dedicated_bytes
+                    if dedicated_bytes()>3*GIB or free_ram()<4*GIB:
+                        status="vision_deferred"
+                        return {"status":status,"trace":[],"answer":"A GPU está ocupada. Compartilhe os controles da janela para continuar sem imagem."}
                 if model!=self.server.requested or (png and not self.server.vision and self.server.proc):
                     self.server.close()
                     self.server=Server(model=model,vision=True if png else (None if self.auto_vision else False))
@@ -61,6 +76,7 @@ class Session:
                     if png or (not self.server.auto_vision and self.server.vision):
                         self.server=Server(model=model,vision=True if png else (None if self.auto_vision else False))
                     emit({"event":"loading"})
+                self.server.complex_task=bool(window or png or len(text)>1200 or len(self.history)>=4)
                 engine = self.server.start(cancel)
                 if cold:
                     emit({"event":"ready","ms":self.server.load_ms,"visual":bool(self.server.vision)})
@@ -75,7 +91,9 @@ class Session:
                 if png and not (window and combined):
                     from .tools import Registry
                     registry=Registry()  # Imagem avulsa é uma consulta somente leitura.
-                agent = Agent(engine, registry, max_steps=7 if approve else 5)
+                self.optimize(registry)
+                agent = Agent(engine, registry, max_steps=7 if approve else 5,
+                              max_history_chars=4500 if self.server.ctx<8192 else 12000)
                 agent.contract = self.contract(mem)
                 agent.history = self.history
                 observed=[]
@@ -105,7 +123,7 @@ class Session:
             finally:
                 mem.task(ident,status)
                 self.last = time.monotonic()
-                if status not in ("answered","denied","unconfirmed") or (png and not self.auto_vision):
+                if (self.server.monitor and self.server.monitor.state!="ok") or status not in ("answered","denied","unconfirmed","vision_deferred") or (png and not self.auto_vision):
                     self.server.close()
 
     def close(self):

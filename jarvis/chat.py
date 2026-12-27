@@ -446,9 +446,11 @@ class Chat(Desktop):
         kind=e["event"]
         if kind=="ready":
             self.metrics["load"].setText(f"{e['ms']/1000:.2f} s")
-            self.engine_label.setText("Vulkan   ·   "+("texto e visão" if e["visual"] else "texto"))
+            server=self.session.server
+            self.engine_label.setText(("CPU econômica" if server.backend=="cpu" else "Vulkan")+"  ·  "+server.model+("  ·  visão" if e["visual"] else ""))
+            if server.reason: self.log(server.reason)
             self.task_load=e["ms"]
-            self.save_stats({"type":"start","model":self.session.server.model,"ms":e["ms"],"vision":e["visual"]})
+            self.save_stats({"type":"start","backend":server.backend,"ctx":server.ctx,"model":server.model,"ms":e["ms"],"vision":e["visual"]})
             self.log("Motor pronto")
         elif kind=="priming":
             self.state("Preparando a conversa…")

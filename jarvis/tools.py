@@ -27,6 +27,8 @@ class StaleTarget(Exception):
 class Registry:
     def __init__(self):
         self.entries = {}
+        self.compact = False
+        self.revealed = set()
         self.blocked = False
         self.private = False
         self.observe = None
@@ -37,7 +39,10 @@ class Registry:
         self.entries[tool.name] = tool
         if effect:
             self.effects.add(tool.name)
-    def specs(self): return [t.spec() for t in self.entries.values() if self.available(t.name)]
+    def specs(self):
+        visible={"local_time","system_info","discover_capabilities"} | self.revealed
+        return [t.spec() for t in self.entries.values() if self.available(t.name)
+                and (not self.compact or self.observe or t.name in visible)]
     def invoke(self, name, args):
         start = time.perf_counter()
         try:
@@ -47,6 +52,14 @@ class Registry:
             if not isinstance(args, dict) or set(args) != set(tool.fields) or any(not isinstance(x,str) or len(x)>2000 for x in args.values()):
                 raise ValueError("Argumentos inválidos")
             result = tool.run(**args)
+            if self.compact and name=="discover_capabilities":
+                names={r["name"] for r in result if r["name"]!=name}
+                self.revealed.update(names or self.entries)
+                if names & {"get_plan","start_plan","update_plan","list_active_plans","revise_plan"}:
+                    self.revealed.update({"get_plan","start_plan","update_plan","list_active_plans","revise_plan"})
+                if names & {"list_files","read_text"}: self.revealed.update({"list_files","read_text"})
+                if names & {"list_apps","attach_window","activate_app"}:
+                    self.revealed.update({"list_apps","attach_window","activate_app"})
             if name.startswith("routine_") or name in ("adapt_style","search_research","activate_app","list_apps","remember","save_note"):
                 self.private=True
             return {"ok":True,"evidence":result,"ms":round((time.perf_counter()-start)*1000,3)}

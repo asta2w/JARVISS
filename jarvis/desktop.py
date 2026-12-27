@@ -353,7 +353,16 @@ class Desktop(QWidget):
                 break
             self.handle(event)
         if time.monotonic()>=self.next_check:
-            self.next_check=time.monotonic()+5
+            self.next_check=time.monotonic()+1
+            server=self.session.server
+            monitor=server.monitor
+            pressure=monitor.state if monitor else "ok"
+            if pressure!="ok" and not self.busy and server.proc:
+                server.close()
+                self.state("Em repouso para liberar memória")
+            elif pressure=="critical" and self.busy and not self.cancel.is_set():
+                self.cancel.set()
+                self.state("Interrompendo por pressão de memória")
             if self.session.server.proc and not self.cancel.is_set() and system_info()["ram_livre_GiB"]<1.5:
                 self.stop()
                 if not self.busy:
@@ -365,7 +374,7 @@ class Desktop(QWidget):
                 return
             if not self.paused and self.pending:
                 self.next_task()
-            if self.session.server.proc and time.monotonic()-self.session.last>150:
+            if self.session.server.proc and time.monotonic()-self.session.last>self.session.server.idle:
                 self.session.server.close()
                 self.state("Em repouso")
         if self.voice.proc and self.voice.proc.poll() is not None:
