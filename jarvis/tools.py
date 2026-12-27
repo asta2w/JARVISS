@@ -57,10 +57,12 @@ class Registry:
                 self.revealed.update(names or self.entries)
                 if names & {"get_plan","start_plan","update_plan","list_active_plans","revise_plan"}:
                     self.revealed.update({"get_plan","start_plan","update_plan","list_active_plans","revise_plan"})
+                if names & {"search_memory","remember","revise_memory"}:
+                    self.revealed.update({"search_memory","remember","revise_memory"})
                 if names & {"list_files","read_text"}: self.revealed.update({"list_files","read_text"})
                 if names & {"list_apps","attach_window","activate_app"}:
                     self.revealed.update({"list_apps","attach_window","activate_app"})
-            if name.startswith("routine_") or name in ("adapt_style","search_research","activate_app","list_apps","remember","save_note"):
+            if name.startswith("routine_") or name in ("adapt_style","search_research","activate_app","list_apps","remember","revise_memory","save_note"):
                 self.private=True
             return {"ok":True,"evidence":result,"ms":round((time.perf_counter()-start)*1000,3)}
         except Exception as exc:
@@ -111,7 +113,7 @@ def build_registry(workspace, memory, apps=None):
         items = sorted(islice(resolve(path).iterdir(),101),key=lambda p:p.name)
         return {"path":path,"entries":[p.name for p in items[:100]],"truncated":len(items)>100}
     r = Registry()
-    r.add(Tool("local_time","Consulta a data e a hora local reais.",{},lambda:{"time":datetime.now().astimezone().isoformat()}))
+    r.add(Tool("local_time","Consulta a data e a hora local reais.",{},lambda:{"time":datetime.now().astimezone().isoformat(timespec="seconds")}))
     r.add(Tool("system_info","Consulta sistema, arquitetura, RAM livre e espaço do disco C.",{},system_info))
     r.add(Tool("list_files","Descobre arquivos. Liste a raiz e use read_text para obter o conteúdo.",{"path":"Use . por padrão ou nome da subpasta."},list_dir))
     r.add(Tool("read_text","Lê texto local no workspace autorizado, até 8 KiB.",{"path":"Caminho relativo."},read_text))

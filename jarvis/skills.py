@@ -49,6 +49,34 @@ def install(reg,folder,mem,approve,cancel,window=None,provisional=None):
             raise RuntimeError("Não foi possível confirmar a memória")
         return {"id":ident,"gravada":True}
 
+    seen={}
+    def search(query):
+        seen.clear()
+        rows=mem.search(query)
+        seen.update((str(row["id"]),row["text"]) for row in rows
+                    if row["kind"]=="personal" and row["source"]=="owner")
+        return rows
+
+    def revise_memory(memory_id,operation,text):
+        if memory_id not in seen: raise ValueError()
+        ident=int(memory_id)
+        old=seen.pop(memory_id)
+        def current():
+            return mem.db.execute("SELECT text FROM memories WHERE id=? AND active=1 AND kind='personal' AND source='owner'",(ident,)).fetchone()
+        if current()!=(old,): raise ValueError()
+        if operation=="corrigir" and text.strip() and text.strip()!=old:
+            confirm(f"Corrigir esta memória pessoal? A versão anterior ficará inativa.\n\n{old}\n\nNova versão\n{text}")
+            if current()!=(old,): raise ValueError()
+            new=mem.remember("personal",text.strip(),supersedes=ident)
+            if current() or not mem.db.execute("SELECT 1 FROM memories WHERE id=? AND active=1 AND text=?",(new,text.strip())).fetchone():
+                raise RuntimeError()
+            return {"corrigida":True,"id":new}
+        if operation=="excluir" and not text:
+            confirm(f"Excluir permanentemente este registro? Versões anteriores não serão apagadas.\n\n{old}")
+            if current()!=(old,) or mem.forget(ident)!=1 or current(): raise RuntimeError()
+            return {"excluida":True,"id":ident}
+        raise ValueError()
+
     def adapt_style(aspecto,valor,duracao):
         style_pair(f"{aspecto} = {valor}")
         if cancel.is_set() or duracao not in ("conversa","permanente"):
@@ -84,6 +112,10 @@ def install(reg,folder,mem,approve,cancel,window=None,provisional=None):
         if checked(STATE/"fontes.json").is_file():
             reg.add(Tool("search_research","Busca nos 14 documentos do Skydive fornecidos sobre o projeto JARVIS. Cite a fonte e a linha.",
                          {"query":"Termos importantes para a busca documental"},research))
+        if "search_memory" in reg.entries:
+            reg.entries["search_memory"].run=search
+            reg.add(Tool("revise_memory","Corrigir ou excluir uma memória pessoal a pedido explícito. Consulte search_memory antes. Requer confirmação.",
+                         {"memory_id":"ID da última busca","operation":"corrigir ou excluir","text":"Novo fato ou string vazia para excluir"},revise_memory),effect=True)
         reg.add(Tool("remember","Gravação permanente mediante pedido explícito de persistência. Nunca para conversa casual.",
                      {"text":"Fato curto e não sensível"},remember),effect=True)
         reg.add(Tool("save_note","Cria um novo arquivo de texto no espaço do JARVIS após confirmação.",

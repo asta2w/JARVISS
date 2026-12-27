@@ -53,7 +53,7 @@ MINT="#83edd0"
 DIM="#9bafc7"
 CORAL="#ffaea4"
 LABELS={"observe_screen":"Lendo janela","start_plan":"Criar plano","revise_plan":"Revisar plano","update_plan":"Registrar progresso","get_plan":"Consultar plano","point_control":"Apontar com o mouse","adapt_style":"Estilo de resposta","locate_control":"Localizar controle","attach_window":"Conectar janela","append_text":"Acrescentar texto","local_time":"Relógio","system_info":"Sistema","list_files":"Pasta local",
-        "read_text":"Leitura de arquivo","search_memory":"Memória","remember":"Salvar memória",
+        "read_text":"Leitura de arquivo","search_memory":"Memória","remember":"Salvar memória","revise_memory":"Revisar memória",
         "search_research":"Pesquisa local","list_apps":"Aplicativos","activate_app":"Ativar aplicativo",
         "save_note":"Nova nota","inspect_window":"Ler janela","change_control":"Alterar controle"}
 
@@ -197,7 +197,6 @@ class Desktop(QWidget):
         self.audio=button("Ler em voz alta",self.read)
         foot.addWidget(self.audio)
         foot.addStretch()
-        foot.addWidget(button("Memória",self.memory))
         foot.addWidget(button("Limpar",self.clear))
         foot.addWidget(QSizeGrip(self))
         layout.addLayout(foot)
@@ -409,8 +408,7 @@ class Desktop(QWidget):
             self.tool_name=LABELS.get(e["tool"],e["tool"])
             self.state(self.tool_name)
         elif kind=="tool_end":
-            self.line(("✓  " if e["ok"] else "×  ")+self.tool_name+
-                      (f'    {e["ms"]:.0f} ms' if e.get("ms") is not None else ""),MINT if e["ok"] else CORAL)
+            if not e["ok"]: self.state("Conferindo o resultado…")
         elif kind=="observation":
             evidence=e["result"].get("evidence")
             if isinstance(evidence,dict) and evidence.get("verified"):
@@ -446,7 +444,7 @@ class Desktop(QWidget):
             self.append("\n")
             if self.paused or self.closing:
                 self.session.server.close()
-            self.state("Pausado" if self.paused else f'{time.monotonic()-self.started:.1f} s   ·   '+("Concluído" if ok else "Interrompido"))
+            self.state("Pausado" if self.paused else "Pronto" if ok else "Interrompido")
             if ok and (self.speak or self.conversation) and not self.pending and not self.closing and not self.paused:
                 self.read()
         elif kind=="transcript":
@@ -599,7 +597,6 @@ class Desktop(QWidget):
         menu.addAction("Reativar assistente",self.warm).setEnabled(not self.busy and not self.paused and not self.listening)
         if hasattr(self,"toggle_sight"):
             menu.addAction(("✓  " if self.session.perception else "")+"Leitura da janela sob demanda",self.toggle_sight).setEnabled(not self.busy and not self.listening)
-        menu.addAction("Memória e rotinas",self.memory)
         menu.addAction("Retomar" if self.paused else "Pausar",self.pause).setEnabled(not self.listening)
         menu.addAction("Nova conversa",self.clear)
         menu.addSeparator()

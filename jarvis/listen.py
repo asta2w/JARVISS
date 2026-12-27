@@ -105,8 +105,28 @@ class Silence:
         return self.voiced>=3 and self.quiet>=8
 
 
-def record(stop, seconds=8, automatic=False, feed=None):
-    import struct
+class SpeechGate:
+    """Guarda 300 ms antes do som, sem enviar silêncio ocioso ao Vosk."""
+    def __init__(self):
+        from collections import deque
+        self.detector=Silence()
+        self.buffer=deque(maxlen=3)
+        self.started=False
+
+    def push(self,chunk,feed):
+        ended=self.detector.feed(chunk)
+        if not self.started:
+            self.buffer.append(chunk)
+            if self.detector.voiced<2: return False
+            self.started=True
+            while self.buffer: feed(self.buffer.popleft())
+        else: feed(chunk)
+        return ended or (self.detector.quiet>=6 and self.started)
+
+
+def record(stop, seconds=8, automatic=False, feed=None, standby=False):
+    import struct,itertools
+    if standby and not feed: raise ValueError("Falta o consumidor de áudio")
     from ctypes import wintypes as w
     class Header(c.Structure):
         _fields_ = [("data",c.c_void_p),("length",w.DWORD),("recorded",w.DWORD),
@@ -115,7 +135,7 @@ def record(stop, seconds=8, automatic=False, feed=None):
     wave = c.WinDLL("winmm")
     handle = w.HANDLE()
     fmt = c.create_string_buffer(struct.pack("<HHIIHHH",1,1,16000,32000,2,16,0))
-    raw=c.create_string_buffer(32000*seconds)
+    raw=c.create_string_buffer(32000*(2 if standby else seconds))
     length=3200
     blocks=[Header(c.addressof(raw)+offset,length) for offset in range(0,len(raw),length)]
     prepared=[]
@@ -130,12 +150,20 @@ def record(stop, seconds=8, automatic=False, feed=None):
             prepared.append(header)
             check(wave.waveInAddBuffer(*args))
         check(wave.waveInStart(handle))
-        end=time.monotonic()+seconds
-        for header in blocks:
+        gate=SpeechGate()
+        end=float("inf") if standby else time.monotonic()+seconds
+        for header in (itertools.cycle(blocks) if standby else blocks):
             while not header.flags & 1 and time.monotonic()<end and not stop.wait(.025):
                 pass
             if stop.is_set() or time.monotonic()>=end: break
             chunk=c.string_at(header.data,header.recorded)
+            if standby:
+                if gate.push(chunk,feed): break
+                if gate.started and end==float("inf"): end=time.monotonic()+seconds
+                c.memset(header.data,0,length)
+                header.recorded=0
+                check(wave.waveInAddBuffer(handle,c.byref(header),c.sizeof(header)))
+                continue
             if feed: feed(chunk)
             if automatic and silence.feed(chunk): break
     finally:

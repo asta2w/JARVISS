@@ -12,7 +12,7 @@ if __name__=="__main__":
         ui.setAttribute(Qt.WidgetAttribute.WA_DontShowOnScreen)
         ui.show()
         app.processEvents()
-        ok=ui.rail.isHidden() and not ui.grab().isNull()
+        ok=ui.stats_btn.isHidden() and ui.rail.isHidden() and not ui.grab().isNull()
         ui.stats_btn.click()
         app.processEvents()
         ok=ok and ui.rail.isVisible() and ui.session.server.proc is None
@@ -23,7 +23,7 @@ if __name__=="__main__":
         bar.setAttribute(Qt.WidgetAttribute.WA_DontShowOnScreen)
         bar.show()
         app.processEvents()
-        ok=ok and not bar.panel.isVisible() and not bar.grab().isNull() and (BUNDLE/"scripts"/"ocr.ps1").is_file()
+        ok=ok and not bar.standby and not bar.panel.isVisible() and not bar.grab().isNull() and (BUNDLE/"scripts"/"ocr.ps1").is_file()
         bar.close()
         sys.exit(0 if ok else 2)
     sys.argv=[sys.argv[0],"--chat" if sys.argv[1:]==["--chat"] else "--gui"]

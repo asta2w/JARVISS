@@ -166,7 +166,7 @@ class Agent:
                     result={"ok":False,"error":"Argumentos JSON inválidos"}
                 if result["ok"] and name in bookkeeping and getattr(self.registry,"plan",None):
                     extra=min(8,extra+1)
-                if result["ok"] and name in ("append_text","save_note","remember","activate_app"):
+                if result["ok"] and name in ("append_text","save_note","remember","revise_memory","activate_app"):
                     committed.add(effect_key)
                 if not result["ok"] and signature is not None:
                     failed_attempts.add(signature)
