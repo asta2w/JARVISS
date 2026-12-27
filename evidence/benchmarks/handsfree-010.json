@@ -1,0 +1,152 @@
+{
+  "version": "0.10.0",
+  "cpu": "Ryzen 5 5500",
+  "threads": 2,
+  "game_open": true,
+  "trials": [
+    {
+      "source": "SAPI pt-BR sintético / Vosk local",
+      "mic": false,
+      "wake": "que horas são",
+      "ignored_unaddressed": true,
+      "reply_audio_bytes": 485088,
+      "stats": [
+        {
+          "type": "start",
+          "backend": "cpu",
+          "model": "2B",
+          "vision": false,
+          "ms": 11177,
+          "interface": "barra"
+        },
+        {
+          "type": "prime",
+          "ms": 15015,
+          "interface": "barra"
+        },
+        {
+          "type": "turn",
+          "model": "2B",
+          "backend": "cpu",
+          "status": "answered",
+          "total_ms": 8474,
+          "inputs": 1403,
+          "outputs": 53,
+          "tokens_s": 8.27,
+          "first_action_ms": 2335.569,
+          "first_text_ms": 4034.29,
+          "calls": 2,
+          "prompt_ms": 2277.62,
+          "tools": [
+            {
+              "name": "local_time",
+              "ms": 0.124,
+              "ok": true
+            }
+          ],
+          "interface": "barra"
+        }
+      ]
+    },
+    {
+      "variant": "short instruction",
+      "clock_ok": false,
+      "metrics": null
+    },
+    {
+      "source": "SAPI pt-BR sintético / Vosk local",
+      "mic": false,
+      "wake": "que horas são",
+      "ignored_unaddressed": true,
+      "reply_audio_bytes": 483680,
+      "stats": [
+        {
+          "type": "start",
+          "backend": "cpu",
+          "model": "2B",
+          "vision": false,
+          "ms": 10768,
+          "interface": "barra"
+        },
+        {
+          "type": "prime",
+          "ms": 15734,
+          "interface": "barra"
+        },
+        {
+          "type": "turn",
+          "load_ms": 0,
+          "voice": true,
+          "model": "2B",
+          "backend": "cpu",
+          "status": "answered",
+          "total_ms": 10069,
+          "inputs": 1396,
+          "outputs": 53,
+          "tokens_s": 6.51,
+          "first_action_ms": 2706.562,
+          "first_text_ms": 4289.139,
+          "calls": 2,
+          "prompt_ms": 2182.84,
+          "tools": [
+            {
+              "name": "local_time",
+              "ms": 0.068,
+              "ok": true
+            }
+          ],
+          "interface": "barra"
+        }
+      ],
+      "clock_ok": true
+    },
+    {
+      "source": "SAPI pt-BR sintético / Vosk local",
+      "mic": false,
+      "wake": "que horas são",
+      "ignored_unaddressed": true,
+      "reply_audio_bytes": 416864,
+      "stats": [
+        {
+          "type": "start",
+          "backend": "cpu",
+          "model": "2B",
+          "vision": false,
+          "ms": 11021,
+          "interface": "barra"
+        },
+        {
+          "type": "prime",
+          "ms": 16048,
+          "interface": "barra"
+        },
+        {
+          "type": "turn",
+          "load_ms": 0,
+          "voice": true,
+          "model": "2B",
+          "backend": "cpu",
+          "status": "answered",
+          "total_ms": 8690,
+          "inputs": 1396,
+          "outputs": 47,
+          "tokens_s": 6.97,
+          "first_action_ms": 2784.771,
+          "first_text_ms": 4385.773,
+          "calls": 2,
+          "prompt_ms": 2185.18,
+          "tools": [
+            {
+              "name": "local_time",
+              "ms": 0.113,
+              "ok": true
+            }
+          ],
+          "interface": "barra"
+        }
+      ],
+      "clock_ok": true,
+      "commit": "8a0be69"
+    }
+  ]
+}

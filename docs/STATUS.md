@@ -1,3 +1,7 @@
+# JARVIS Local · 0.10
+
+[Conversa sem atalhos e diagnóstico local](CONVERSA-010.md). Ativação com áudio sintético e teste do Qwen 2B na CPU. Falta validar o microfone físico e o desempenho em uso prolongado.
+
 # JARVIS Local · 0.9
 
 [Barra, voz e percepção da janela](PRESENCA-09.md). Testes com Qwen local, áudio sintético, UI Automation e OCR. Falta validar com a voz do usuário e microfone em ambiente real.

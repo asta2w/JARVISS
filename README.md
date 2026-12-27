@@ -1,4 +1,4 @@
-# JARVIS Local · 0.9
+# JARVIS Local · 0.10
 
 Assistente pessoal para Windows. Conversa por texto, recebe ditado, lê respostas, busca arquivos e memórias, consulta a pesquisa do projeto e interage com controles acessíveis. O Qwen local escolhe ferramentas. Nenhum comando de terminal é fornecido ao modelo.
 
@@ -6,29 +6,29 @@ Assistente pessoal para Windows. Conversa por texto, recebe ditado, lê resposta
 
 Abra o executável mais recente na pasta do projeto ou use **Iniciar JARVIS.cmd**. A barra flutuante é a interface padrão. Mantenha uma sessão aberta por vez. Se uma atualização tiver sido compilada enquanto a versão anterior estava em execução, o novo binário poderá ter a versão no nome.
 
-![Barra flutuante](docs/barra-09.png)
+![Barra flutuante](docs/barra-010.png)
 
-- **Ctrl + Alt + J** inicia ou encerra a conversa por voz após o aquecimento. Também é possível usar o microfone. Fale e faça uma pausa. A transcrição é enviada automaticamente ao modelo local. O JARVIS lê a resposta e reabre o microfone após o áudio. A escuta termina quando não reconhecer fala, houver erro ou você interromper. Evite informações sensíveis em locais compartilhados.
-- **Ctrl + Alt + Shift + J** traz a barra para digitação. **Enter** envia. **Esc**, com a barra em foco, interrompe. Clique no mascote para mostrar ou recolher o histórico. O menu **•••** permite desativar a leitura da janela em uso.
+- Diga **“Assistente, que horas são?”** ou digite e pressione Enter. A barra abre com microfone local ativo. Enquanto digita, a ativação por voz fica suspensa. Após uma resposta falada, você pode continuar sem repetir a chamada. O silêncio devolve a barra à espera.
+- Clique no microfone ou use Esc na barra para silenciar. A próxima abertura volta a habilitar a escuta. Outras pessoas ou áudio ambiente também podem ativar a conversa. Consulte [voz e resultados](docs/CONVERSA-010.md).
 - O modelo pode pedir uma leitura da janela que estava em foco antes de você chamar a barra. Enquanto ocioso, o assistente acompanha apenas os identificadores da janela e do processo. O modo de leitura não autoriza alterações. A [avaliação de voz e percepção](docs/PRESENCA-09.md) descreve as limitações.
-- Para abrir o chat completo com métricas, use o argumento `--chat` ou `python -m jarvis --chat`. Nesse modo, compartilhe a janela manualmente e revise o ditado antes de enviar.
+- Para abrir o chat completo, use o argumento `--chat` ou `python -m jarvis --chat`. Nesse modo, compartilhe a janela manualmente e revise o ditado antes de enviar.
 
 ## Chat completo
 
 O chat inicia o motor local e, havendo margem, o projetor de visão. **Shift + Enter** quebra a linha. A seleção do modelo é automática.
 
-O botão **Atividade** abre o painel à direita e mostra a atividade e as métricas do último pedido. Entrada e saída somam as gerações, inclusive o contexto repetido e as chamadas de ferramentas. A taxa usa o tempo de geração informado pelo motor. Primeiro texto é o primeiro fragmento legível, que pode vir depois de uma ação. Tempo total inclui a espera por confirmação após o pedido começar. A fila e a carga automática anterior ficam fora desse tempo. A linha de atividade mostra o aquecimento separado da carga. O gráfico conta caracteres recebidos por intervalo, sem estimar tokens.
+O aplicativo mantém métricas de tempo, tokens e ferramentas em arquivo local. O resumo técnico fica disponível com `python -m benchmarks.diagnostics`.
 
 - **Microfone** inicia até 8 s de áudio. Clique de novo para encerrar antes. Revise e pressione Enter para enviar. Esc descarta. O ditado pode errar nomes.
 - **+** compartilha uma janela por um pedido. Escolha texto e controles, captura avulsa ou os dois juntos. Confira a prévia e evite dados privados. O modo de controles permite ler texto acessível, alternar opções, trocar abas, rolar ou acrescentar texto ao fim de um editor compatível. Um aplicativo pode expor conteúdo fora da área visível. Evite compartilhar janelas com dados confidenciais.
 - O modelo também pode descobrir e abrir aplicativos ou solicitar acesso a uma janela pelo nome. Confira o programa, a janela e o conteúdo nas confirmações. Alterações pedem nova autorização. A edição só acrescenta texto, sem comando para enviar ou salvar. O aplicativo de destino pode implementar salvamento automático.
 - **Enter durante a resposta** adiciona um pedido à fila. O quadrado ou **Esc** cancela o trabalho e limpa a fila. **Pausar** interrompe a tarefa, conserva a fila e devolve o pedido atual para revisão. **Retomar** reativa a fila. Reenvie o pedido interrompido se ainda fizer sentido. Parar não desfaz uma ação já executada.
-- **Memória** permite conferir, adicionar, corrigir ou excluir registros. Correções mantêm versões antigas inativas até exclusão. **Nova conversa** ou **Limpar** encerra o motor e limpa conversa e fila. **×** fecha o aplicativo.
+- Peça para consultar, guardar, corrigir ou excluir uma memória pessoal. Confira o registro antes de autorizar. Correções mantêm versões antigas inativas até exclusão. **Nova conversa** ou **Limpar** encerra o motor e limpa conversa e fila. **×** fecha o aplicativo.
 - **Repouso** descarrega o servidor próprio após 45, 75 ou 150 s sem tarefas na interface, conforme o perfil. Para jogar, use Pausar ou feche. Não há monitoramento de jogo ou garantia de FPS.
 
 ## Desempenho durante jogos
 
-Na abertura, o JARVIS escolhe entre os pesos instalados conforme RAM, VRAM, atividade 3D e necessidade de visão. Se a GPU estiver ocupada e houver folga de CPU e RAM, inicia o Qwen 2B com duas threads de CPU em prioridade abaixo da normal. O chat continua disponível para texto e controles acessíveis. As imagens exigem folga para o projetor visual na GPU. O painel **Atividade** mostra o perfil escolhido. Se faltar margem, o motor aguarda nova solicitação.
+Na abertura, o JARVIS escolhe entre os pesos instalados conforme RAM, VRAM, atividade 3D e necessidade de visão. Se a GPU estiver ocupada e houver folga de CPU e RAM, inicia o Qwen 2B com duas threads de CPU em prioridade abaixo da normal. O chat continua disponível para texto e controles acessíveis. As imagens exigem folga para o projetor visual na GPU. O perfil fica no diagnóstico local. Se faltar margem, o motor aguarda nova solicitação.
 
 O modo econômico prioriza a resposta rápida após o aquecimento. Confira cálculos e decisões importantes. Os ensaios revelaram erros do 2B, inclusive com operações simples. A [avaliação de recursos](docs/RECURSOS-08.md) detalha os resultados.
 
@@ -40,11 +40,7 @@ Nos planos aprovados, o JARVIS pode propor um novo caminho para as etapas restan
 
 ## Memória e rotinas
 
-Abra o ícone de memória no topo do chat. Em **Revisar pares**, confira a origem, a data e o texto das duas memórias. Ajuste a versão final e confirme **Unir e salvar**, ou escolha **Manter separadas**. A união arquiva as versões anteriores. Use **Desfazer união** enquanto as duas origens existirem e a nova memória estiver ativa.
-
-Em **Rotinas**, examine as combinações de leituras observadas duas vezes em tarefas concluídas. O ensaio usa dados fictícios. A aprovação disponibiliza a combinação como uma ferramenta para os próximos pedidos. Os parâmetros são novos a cada chamada. É possível desativar uma rotina. Os detalhes e as restrições estão em [Aprendizado e testes](docs/APRENDIZADO-06.md).
-
-![Tela inicial do chat](docs/chat-06.png)
+A conversa substitui o editor de memórias no uso diário. As rotinas já aprovadas continuam disponíveis. A barra não oferece revisão manual de pares ou promoção de novas rotinas. Consulte [Aprendizado e testes](docs/APRENDIZADO-06.md) para o histórico.
 
 ## Para experimentar
 
@@ -63,7 +59,7 @@ Os dados do produto são locais. O motor escuta somente em 127.0.0.1 com chave t
 
 A pasta autorizada é `state/workspace`. Leituras de TXT, MD, CSV e JSON até 8 KiB. Notas novas têm nome único. A busca de pesquisa consulta apenas os 14 TXT cadastrados em state/fontes.json e ainda idênticos à versão fornecida. Referências permanecem somente leitura. As respostas do modelo podem ser incorretas. Confira a evidência de execução.
 
-O diagnóstico numérico em state/diagnostico.jsonl registra horários, estado, nomes de ferramentas, duração e contagens, sem conteúdo de mensagens ou capturas. Para de gravar perto de 2 MB. O SQLite em state/memory.db contém memórias explícitas e até 100 estados de tarefas sem texto da conversa. Sem criptografia própria. A conversa e a fila ficam em RAM. Após falha, tarefas interrompidas são sinalizadas e não repetidas. Não há escuta contínua, início automático com o Windows ou acesso remoto. O programa não controla a rede de aplicativos que você autorizar abrir.
+O diagnóstico numérico em state/diagnostico.jsonl registra horários, estado, nomes de ferramentas, duração e contagens, sem conteúdo de mensagens ou capturas. Para de gravar perto de 2 MB. O SQLite em state/memory.db contém memórias explícitas e até 100 estados de tarefas sem texto da conversa. Sem criptografia própria. A conversa e a fila ficam em RAM. Após falha, tarefas interrompidas são sinalizadas e não repetidas. A barra mantém escuta local de ativação enquanto ociosa e habilitada. Não há início automático com o Windows ou acesso remoto. O programa não controla a rede de aplicativos que você autorizar abrir.
 
 ## Terminal e manutenção
 
