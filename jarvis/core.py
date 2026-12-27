@@ -177,7 +177,7 @@ class Agent:
                     fresh=self.registry.invoke(self.registry.observe,{})
                     emit("tool_end",tool=self.registry.observe,ok=fresh["ok"],ms=fresh["ms"])
                     if not fresh["ok"]:
-                        return finish("unconfirmed","A alteração foi confirmada, mas perdi acesso à janela. Confira antes de continuar.")
+                        return finish("unconfirmed","Não consegui reconfirmar o estado da janela. Confira antes de continuar.")
                     result["nova_observacao"]=json.loads(observation_json(fresh))
                 if result.get("stale") and self.registry.observe:
                     if cancel.is_set(): return finish("cancelled","Tarefa interrompida.")

@@ -316,10 +316,16 @@ class Controls:
                     "removidos":sum(k not in current for k in self.previous),
                     "alterados":[v[0] for k,v in current.items() if k in self.previous and self.previous[k][1]!=v[1]]}
             if self.last_action:
+                action,expected=self.last_action
+                self.last_action=None
+                identity=action[1:5]
+                if identity in current and identity[3] in ("toggle","select") and current[identity][1]!=expected:
+                    self.snapshot={}
+                    raise RuntimeError("O controle mudou novamente após a confirmação")
                 added=tuple(k for k in current if k not in self.previous and k[1] in
                             ("Button","TabItem","CheckBox","RadioButton","ComboBox","MenuItem"))
                 if added:
-                    self.transitions[self.last_action]=added[:8]
+                    self.transitions[action]=added[:8]
                     if len(self.transitions)>32: self.transitions.pop(next(iter(self.transitions)))
         self.previous=current
         self.last_action=None
@@ -355,7 +361,7 @@ class Controls:
             raise PermissionError()
         result=self._call(target=target,desired=desired)
         if result.get("verified"):
-            self.last_action=self.key(target)
+            self.last_action=(self.key(target),desired)
         return result
 
     def append(self,id,text):

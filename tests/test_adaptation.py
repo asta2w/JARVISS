@@ -45,12 +45,20 @@ class Adaptation(unittest.TestCase):
         self.assertEqual(self.ui._call.call_count,3)
 
     def test_reobserve_and_protect_trace(self):
-        self.ui._call.side_effect=[self.view,StaleTarget(),self.view,{"verified":True},self.view]
+        after={"limited":False,"controls":[dict(self.row,state="On")]}
+        self.ui._call.side_effect=[self.view,StaleTarget(),self.view,{"verified":True},after]
         result=Agent(Probe(),self.reg).run("teste")
         self.assertEqual(result["status"],"answered")
         self.assertEqual(self.ui.approve.call_count,2)
         self.assertNotIn("Painel",json.dumps(result["trace"]))
         self.assertEqual(self.ui._call.call_count,5)
+
+    def test_reverted_state_is_not_success(self):
+        self.ui._call.side_effect=[self.view,{"verified":True},self.view]
+        result=Agent(Probe(),self.reg).run("teste")
+        self.assertEqual(result["status"],"unconfirmed")
+        self.ui.approve.assert_called_once()
+        self.assertEqual(self.ui.transitions,{})
 
     def test_no_change_revalidates(self):
         self.ui._call.side_effect=[self.view,StaleTarget()]

@@ -15,6 +15,8 @@ if "dynamic" in sys.argv:
     from pathlib import Path
     from PySide6.QtCore import Qt
     win.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
+    win.setWindowFlag(Qt.WindowType.WindowDoesNotAcceptFocus)
+    win.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
     directory=Path(sys.argv[-1])
     names=["Painel avançado","Manter originais","Ordenar pastas"]
     child=QCheckBox("Detalhar previsão")
@@ -28,6 +30,9 @@ if "dynamic" in sys.argv:
             layout.insertWidget(1,QCheckBox("Modo compacto"))
             replacement=QCheckBox("Painel avançado")
             replacement.toggled.connect(child.setVisible)
+            def record(value):
+                with (directory/"observed").open("a") as f: print(int(value),file=f)
+            replacement.toggled.connect(record)
             layout.addWidget(replacement)
             (directory/"ready").touch()
     timer=QTimer()

@@ -1,0 +1,476 @@
+{
+  "date": "2026-12-27T01:25:06.268875+00:00",
+  "kind": "Qt Windows UIA",
+  "hardware": "Ryzen 5 5500 / RX 7600 / 16 GB",
+  "decider": "scripted probe",
+  "rounds": 5,
+  "runs": [
+    {
+      "verified": true,
+      "replanned": true,
+      "navigation_hint": true,
+      "trace": [
+        {
+          "event": "tool_start",
+          "elapsed_ms": 0.007,
+          "tool": "inspect_window"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 422.857,
+          "tool": "inspect_window",
+          "ok": true,
+          "ms": 422.817
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 422.969,
+          "step": 0
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 423.148,
+          "tool": "change_control"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 808.119,
+          "tool": "change_control",
+          "ok": false,
+          "ms": 384.895
+        },
+        {
+          "event": "replan",
+          "elapsed_ms": 808.132,
+          "reason": "interface_changed",
+          "attempt": 1
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 808.135,
+          "tool": "inspect_window"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 1133.905,
+          "tool": "inspect_window",
+          "ok": true,
+          "ms": 325.756
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 1134.076,
+          "step": 1
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 1134.169,
+          "tool": "change_control"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 1473.081,
+          "tool": "change_control",
+          "ok": true,
+          "ms": 338.866
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 1473.093,
+          "tool": "inspect_window"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 1781.417,
+          "tool": "inspect_window",
+          "ok": true,
+          "ms": 308.307
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 1781.524,
+          "step": 2
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 1781.58,
+          "status": "answered"
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "replanned": true,
+      "navigation_hint": true,
+      "trace": [
+        {
+          "event": "tool_start",
+          "elapsed_ms": 0.006,
+          "tool": "inspect_window"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 318.14,
+          "tool": "inspect_window",
+          "ok": true,
+          "ms": 318.115
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 318.188,
+          "step": 0
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 318.277,
+          "tool": "change_control"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 640.824,
+          "tool": "change_control",
+          "ok": false,
+          "ms": 322.51
+        },
+        {
+          "event": "replan",
+          "elapsed_ms": 640.852,
+          "reason": "interface_changed",
+          "attempt": 1
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 640.858,
+          "tool": "inspect_window"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 934.85,
+          "tool": "inspect_window",
+          "ok": true,
+          "ms": 293.976
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 934.936,
+          "step": 1
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 935.007,
+          "tool": "change_control"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 1284.08,
+          "tool": "change_control",
+          "ok": true,
+          "ms": 349.034
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 1284.089,
+          "tool": "inspect_window"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 1632.316,
+          "tool": "inspect_window",
+          "ok": true,
+          "ms": 348.209
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 1632.396,
+          "step": 2
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 1632.437,
+          "status": "answered"
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "replanned": true,
+      "navigation_hint": true,
+      "trace": [
+        {
+          "event": "tool_start",
+          "elapsed_ms": 0.006,
+          "tool": "inspect_window"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 314.5,
+          "tool": "inspect_window",
+          "ok": true,
+          "ms": 314.475
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 314.551,
+          "step": 0
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 314.623,
+          "tool": "change_control"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 626.818,
+          "tool": "change_control",
+          "ok": false,
+          "ms": 312.165
+        },
+        {
+          "event": "replan",
+          "elapsed_ms": 626.824,
+          "reason": "interface_changed",
+          "attempt": 1
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 626.825,
+          "tool": "inspect_window"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 940.44,
+          "tool": "inspect_window",
+          "ok": true,
+          "ms": 313.6
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 940.523,
+          "step": 1
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 940.595,
+          "tool": "change_control"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 1313.968,
+          "tool": "change_control",
+          "ok": true,
+          "ms": 373.34
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 1313.974,
+          "tool": "inspect_window"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 1640.908,
+          "tool": "inspect_window",
+          "ok": true,
+          "ms": 326.917
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 1641.006,
+          "step": 2
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 1641.058,
+          "status": "answered"
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "replanned": true,
+      "navigation_hint": true,
+      "trace": [
+        {
+          "event": "tool_start",
+          "elapsed_ms": 0.008,
+          "tool": "inspect_window"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 417.045,
+          "tool": "inspect_window",
+          "ok": true,
+          "ms": 417.009
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 417.106,
+          "step": 0
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 417.206,
+          "tool": "change_control"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 774.476,
+          "tool": "change_control",
+          "ok": false,
+          "ms": 357.198
+        },
+        {
+          "event": "replan",
+          "elapsed_ms": 774.484,
+          "reason": "interface_changed",
+          "attempt": 1
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 774.487,
+          "tool": "inspect_window"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 1069.957,
+          "tool": "inspect_window",
+          "ok": true,
+          "ms": 295.455
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 1070.052,
+          "step": 1
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 1070.13,
+          "tool": "change_control"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 1427.088,
+          "tool": "change_control",
+          "ok": true,
+          "ms": 356.941
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 1427.092,
+          "tool": "inspect_window"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 1713.732,
+          "tool": "inspect_window",
+          "ok": true,
+          "ms": 286.619
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 1713.907,
+          "step": 2
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 1713.976,
+          "status": "answered"
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "replanned": true,
+      "navigation_hint": true,
+      "trace": [
+        {
+          "event": "tool_start",
+          "elapsed_ms": 0.008,
+          "tool": "inspect_window"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 294.156,
+          "tool": "inspect_window",
+          "ok": true,
+          "ms": 294.121
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 294.219,
+          "step": 0
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 294.278,
+          "tool": "change_control"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 589.111,
+          "tool": "change_control",
+          "ok": false,
+          "ms": 294.807
+        },
+        {
+          "event": "replan",
+          "elapsed_ms": 589.117,
+          "reason": "interface_changed",
+          "attempt": 1
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 589.119,
+          "tool": "inspect_window"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 922.961,
+          "tool": "inspect_window",
+          "ok": true,
+          "ms": 333.822
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 923.103,
+          "step": 1
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 923.213,
+          "tool": "change_control"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 1293.116,
+          "tool": "change_control",
+          "ok": true,
+          "ms": 369.87
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 1293.124,
+          "tool": "inspect_window"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 1604.327,
+          "tool": "inspect_window",
+          "ok": true,
+          "ms": 311.186
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 1604.399,
+          "step": 2
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 1604.438,
+          "status": "answered"
+        }
+      ]
+    }
+  ],
+  "p50_ms": 1641.058,
+  "p95_ms": 1781.58
+}
