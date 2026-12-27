@@ -1,0 +1,118 @@
+{
+  "model": "2B",
+  "backend": "cpu",
+  "ctx": 6144,
+  "threads": 2,
+  "hardware": "Ryzen 5 5500 / RX 7600 / 16 GB",
+  "load_ms": 10476,
+  "before": {
+    "gpu_busy": false,
+    "cpu": 26,
+    "ram": 6195699712,
+    "engines": 0,
+    "vram": 6372745216,
+    "disk": 16356192256
+  },
+  "turns": [
+    {
+      "index": 0,
+      "ok": true,
+      "total_ms": 1017,
+      "ram": 3952123904,
+      "vram": 6352822272,
+      "inputs": 546,
+      "outputs": 3,
+      "tokens_s": 7.29,
+      "first_action_ms": null,
+      "first_text_ms": 732.688,
+      "calls": 1,
+      "prompt_ms": 727.31,
+      "tools": []
+    },
+    {
+      "index": 1,
+      "ok": true,
+      "total_ms": 1129,
+      "ram": 3887837184,
+      "vram": 6361735168,
+      "inputs": 545,
+      "outputs": 3,
+      "tokens_s": 8.13,
+      "first_action_ms": null,
+      "first_text_ms": 870.002,
+      "calls": 1,
+      "prompt_ms": 847.77,
+      "tools": []
+    },
+    {
+      "index": 2,
+      "ok": true,
+      "total_ms": 1391,
+      "ram": 3844657152,
+      "vram": 6319792128,
+      "inputs": 543,
+      "outputs": 5,
+      "tokens_s": 6.82,
+      "first_action_ms": null,
+      "first_text_ms": 794.554,
+      "calls": 1,
+      "prompt_ms": 789.34,
+      "tools": []
+    },
+    {
+      "index": 3,
+      "ok": false,
+      "total_ms": 991,
+      "ram": 3982229504,
+      "vram": 6328180736,
+      "inputs": 546,
+      "outputs": 3,
+      "tokens_s": 8.2,
+      "first_action_ms": null,
+      "first_text_ms": 735.582,
+      "calls": 1,
+      "prompt_ms": 729.27,
+      "tools": []
+    },
+    {
+      "index": 4,
+      "ok": true,
+      "total_ms": 933,
+      "ram": 3993841664,
+      "vram": 6352297984,
+      "inputs": 546,
+      "outputs": 3,
+      "tokens_s": 8.66,
+      "first_action_ms": null,
+      "first_text_ms": 693.121,
+      "calls": 1,
+      "prompt_ms": 688.31,
+      "tools": []
+    },
+    {
+      "index": 5,
+      "ok": true,
+      "total_ms": 5685,
+      "ram": 3940540416,
+      "vram": 6279946240,
+      "inputs": 1173,
+      "outputs": 30,
+      "tokens_s": 8.67,
+      "first_action_ms": 2318.446,
+      "first_text_ms": 4087.173,
+      "calls": 2,
+      "prompt_ms": 2395.4,
+      "tools": [
+        {
+          "name": "system_info",
+          "ms": 37.424,
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "prime_ms": 11640,
+  "p50_ms": 735.582,
+  "p95_ms": 870.002,
+  "min_ram": 3853053952
+}

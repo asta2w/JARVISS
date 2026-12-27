@@ -1,0 +1,142 @@
+{
+  "model": "2B",
+  "backend": "cpu",
+  "ctx": 6144,
+  "threads": 2,
+  "hardware": "Ryzen 5 5500 / RX 7600 / 16 GB",
+  "load_ms": 10301,
+  "before": {
+    "gpu_busy": false,
+    "cpu": 19,
+    "ram": 6232752128,
+    "engines": 0,
+    "vram": 6339715072,
+    "disk": 16352948224
+  },
+  "turns": [
+    {
+      "index": 0,
+      "ok": true,
+      "total_ms": 989,
+      "ram": 4032528384,
+      "vram": 6364356608,
+      "inputs": 554,
+      "outputs": 3,
+      "tokens_s": 8.28,
+      "first_action_ms": null,
+      "first_text_ms": 735.874,
+      "calls": 1,
+      "prompt_ms": 730.89,
+      "tools": []
+    },
+    {
+      "index": 1,
+      "ok": false,
+      "total_ms": 1014,
+      "ram": 4018221056,
+      "vram": 6331326464,
+      "inputs": 553,
+      "outputs": 3,
+      "tokens_s": 8.23,
+      "first_action_ms": null,
+      "first_text_ms": 760.261,
+      "calls": 1,
+      "prompt_ms": 755.83,
+      "tools": []
+    },
+    {
+      "index": 2,
+      "ok": false,
+      "total_ms": 1826,
+      "ram": 3942404096,
+      "vram": 6387425280,
+      "inputs": 551,
+      "outputs": 8,
+      "tokens_s": 6.93,
+      "first_action_ms": null,
+      "first_text_ms": 806.375,
+      "calls": 1,
+      "prompt_ms": 801.14,
+      "tools": []
+    },
+    {
+      "index": 3,
+      "ok": false,
+      "total_ms": 1119,
+      "ram": 3900440576,
+      "vram": 6372220928,
+      "inputs": 554,
+      "outputs": 3,
+      "tokens_s": 6.69,
+      "first_action_ms": null,
+      "first_text_ms": 809.526,
+      "calls": 1,
+      "prompt_ms": 803.08,
+      "tools": []
+    },
+    {
+      "index": 4,
+      "ok": true,
+      "total_ms": 1188,
+      "ram": 3960213504,
+      "vram": 6339190784,
+      "inputs": 554,
+      "outputs": 3,
+      "tokens_s": 6.15,
+      "first_action_ms": null,
+      "first_text_ms": 852.539,
+      "calls": 1,
+      "prompt_ms": 846.51,
+      "tools": []
+    },
+    {
+      "index": 5,
+      "ok": true,
+      "total_ms": 6021,
+      "ram": 4016242688,
+      "vram": 6340763648,
+      "inputs": 1189,
+      "outputs": 30,
+      "tokens_s": 8.09,
+      "first_action_ms": 2498.828,
+      "first_text_ms": 4289.414,
+      "calls": 2,
+      "prompt_ms": 2496.55,
+      "tools": [
+        {
+          "name": "system_info",
+          "ms": 37.914,
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "prime_ms": 12090,
+  "p50_ms": 806.375,
+  "p95_ms": 852.539,
+  "min_ram": 3885465600,
+  "conversation": [
+    {
+      "ok": true,
+      "inputs": 554,
+      "outputs": 3,
+      "tokens_s": 8.34,
+      "first_action_ms": null,
+      "first_text_ms": 758.328,
+      "calls": 1,
+      "prompt_ms": 753.74,
+      "tools": []
+    },
+    {
+      "ok": true,
+      "inputs": 578,
+      "outputs": 5,
+      "tokens_s": 7.35,
+      "first_action_ms": null,
+      "first_text_ms": 870.805,
+      "calls": 1,
+      "prompt_ms": 865.1,
+      "tools": []
+    }
+  ]
+}

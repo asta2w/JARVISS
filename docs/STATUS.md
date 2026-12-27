@@ -1,3 +1,7 @@
+# JARVIS Local · 0.8
+
+A [versão 0.8](RECURSOS-08.md) seleciona o perfil de inferência e monitora RAM e VRAM. O Qwen 2B real foi avaliado na CPU com o Ride em execução. As seções abaixo registram versões anteriores.
+
 # JARVIS Local · 0.7 · 26/12/2026
 
 A [versão 0.7](ADAPTACAO-07.md) adiciona reobservação de interfaces dinâmicas e revisão das etapas restantes de planos. A avaliação com Qwen em interfaces desconhecidas ainda está pendente. As seções abaixo são históricas.

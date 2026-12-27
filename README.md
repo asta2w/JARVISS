@@ -1,4 +1,4 @@
-# JARVIS Local · 0.7
+# JARVIS Local · 0.8
 
 Assistente pessoal para Windows. Conversa por texto, recebe ditado, lê respostas, busca arquivos e memórias, consulta a pesquisa do projeto e interage com controles acessíveis. O Qwen local escolhe ferramentas. Nenhum comando de terminal é fornecido ao modelo.
 
@@ -13,7 +13,13 @@ O botão **Atividade** abre o painel à direita e mostra a atividade e as métri
 - O modelo também pode descobrir e abrir aplicativos ou solicitar acesso a uma janela pelo nome. Confira o programa, a janela e o conteúdo nas confirmações. Alterações pedem nova autorização. A edição só acrescenta texto, sem comando para enviar ou salvar. O aplicativo de destino pode implementar salvamento automático.
 - **Enter durante a resposta** adiciona um pedido à fila. O quadrado ou **Esc** cancela o trabalho e limpa a fila. **Pausar** interrompe a tarefa, conserva a fila e devolve o pedido atual para revisão. **Retomar** reativa a fila. Reenvie o pedido interrompido se ainda fizer sentido. Parar não desfaz uma ação já executada.
 - **Memória** permite conferir, adicionar, corrigir ou excluir registros. Correções mantêm versões antigas inativas até exclusão. **Nova conversa** ou **Limpar** encerra o motor e limpa conversa e fila. **×** fecha o aplicativo.
-- **Repouso** descarrega o servidor próprio após 150 s sem tarefas na interface. Para jogar, use Pausar ou feche. Não há monitoramento de jogo ou garantia de FPS.
+- **Repouso** descarrega o servidor próprio após 45, 75 ou 150 s sem tarefas na interface, conforme o perfil. Para jogar, use Pausar ou feche. Não há monitoramento de jogo ou garantia de FPS.
+
+## Desempenho durante jogos
+
+Na abertura, o JARVIS escolhe entre os pesos instalados conforme RAM, VRAM, atividade 3D e necessidade de visão. Se a GPU estiver ocupada e houver folga de CPU e RAM, inicia o Qwen 2B com duas threads de CPU em prioridade abaixo da normal. O chat continua disponível para texto e controles acessíveis. As imagens exigem folga para o projetor visual na GPU. O painel **Atividade** mostra o perfil escolhido. Se faltar margem, o motor aguarda nova solicitação.
+
+O modo econômico prioriza a resposta rápida após o aquecimento. Confira cálculos e decisões importantes. Os ensaios revelaram erros do 2B, inclusive com operações simples. A [avaliação de recursos](docs/RECURSOS-08.md) detalha os resultados.
 
 ## Interfaces e planos
 
