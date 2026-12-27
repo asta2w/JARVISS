@@ -1,0 +1,51 @@
+{
+  "mic": false,
+  "fixture": "Qt",
+  "tts": "SAPI pt-BR",
+  "asr": "Vosk",
+  "voice": [
+    {
+      "input": "Vamos conversar sobre o projeto.",
+      "recognized": "vamos conversar sobre o projeto",
+      "ended": true,
+      "tts_ms": 459,
+      "asr_ms": 1511
+    },
+    {
+      "input": "Quanto espaço eu tenho no computador?",
+      "recognized": "quanto espaço eu tenho computadores",
+      "ended": true,
+      "tts_ms": 395,
+      "asr_ms": 1200
+    },
+    {
+      "input": "O que aparece na tela?",
+      "recognized": "o que aparece na tela",
+      "ended": true,
+      "tts_ms": 378,
+      "asr_ms": 821
+    }
+  ],
+  "controls": {
+    "ok": true,
+    "ms": 267
+  },
+  "ocr": {
+    "ok": true,
+    "ms": 563
+  },
+  "model": [
+    {
+      "answer": "Grade",
+      "tools": [
+        "observe_screen"
+      ],
+      "ms": 10638
+    },
+    {
+      "answer": "Oi! Como posso ajudar?",
+      "tools": [],
+      "ms": 1518
+    }
+  ]
+}

@@ -126,6 +126,10 @@ class Companion(Desktop):
             self.recognizer=None
 
     def handle(self,e):
+        if e["event"] in ("mic_open","partial"):
+            if self.listening and not self.cancel.is_set():
+                self.state("Ouvindo • "+(e.get("text","Pause a fala para enviar • Esc interrompe")[-70:]))
+            return
         if e["event"]=="warm":
             self.busy=self.warming=False
             if self.cancel.is_set(): self.session.server.close()

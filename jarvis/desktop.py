@@ -476,14 +476,17 @@ class Desktop(QWidget):
         self.listening=True
         self.micstop=Event()
         self.cancel=Event()
-        self.state("Ouvindo • pause a fala para enviar • Esc interrompe" if self.conversation else "Ouvindo • clique no microfone para terminar")
+        self.state("Preparando microfone…" if self.conversation else "Ouvindo • clique no microfone para terminar")
         def work():
             try:
                 if self.conversation:
                     from .listen import Recognizer
                     if not self.recognizer: self.recognizer=Recognizer()
-                    pcm=record(self.micstop,seconds=12,automatic=True)
-                    text=self.recognizer.decode(pcm) if pcm and not self.cancel.is_set() else ""
+                    def capture(feed):
+                        if not self.cancel.is_set():
+                            self.queue.put({"event":"mic_open"})
+                            record(self.micstop,seconds=12,automatic=True,feed=feed)
+                    text=self.recognizer.stream(capture,lambda part:self.queue.put({"event":"partial","text":part}))
                 else:
                     pcm=record(self.micstop)
                     text=recognize(pcm) if pcm and not self.cancel.is_set() else ""

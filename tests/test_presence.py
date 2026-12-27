@@ -102,6 +102,24 @@ class Bar(unittest.TestCase):
             d.tick()
             listen.assert_called_once()
 
+    def test_partial_does_not_submit(self):
+        d=self.bar
+        d.conversation=d.listening=True
+        with patch.object(d,"submit") as send:
+            d.handle({"event":"partial","text":"parcial"})
+            self.assertIn("parcial",d.status.text())
+            send.assert_not_called()
+            d.stop()
+            d.handle({"event":"transcript","text":"resultado tardio"})
+            send.assert_not_called()
+            self.assertFalse(d.entry.text())
+
+    def test_queued_target_revoked(self):
+        d=self.bar
+        d.pending.append(("pergunta",None,Window(33,44,"Alvo")))
+        d.toggle_sight()
+        self.assertEqual(d.pending.popleft(),("pergunta",None,None))
+
     def test_silence(self):
         self.bar.listening=self.bar.conversation=True
         self.bar.handle({"event":"transcript","text":""})

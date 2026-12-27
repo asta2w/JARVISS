@@ -1,0 +1,38 @@
+{
+  "mic": false,
+  "fixture": "Qt",
+  "tts": "SAPI pt-BR",
+  "asr": "Vosk",
+  "voice": [
+    {
+      "input": "Vamos conversar sobre o projeto.",
+      "recognized": "vamos conversar sobre o projeto",
+      "ended": true,
+      "tts_ms": 388,
+      "asr_ms": 1346
+    },
+    {
+      "input": "Quanto espaço eu tenho no computador?",
+      "recognized": "quanto espaço eu tenho computadores",
+      "ended": true,
+      "tts_ms": 359,
+      "asr_ms": 1110
+    },
+    {
+      "input": "O que aparece na tela?",
+      "recognized": "o que aparece na tela",
+      "ended": true,
+      "tts_ms": 396,
+      "asr_ms": 820
+    }
+  ],
+  "controls": {
+    "ok": true,
+    "ms": 252
+  },
+  "ocr": {
+    "ok": true,
+    "ms": 544
+  },
+  "change_ms": 626
+}

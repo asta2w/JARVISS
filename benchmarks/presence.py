@@ -48,8 +48,12 @@ def run(real=False):
                 gate=Silence()
                 audio=pcm+bytes(32000)
                 ended=any(gate.feed(audio[i:i+3200]) for i in range(0,len(audio),3200))
-                result=rec.decode(pcm)
-                report["voice"].append(dict(input=text,recognized=result,ended=ended,
+                partial=[]
+                def capture(feed):
+                    for i in range(0,len(audio),3200):
+                        feed(audio[i:i+3200])
+                result=rec.stream(capture,partial.append)
+                report["voice"].append(dict(input=text,recognized=result,ended=ended,partials=len(partial),
                     tts_ms=round(1000*(middle-start)),asr_ms=round(1000*(time.monotonic()-middle))))
                 print(result,ended,flush=True)
         finally: rec.close()

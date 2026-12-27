@@ -17,6 +17,10 @@ def load_model():
     lib.vosk_recognizer_new.restype = ptr
     lib.vosk_recognizer_free.argtypes = [ptr]
     lib.vosk_recognizer_accept_waveform.argtypes = [ptr, char, c.c_int]
+    for method in ("vosk_recognizer_result","vosk_recognizer_partial_result"):
+        fn=getattr(lib,method)
+        fn.argtypes=[ptr]
+        fn.restype=char
     lib.vosk_recognizer_final_result.argtypes = [ptr]
     lib.vosk_recognizer_final_result.restype = char
     model = lib.vosk_model_new(str(checked(base/"vosk-model-small-pt-0.3")).encode())
@@ -28,6 +32,34 @@ def load_model():
 class Recognizer:
     def __init__(self):
         self.model=None
+
+    def stream(self,capture,preview):
+        """Processa blocos enquanto a pessoa fala. Só o resultado final pode virar um pedido."""
+        if not self.model: self.lib,self.model=load_model()
+        lib=self.lib
+        rec=lib.vosk_recognizer_new(self.model,16000)
+        if not rec: raise RuntimeError("Falha no reconhecedor")
+        parts=[]
+        previous=""
+        def feed(chunk):
+            nonlocal previous
+            done=lib.vosk_recognizer_accept_waveform(rec,chunk,len(chunk))
+            if done<0: raise RuntimeError("Falha no áudio")
+            if done:
+                parts.append(json.loads(lib.vosk_recognizer_result(rec))["text"])
+                partial=""
+            else:
+                partial=json.loads(lib.vosk_recognizer_partial_result(rec))["partial"]
+            phrase=" ".join(parts+[partial]).strip()
+            if phrase and phrase!=previous:
+                preview(phrase)
+                previous=phrase
+        try:
+            capture(feed)
+            parts.append(json.loads(lib.vosk_recognizer_final_result(rec))["text"])
+            return " ".join(parts).strip()
+        finally:
+            lib.vosk_recognizer_free(rec)
 
     def decode(self,pcm):
         if not self.model: self.lib,self.model=load_model()
@@ -73,7 +105,7 @@ class Silence:
         return self.voiced>=3 and self.quiet>=8
 
 
-def record(stop, seconds=8, automatic=False):
+def record(stop, seconds=8, automatic=False, feed=None):
     import struct
     from ctypes import wintypes as w
     class Header(c.Structure):
@@ -103,10 +135,13 @@ def record(stop, seconds=8, automatic=False):
             while not header.flags & 1 and time.monotonic()<end and not stop.wait(.025):
                 pass
             if stop.is_set() or time.monotonic()>=end: break
-            if automatic and silence.feed(c.string_at(header.data,header.recorded)): break
+            chunk=c.string_at(header.data,header.recorded)
+            if feed: feed(chunk)
+            if automatic and silence.feed(chunk): break
     finally:
         wave.waveInReset(handle)
         for header in prepared:
             wave.waveInUnprepareHeader(handle,c.byref(header),c.sizeof(header))
         wave.waveInClose(handle)
+    if feed: return b""
     return b"".join(c.string_at(h.data,h.recorded) for h in prepared if h.recorded)
