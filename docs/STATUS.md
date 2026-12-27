@@ -1,3 +1,7 @@
+# JARVIS Local · 0.7 · 26/12/2026
+
+A [versão 0.7](ADAPTACAO-07.md) adiciona reobservação de interfaces dinâmicas e revisão das etapas restantes de planos. A avaliação com Qwen em interfaces desconhecidas ainda está pendente. As seções abaixo são históricas.
+
 # JARVIS Local · 0.6 · 26/12/2026
 
 A [versão 0.6](APRENDIZADO-06.md) adiciona revisão de memórias, rotinas de leitura com autorização, roteamento de modelos na carga e chat redesenhado. Nomic continua em avaliação. As seções de versões anteriores registram o estado histórico.

@@ -1,4 +1,4 @@
-# JARVIS Local · 0.6
+# JARVIS Local · 0.7
 
 Assistente pessoal para Windows. Conversa por texto, recebe ditado, lê respostas, busca arquivos e memórias, consulta a pesquisa do projeto e interage com controles acessíveis. O Qwen local escolhe ferramentas. Nenhum comando de terminal é fornecido ao modelo.
 
@@ -14,6 +14,12 @@ O botão **Atividade** abre o painel à direita e mostra a atividade e as métri
 - **Enter durante a resposta** adiciona um pedido à fila. O quadrado ou **Esc** cancela o trabalho e limpa a fila. **Pausar** interrompe a tarefa, conserva a fila e devolve o pedido atual para revisão. **Retomar** reativa a fila. Reenvie o pedido interrompido se ainda fizer sentido. Parar não desfaz uma ação já executada.
 - **Memória** permite conferir, adicionar, corrigir ou excluir registros. Correções mantêm versões antigas inativas até exclusão. **Nova conversa** ou **Limpar** encerra o motor e limpa conversa e fila. **×** fecha o aplicativo.
 - **Repouso** descarrega o servidor próprio após 150 s sem tarefas na interface. Para jogar, use Pausar ou feche. Não há monitoramento de jogo ou garantia de FPS.
+
+## Interfaces e planos
+
+Ao compartilhar os controles de uma janela, o JARVIS pode reconhecer o que apareceu após mudar uma opção, alternar uma aba ou rolar. As pistas de navegação valem na sessão e dependem da acessibilidade fornecida pelo aplicativo. Se o alvo mudar antes da execução, o assistente pode examinar a tela de novo e pedir outra autorização. Confira qualquer resultado incerto antes de repetir uma ação.
+
+Nos planos aprovados, o JARVIS pode propor um novo caminho para as etapas restantes. Confira o motivo e a substituição antes de aceitar. A revisão não desfaz ações no computador. Para retomar, peça que consulte o plano salvo e continue da primeira etapa pendente. Consulte [escopo e ensaios da versão 0.7](docs/ADAPTACAO-07.md).
 
 ## Memória e rotinas
 

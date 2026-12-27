@@ -9,8 +9,8 @@ Meta: assistente local que planeja, percebe, age, verifica, aprende com revisao 
 | 3 | Memoria hibrida | Experimental, codigo e testes unitarios | Comparar Nomic real com BM25 em PT-BR; medir recall, falsos positivos, p50/p95 e recursos; ativar so apos validar |
 | 4 | Proveniencia e consolidacao | Revisão lexical manual implementada | Sugerir duplicatas/contradicoes; manter origem, data, revisao e aprovacao; nunca fundir automaticamente |
 | 5 | Aprendizagem procedural | Propostas de leitura implementadas | Transformar sequencias verificadas em propostas tipadas; sandbox, revisao, aprovacao e rollback |
-| 6 | Adaptacao de interfaces | Pendente | Descoberta de controles, reobservacao apos mudanca, verificacao de efeitos em maquetes reais |
-| 7 | Planejamento adaptativo | Pendente | Replanejamento por evidencias, retomada segura, orcamento de acoes e cancelamento |
+| 6 | Adaptacao de interfaces | Base UIA com reaprendizado na sessão e ensaio Qt | Descoberta de controles, reobservacao apos mudanca, verificacao de efeitos em maquetes reais |
+| 7 | Planejamento adaptativo | Revisão transacional com confirmação e limite de ações | Replanejamento por evidencias, retomada segura, orcamento de acoes e cancelamento |
 | 8 | Roteamento 2B/4B e recursos | Automático na carga, validação real pendente | Medir tarefas novas, contexto, latencia e RAM/VRAM; manter 4B por padrao ate comparar |
 | 9 | Voz e percepcao | Pendente | Avaliar PT-BR real, ruido, nomes, interromper fala e melhorar visao sem vigilancia continua |
 | 10 | Autoaperfeicoamento supervisionado | Pendente | Proposta separada de patch, testes em sandbox, comparacao, revisao humana, rollback; nunca autoaplicar permissao |
