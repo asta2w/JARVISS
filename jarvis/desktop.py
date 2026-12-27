@@ -52,7 +52,7 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }
 MINT="#83edd0"
 DIM="#9bafc7"
 CORAL="#ffaea4"
-LABELS={"point_control":"Apontar com o mouse","adapt_style":"Estilo de resposta","locate_control":"Localizar controle","attach_window":"Conectar janela","append_text":"Acrescentar texto","local_time":"Relógio","system_info":"Sistema","list_files":"Pasta local",
+LABELS={"start_plan":"Criar plano","revise_plan":"Revisar plano","update_plan":"Registrar progresso","get_plan":"Consultar plano","point_control":"Apontar com o mouse","adapt_style":"Estilo de resposta","locate_control":"Localizar controle","attach_window":"Conectar janela","append_text":"Acrescentar texto","local_time":"Relógio","system_info":"Sistema","list_files":"Pasta local",
         "read_text":"Leitura de arquivo","search_memory":"Memória","remember":"Salvar memória",
         "search_research":"Pesquisa local","list_apps":"Aplicativos","activate_app":"Ativar aplicativo",
         "save_note":"Nova nota","inspect_window":"Ler janela","change_control":"Alterar controle"}

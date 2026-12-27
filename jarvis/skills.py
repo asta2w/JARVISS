@@ -90,6 +90,27 @@ def install(reg,folder,mem,approve,cancel,window=None,provisional=None):
                      {"text":"Texto completo da nota"},note),effect=True)
         from .procedures import install_routines
         install_routines(reg,mem,cancel)
+    revisions=0
+    def track(plan):
+        reg.plan=plan
+        return plan
+
+    def revise_plan(plan_id,remaining_json,reason):
+        nonlocal revisions
+        plan=getattr(reg,"plan",None)
+        if not plan or plan["id"]!=plan_id or revisions>=2:
+            raise ValueError("Consulte o plano antes de revisar. Limite de duas revisões por pedido.")
+        remaining=json.loads(remaining_json)
+        if not isinstance(remaining,list) or not all(isinstance(t,str) for t in remaining):
+            raise ValueError("Etapas inválidas")
+        start=plan["current_step"]
+        old="\n".join("• "+s["title"] for s in plan["steps"][start:])
+        new="\n".join("• "+t for t in remaining)
+        confirm(f"Revisar o plano de {plan['goal']}?\n{reason}\n\nManter {start} etapas concluídas.\nSubstituir\n{old}\n\nPor\n{new}")
+        result=mem.revise_plan(plan,remaining,reason,approved=True)
+        revisions+=1
+        return track(result)
+
     def start_plan(goal,steps_json):
         try:
             steps=json.loads(steps_json)
@@ -97,16 +118,22 @@ def install(reg,folder,mem,approve,cancel,window=None,provisional=None):
             raise ValueError("Etapas devem ser uma lista JSON")
         if not isinstance(steps,list) or any(not isinstance(x,str) for x in steps):
             raise ValueError("Etapas inválidas")
-        confirm("Salvar o plano desta tarefa no histórico local?\n\n"+goal)
-        return mem.create_plan(goal,steps)
+        confirm("Salvar o plano desta tarefa no histórico local?\n\n"+goal+"\n"+"\n".join(steps))
+        return track(mem.create_plan(goal,steps))
     def update_plan(plan_id,step_index,status,note_text):
         try:
             index=int(step_index)
         except (TypeError,ValueError):
             raise ValueError("Índice inválido")
-        return mem.update_plan(plan_id,index,status,note_text)
+        active=getattr(reg,"plan",None)
+        if not active or active["id"]!=plan_id or active!=mem.get_plan(plan_id):
+            raise ValueError("Consulte o plano atualizado antes de alterar")
+        if cancel.is_set(): raise PermissionError()
+        return track(mem.update_plan(plan_id,index,status,note_text,expected=active["updated"]))
     def get_plan(plan_id):
-        return mem.get_plan(plan_id)
+        return track(mem.get_plan(plan_id))
+    reg.add(Tool("revise_plan","Depois de get_plan ou start_plan, substitui somente o restante do plano diante de evidência nova. Requer confirmação.",
+                 {"plan_id":"ID do plano","remaining_json":"Lista JSON de novos títulos pendentes","reason":"Motivo observado, sem dados sensíveis"},revise_plan),effect=True)
     reg.add(Tool("start_plan","Cria um plano local persistente para uma tarefa com várias etapas. steps_json deve ser uma lista JSON de títulos curtos. Requer confirmação.",
                  {"goal":"Objetivo resumido","steps_json":"Lista JSON de 1 a 12 etapas"},start_plan),effect=True)
     reg.add(Tool("update_plan","Atualiza o estado de uma etapa após verificar seu resultado. Conclusão exige evidência resumida. Status: pending, in_progress, completed ou blocked.",

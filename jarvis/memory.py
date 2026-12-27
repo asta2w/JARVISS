@@ -57,6 +57,10 @@ class Memory:
             id TEXT PRIMARY KEY, goal TEXT NOT NULL, status TEXT NOT NULL,
             steps TEXT NOT NULL, current_step INTEGER NOT NULL DEFAULT 0,
             created TEXT NOT NULL, updated TEXT NOT NULL)""")
+        self.db.execute("""CREATE TABLE IF NOT EXISTS plan_revisions(
+            plan_id TEXT NOT NULL, revision INTEGER NOT NULL, first_step INTEGER NOT NULL,
+            previous TEXT NOT NULL, replacement TEXT NOT NULL, reason TEXT NOT NULL,
+            created TEXT NOT NULL, PRIMARY KEY(plan_id,revision))""")
         from .consolidation import setup
         setup(self.db)
         from .procedures import setup as setup_routines
@@ -91,7 +95,7 @@ class Memory:
                             (ident,goal.strip(),"active",json.dumps(clean,ensure_ascii=False),0,now,now))
         return self.get_plan(ident)
 
-    def update_plan(self, ident, step_index, status, note=""):
+    def update_plan(self, ident, step_index, status, note="",*,expected=None):
         import json
         if status not in ("pending","in_progress","completed","blocked"):
             raise ValueError("Estado inválido")
@@ -99,20 +103,54 @@ class Memory:
             raise ValueError("Nota inválida")
         if status=="completed" and not note.strip():
             raise ValueError("Conclusão exige evidência resumida")
-        row=self.db.execute("SELECT steps,status FROM task_plans WHERE id=?",(ident,)).fetchone()
+        row=self.db.execute("SELECT steps,status,updated FROM task_plans WHERE id=?",(ident,)).fetchone()
         if not row:
             raise ValueError("Plano inexistente")
+        if expected is not None and expected!=row[2]: raise ValueError("Plano alterado")
         steps=json.loads(row[0])
         if type(step_index) is not int or not 0 <= step_index < len(steps):
             raise ValueError("Etapa inexistente")
-        if status in ("in_progress","completed") and any(s["status"]!="completed" for s in steps[:step_index]):
+        if steps[step_index]["status"]=="completed": raise ValueError("Etapa concluída é imutável")
+        if any(s["status"]!="completed" for s in steps[:step_index]):
             raise ValueError("Conclua as etapas anteriores primeiro")
         steps[step_index].update(status=status,note=note)
         current=next((i for i,s in enumerate(steps) if s["status"] in ("pending","in_progress","blocked")),len(steps))
         plan_status="completed" if all(s["status"]=="completed" for s in steps) else "blocked" if any(s["status"]=="blocked" for s in steps) else "active"
         with self.db:
-            self.db.execute("UPDATE task_plans SET steps=?,current_step=?,status=?,updated=? WHERE id=?",
-                            (json.dumps(steps,ensure_ascii=False),current,plan_status,datetime.now(timezone.utc).isoformat(),ident))
+            changed=self.db.execute("UPDATE task_plans SET steps=?,current_step=?,status=?,updated=? WHERE id=? AND updated=?",
+                            (json.dumps(steps,ensure_ascii=False),current,plan_status,datetime.now(timezone.utc).isoformat(),ident,row[2]))
+            if changed.rowcount!=1: raise ValueError("Plano desatualizado")
+        return self.get_plan(ident)
+
+    def revise_plan(self,plan,remaining,reason,*,approved=False):
+        import json
+        if approved is not True: raise PermissionError()
+        start=plan["current_step"]
+        previous=plan["steps"][start:]
+        if not previous or any(r["status"]=="completed" for r in previous):
+            raise ValueError("Plano sem trecho substituível")
+        if not isinstance(reason,str) or not 1<=len(reason.strip())<=300:
+            raise ValueError("Justifique a alteração")
+        if not isinstance(remaining,list) or not 1<=len(remaining)<=12-start:
+            raise ValueError("Quantidade de etapas inválida")
+        prefix=plan["steps"][:start]
+        if any(not isinstance(x,str) or not 1<=len(x.strip())<=240 for x in remaining):
+            raise ValueError("Etapa inválida")
+        replacement=[dict(title=x.strip(),status="pending",note="") for x in remaining]
+        def titles(rows): return [" ".join(r["title"].casefold().split()) for r in rows]
+        names=titles(replacement)
+        if names==titles(previous) or len(set(names))!=len(names) or set(names)&set(titles(prefix)):
+            raise ValueError("Rota repetida ou já concluída")
+        ident=plan["id"]
+        now=datetime.now(timezone.utc).isoformat()
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            if self.get_plan(ident)!=plan: raise ValueError("Plano alterado durante a revisão")
+            revision=self.db.execute("SELECT COUNT(*) FROM plan_revisions WHERE plan_id=?",(ident,)).fetchone()[0]+1
+            self.db.execute("INSERT INTO plan_revisions VALUES (?,?,?,?,?,?,?)",
+                            (ident,revision,start,json.dumps(previous),json.dumps(replacement),reason.strip(),now))
+            self.db.execute("UPDATE task_plans SET steps=?,status='active',updated=? WHERE id=?",
+                            (json.dumps(prefix+replacement),now,ident))
         return self.get_plan(ident)
 
     def get_plan(self, ident):
@@ -120,7 +158,11 @@ class Memory:
         row=self.db.execute("SELECT id,goal,status,steps,current_step,created,updated FROM task_plans WHERE id=?",(ident,)).fetchone()
         if not row:
             raise ValueError("Plano inexistente")
-        return dict(zip(("id","goal","status","steps","current_step","created","updated"),row)) | {"steps":json.loads(row[3])}
+        plan=dict(zip(("id","goal","status","steps","current_step","created","updated"),row))
+        plan["steps"]=json.loads(row[3])
+        last=self.db.execute("SELECT revision,reason FROM plan_revisions WHERE plan_id=? ORDER BY revision DESC LIMIT 1",(ident,)).fetchone()
+        if last: plan.update(revision=last[0],reason=last[1])
+        return plan
 
     def list_plans(self):
         rows=self.db.execute("SELECT id,goal,status,current_step,updated FROM task_plans WHERE status IN ('active','blocked') ORDER BY updated DESC LIMIT 10").fetchall()

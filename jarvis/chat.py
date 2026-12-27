@@ -468,6 +468,8 @@ class Chat(Desktop):
                 self.log(e["text"])
             self.state(e["text"] if not e["ok"] else "Pausado" if self.paused else "Pronto")
             return
+        elif kind=="plan_blocked":
+            self.log(f"Revendo caminho da etapa {e['step']+1}")
         elif kind=="replan":
             self.log("A interface mudou. Conferindo os controles novamente.")
         elif kind=="learning_unavailable":
