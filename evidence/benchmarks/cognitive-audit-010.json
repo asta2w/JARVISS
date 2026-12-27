@@ -1,0 +1,92 @@
+{
+  "mode": "scripted_engine_real_core_in_memory",
+  "context": [
+    {
+      "max_chars": 4500,
+      "marker_in_input": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "max_chars": 12000,
+      "marker_in_input": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "unsupported_claim": {
+    "status": "answered",
+    "calls": 0
+  },
+  "note_empty": false,
+  "note_unsupported": true,
+  "plan_status": "completed",
+  "revocation": {
+    "before": true,
+    "db_hits_after": 0,
+    "in_next_prompt": true,
+    "after_clear": false
+  }
+}
