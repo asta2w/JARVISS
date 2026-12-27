@@ -655,7 +655,11 @@ class Desktop(QWidget):
                 from .review import review_memories
                 review_memories(self,mem)
                 refresh()
+            def routines():
+                from .review import review_routines
+                review_routines(self,mem)
             actions.addWidget(button("Revisar pares",reconcile))
+            actions.addWidget(button("Rotinas",routines))
             actions.addStretch()
             actions.addWidget(button("Fechar",dialog.accept))
             dialog.exec()

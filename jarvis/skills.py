@@ -88,6 +88,8 @@ def install(reg,folder,mem,approve,cancel,window=None,provisional=None):
                      {"text":"Fato curto e não sensível"},remember),effect=True)
         reg.add(Tool("save_note","Cria um novo arquivo de texto no espaço do JARVIS após confirmação.",
                      {"text":"Texto completo da nota"},note),effect=True)
+        from .procedures import install_routines
+        install_routines(reg,mem,cancel)
     def start_plan(goal,steps_json):
         try:
             steps=json.loads(steps_json)
@@ -117,6 +119,7 @@ def install(reg,folder,mem,approve,cancel,window=None,provisional=None):
         wanted=terms(query)
         rows=[]
         for tool in reg.entries.values():
+            if not reg.available(tool.name): continue
             score=len(wanted & terms(tool.name+" "+tool.description))
             if not wanted or score:
                 rows.append((score,{"name":tool.name,"description":tool.description,"effect":tool.name in reg.effects}))

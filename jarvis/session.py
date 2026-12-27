@@ -5,6 +5,8 @@ import base64
 from .server import checked, STATE, Server
 from .core import Agent, CONTRACT
 from .memory import Memory
+from .procedures import valid, record
+import sqlite3
 from .tools import build_registry
 from .panel import shutdown
 
@@ -74,13 +76,26 @@ class Session:
                 agent = Agent(engine, registry, max_steps=7 if approve else 5)
                 agent.contract = self.contract(mem)
                 agent.history = self.history
+                observed=[]
+                last_tool=None
                 def update(event):
+                    nonlocal last_tool
+                    if event["event"]=="tool_end":
+                        last_tool=event["tool"]
+                    if event["event"]=="observation" and event["result"]["ok"]:
+                        if valid(last_tool,event["result"]["evidence"]):
+                            observed.append(last_tool)
                     if event["event"] == "tool_start":
                         mem.task(ident, "executing")
                     emit(event)
                 image=base64.b64encode(png).decode() if png else None
                 result = agent.run(text,update,cancel,image=image)
                 status = result["status"]
+                if approve and not (window or png or registry.observe or cancel.is_set()) and len(observed)>=2:
+                    try:
+                        record(mem,ident,result,observed)
+                    except sqlite3.Error:
+                        emit({"event":"learning_unavailable"})
                 return result
             except (InterruptedError, KeyboardInterrupt):
                 status = "cancelled"

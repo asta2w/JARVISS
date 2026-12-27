@@ -43,7 +43,7 @@ class Registry:
             if not isinstance(args, dict) or set(args) != set(tool.fields) or any(not isinstance(x,str) or len(x)>2000 for x in args.values()):
                 raise ValueError("Argumentos inválidos")
             result = tool.run(**args)
-            if name in ("adapt_style","search_research","activate_app","list_apps","remember","save_note"):
+            if name.startswith("routine_") or name in ("adapt_style","search_research","activate_app","list_apps","remember","save_note"):
                 self.private=True
             return {"ok":True,"evidence":result,"ms":round((time.perf_counter()-start)*1000,3)}
         except Exception as exc:

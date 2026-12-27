@@ -59,6 +59,8 @@ class Memory:
             created TEXT NOT NULL, updated TEXT NOT NULL)""")
         from .consolidation import setup
         setup(self.db)
+        from .procedures import setup as setup_routines
+        setup_routines(self.db)
         self.db.commit()
 
     def task(self, ident, status):

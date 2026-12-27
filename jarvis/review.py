@@ -77,3 +77,69 @@ def review_memories(owner,mem):
     items.currentRowChanged.connect(select)
     refresh()
     dialog.exec()
+
+
+def review_routines(owner,mem):
+    from .procedures import catalog, decide, sandbox
+    from .desktop import LABELS
+    dialog=QDialog(owner)
+    dialog.setWindowTitle("Rotinas de leitura")
+    dialog.resize(610,440)
+    layout=QVBoxLayout(dialog)
+    notice=QLabel("Após duas sequências verificadas, revise uma rotina para disponibilizá-la no chat.")
+    notice.setWordWrap(True)
+    layout.addWidget(notice)
+    items=QListWidget()
+    layout.addWidget(items)
+    details=QPlainTextEdit(readOnly=True)
+    layout.addWidget(details)
+    rows=[]
+    actions=QHBoxLayout()
+    layout.addLayout(actions)
+
+    def select():
+        details.clear()
+        index=items.currentRow()
+        decide_btn.setEnabled(index>=0)
+        if index<0: return
+        row=rows[index]
+        decide_btn.setText("Desativar" if row["status"]=="active" else "Revisar e ativar")
+        reject.setVisible(row["status"]=="pending")
+        fields=sandbox(row["steps"])
+        steps="\n".join(f"{i}. {LABELS.get(n,n)}  ·  {n}" for i,n in enumerate(row["steps"],1))
+        details.setPlainText(f"{steps}\n\n{row['count']} observações até a revisão. Ensaio com dados fictícios aprovado.\n"
+                             +"Parâmetros fornecidos a cada uso    "+(", ".join(fields) or "nenhum"))
+
+    def refresh():
+        items.clear()
+        rows[:]=catalog(mem)
+        for row in rows:
+            state={"active":"Ativa","disabled":"Desativada","pending":"Proposta"}[row["status"]]
+            items.addItem(state+"    "+" → ".join(LABELS.get(n,n) for n in row["steps"]))
+        items.setCurrentRow(0 if rows else -1)
+        select()
+        if not rows:
+            details.setPlainText("Ainda não há rotinas. Somente consultas compatíveis podem ser agrupadas.")
+            reject.hide()
+
+    def apply(disable=False):
+        index=items.currentRow()
+        if index<0: return
+        row=rows[index]
+        disable=disable or row["status"]=="active"
+        if not owner.ask(("Desativar esta rotina?" if disable else "Permitir que o JARVIS combine estas leituras?")+"\n\n"+details.toPlainText()): return
+        try:
+            decide(mem,row["key"],row["status"],"disabled" if disable else "active",approved=True)
+            owner.session.history.clear()
+        except ValueError as exc: notice.setText(str(exc))
+        refresh()
+
+    decide_btn=button("Revisar e ativar",apply)
+    reject=button("Dispensar",lambda:apply(True))
+    actions.addWidget(decide_btn)
+    actions.addWidget(reject)
+    actions.addStretch()
+    actions.addWidget(button("Fechar",dialog.accept))
+    items.currentRowChanged.connect(select)
+    refresh()
+    dialog.exec()
