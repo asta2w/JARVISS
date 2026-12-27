@@ -1,10 +1,21 @@
-# JARVIS Local · 0.8
+# JARVIS Local · 0.9
 
 Assistente pessoal para Windows. Conversa por texto, recebe ditado, lê respostas, busca arquivos e memórias, consulta a pesquisa do projeto e interage com controles acessíveis. O Qwen local escolhe ferramentas. Nenhum comando de terminal é fornecido ao modelo.
 
 ## Abrir
 
-Dê dois cliques em **JARVIS.exe** na raiz do projeto. O chat inicia o motor local do Qwen e, havendo margem, o projetor de visão. Digite durante a carga para colocar o pedido na fila. **Enter** envia, **Shift + Enter** quebra a linha e **Esc** interrompe. O botão de ajustes abre as opções. A seleção do modelo é automática. A barra flutuante anterior continua em **Iniciar JARVIS.cmd**. Feche uma interface antes de iniciar a outra.
+Abra o executável mais recente na pasta do projeto ou use **Iniciar JARVIS.cmd**. A barra flutuante é a interface padrão. Mantenha uma sessão aberta por vez. Se uma atualização tiver sido compilada enquanto a versão anterior estava em execução, o novo binário poderá ter a versão no nome.
+
+![Barra flutuante](docs/barra-09.png)
+
+- **Ctrl + Alt + J** inicia ou encerra a conversa por voz após o aquecimento. Também é possível usar o microfone. Fale e faça uma pausa. A transcrição é enviada automaticamente ao modelo local. O JARVIS lê a resposta e reabre o microfone após o áudio. A escuta termina quando não reconhecer fala, houver erro ou você interromper. Evite informações sensíveis em locais compartilhados.
+- **Ctrl + Alt + Shift + J** traz a barra para digitação. **Enter** envia. **Esc**, com a barra em foco, interrompe. Clique no mascote para mostrar ou recolher o histórico. O menu **•••** permite desativar a leitura da janela em uso.
+- O modelo pode pedir uma leitura da janela que estava em foco antes de você chamar a barra. Enquanto ocioso, o assistente acompanha apenas os identificadores da janela e do processo. O modo de leitura não autoriza alterações. A [avaliação de voz e percepção](docs/PRESENCA-09.md) descreve as limitações.
+- Para abrir o chat completo com métricas, use o argumento `--chat` ou `python -m jarvis --chat`. Nesse modo, compartilhe a janela manualmente e revise o ditado antes de enviar.
+
+## Chat completo
+
+O chat inicia o motor local e, havendo margem, o projetor de visão. **Shift + Enter** quebra a linha. A seleção do modelo é automática.
 
 O botão **Atividade** abre o painel à direita e mostra a atividade e as métricas do último pedido. Entrada e saída somam as gerações, inclusive o contexto repetido e as chamadas de ferramentas. A taxa usa o tempo de geração informado pelo motor. Primeiro texto é o primeiro fragmento legível, que pode vir depois de uma ação. Tempo total inclui a espera por confirmação após o pedido começar. A fila e a carga automática anterior ficam fora desse tempo. A linha de atividade mostra o aquecimento separado da carga. O gráfico conta caracteres recebidos por intervalo, sem estimar tokens.
 

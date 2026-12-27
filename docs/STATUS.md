@@ -1,3 +1,7 @@
+# JARVIS Local · 0.9
+
+[Barra, voz e percepção da janela](PRESENCA-09.md). Testes com Qwen local, áudio sintético, UI Automation e OCR. Falta validar com a voz do usuário e microfone em ambiente real.
+
 # JARVIS Local · 0.8
 
 A [versão 0.8](RECURSOS-08.md) seleciona o perfil de inferência e monitora RAM e VRAM. O Qwen 2B real foi avaliado na CPU com o Ride em execução. As seções abaixo registram versões anteriores.
