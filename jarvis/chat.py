@@ -6,7 +6,7 @@ from datetime import datetime
 from PySide6.QtCore import Qt, QTimer, QRectF
 from PySide6.QtGui import QColor, QPainter, QIcon, QPixmap, QPen
 from PySide6.QtWidgets import (QWidget,QLabel,QFrame,QPushButton,QVBoxLayout,QHBoxLayout,
-                              QTextEdit,QComboBox,QGridLayout,QStackedWidget,QSizePolicy)
+                              QTextEdit,QGridLayout,QStackedWidget,QSizePolicy)
 from .desktop import Desktop, Orb, button, STYLE, LABELS, MINT, DIM, CORAL
 from .session import Session
 from .server import STATE, checked
@@ -166,11 +166,6 @@ class Chat(Desktop):
         self.status=label("Pronto","ready")
         self.status.setSizePolicy(QSizePolicy.Policy.Ignored,QSizePolicy.Policy.Preferred)
         head.addWidget(self.status,1)
-        self.choice=QComboBox()
-        self.choice.addItems(["Qwen 3.5  ·  4B","Qwen 3.5  ·  2B"])
-        self.choice.setToolTip("4B recomendado • 2B experimental")
-        self.choice.currentIndexChanged.connect(self.switch_model)
-        head.addWidget(self.choice)
         head.addWidget(button("Memória",self.memory))
         self.opts=button("•••",self.menu,"Opções","icon")
         head.addWidget(self.opts)
@@ -315,14 +310,8 @@ class Chat(Desktop):
         self.engine_label.setText("Carregando…")
         super().warm()
 
-    def switch_model(self,index):
-        if not self.busy:
-            self.select(("4B","2B")[index])
-            self.warm()
-
     def state(self,text):
         super().state(text)
-        self.choice.setEnabled(not self.busy and not self.listening and not self.paused)
         if self.preparing:
             self.send.setText("↑")
             self.send.setToolTip("Enviar para a fila")
@@ -355,12 +344,6 @@ class Chat(Desktop):
                 value.setText("—")
             self.entry.setFocus()
 
-    def select(self,model):
-        super().select(model)
-        self.choice.blockSignals(True)
-        self.choice.setCurrentIndex(0 if self.model=="4B" else 1)
-        self.choice.blockSignals(False)
-
     def save_stats(self,data):
         try:
             diagnostic(data)
@@ -373,7 +356,7 @@ class Chat(Desktop):
             self.metrics["load"].setText(f"{e['ms']/1000:.2f} s")
             self.engine_label.setText("Vulkan   ·   "+("texto e visão" if e["visual"] else "texto"))
             self.task_load=e["ms"]
-            self.save_stats({"type":"start","model":self.model,"ms":e["ms"],"vision":e["visual"]})
+            self.save_stats({"type":"start","model":self.session.server.model,"ms":e["ms"],"vision":e["visual"]})
             self.log("Motor pronto")
         elif kind=="priming":
             self.state("Preparando o primeiro turno…")
@@ -416,6 +399,6 @@ class Chat(Desktop):
                 self.log(f"Primeira ferramenta após a leitura   ·   {stats['first_action_ms']/1000:.2f} s")
             if stats["first_text_ms"] is not None:
                 stats["first_text_ms"]+=self.task_load
-            self.save_stats(dict(type="turn",model=self.model,status=e["status"],total_ms=elapsed,load_ms=self.task_load,**stats))
+            self.save_stats(dict(type="turn",model=self.session.server.model,status=e["status"],total_ms=elapsed,load_ms=self.task_load,**stats))
             self.log("Concluído" if e["status"]=="answered" else "Interrompido")
         super().handle(e)

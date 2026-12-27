@@ -83,8 +83,29 @@ def job_handle(proc):
     return job
 
 
+def choose_model(snapshot,vision,installed):
+    """Roteamento a frio. installed mapeia modelo disponível para presença do projetor."""
+    guard(snapshot)
+    candidates=[name for name in ("4B","2B") if name in installed and (not vision or installed[name])]
+    if not candidates:
+        raise RuntimeError("Não há modelo local compatível com o pedido. Nenhum download foi feito.")
+    tight=snapshot["ram"]<6*1024**3 or snapshot["vram"]>3*1024**3
+    if tight and "2B" in candidates: return "2B"
+    return candidates[0]
+
+
+def installed_models():
+    result={}
+    for name,(path,size,sha,expected) in WEIGHTS.items():
+        if not checked(path).is_file() or path.stat().st_size!=size: continue
+        projector=checked(path.with_name("sha256-"+sha))
+        result[name]=projector.is_file() and projector.stat().st_size==expected
+    return result
+
+
 class Server:
     def __init__(self, ctx=8192, cache="f16", model="4B", vision=False):
+        self.requested=model
         self.model, self.vision = model, vision
         self.auto_vision = vision is None
         self.proc = self.job = self.engine = None
@@ -98,13 +119,15 @@ class Server:
         binary = checked(ROOT / "runtime" / (BUILD + "-vulkan") / "llama-server.exe")
         if not binary.is_file():
             raise RuntimeError("Motor ausente. Execute python scripts/runtime.py")
+        started = time.perf_counter()
+        self.snapshot = resources()
+        guard(self.snapshot)
+        if self.requested=="auto":
+            self.model=choose_model(self.snapshot,not self.auto_vision and self.vision,installed_models())
         model, size, sha, visual_size = WEIGHTS[self.model]
         projector = model.with_name("sha256-" + sha)
         if not checked(model).is_file() or model.stat().st_size != size:
             raise RuntimeError("Qwen3.5 esperado não encontrado no Ollama. Nenhum download foi feito.")
-        started = time.perf_counter()
-        self.snapshot = resources()
-        guard(self.snapshot)
         if self.auto_vision:
             self.vision = (self.snapshot["vram"]<=3*1024**3 and self.snapshot["ram"]>=6*1024**3
                            and checked(projector).is_file() and projector.stat().st_size==visual_size)

@@ -24,7 +24,7 @@ def storage():
 class Session:
     def __init__(self, auto_vision=False):
         self.auto_vision=auto_vision
-        self.server = Server(vision=None if auto_vision else False)
+        self.server = Server(model="auto",vision=None if auto_vision else False)
         self.history = []
         self.provisional = {}
         self.last = 0
@@ -44,7 +44,7 @@ class Session:
             reg=install(build_registry(folder,mem),folder,mem,lambda _:False,cancel,provisional=self.provisional)
             self.server.engine.prime([{"role":"system","content":self.contract(mem)},{"role":"user","content":"Olá"}],reg.specs(),cancel)
 
-    def run(self, text, emit, cancel, panel=False, *, model="4B", window=None, png=None, combined=False, approve=None):
+    def run(self, text, emit, cancel, panel=False, *, model="auto", window=None, png=None, combined=False, approve=None):
         ident = uuid.uuid4().hex
         with storage() as mem:
             mem.task(ident, "running")
@@ -52,13 +52,13 @@ class Session:
             try:
                 folder = checked(STATE/"workspace")
                 folder.mkdir(exist_ok=True)
-                if model!=self.server.model or (png and not self.server.vision and self.server.proc):
+                if model!=self.server.requested or (png and not self.server.vision and self.server.proc):
                     self.server.close()
                     self.server=Server(model=model,vision=True if png else (None if self.auto_vision else False))
                 cold=self.server.proc is None or self.server.proc.poll() is not None
                 if cold:
-                    if png:
-                        self.server=Server(model=model,vision=True)
+                    if png or (not self.server.auto_vision and self.server.vision):
+                        self.server=Server(model=model,vision=True if png else (None if self.auto_vision else False))
                     emit({"event":"loading"})
                 engine = self.server.start(cancel)
                 if cold:

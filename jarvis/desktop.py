@@ -11,7 +11,6 @@ from PySide6.QtWidgets import (QApplication, QWidget, QFrame, QVBoxLayout, QHBox
     QPushButton, QLabel, QLineEdit, QTextEdit, QMenu, QDialog, QListWidget, QInputDialog,
     QMessageBox, QSizeGrip)
 from .session import Session, storage
-from .server import Server
 from .tools import system_info
 from .voice import Voice
 from .listen import record, recognize
@@ -130,7 +129,6 @@ class Desktop(QWidget):
         self.busy=self.listening=self.paused=self.closing=self.speak=False
         self.current=None
         self.share=None
-        self.model="4B"
         self.last_answer=""
         self.next_check=0
         self.layout_ui()
@@ -229,7 +227,7 @@ class Desktop(QWidget):
 
     def state(self,text):
         extra=f"   ·   {len(self.pending)} na fila" if self.pending else ""
-        self.status.setText(f"{self.model}   ·   {text}"+extra)
+        self.status.setText(text+extra)
         running=self.busy or self.listening
         self.send.setText("■" if running else "↑")
         self.send.setToolTip("Parar • Esc" if running else "Enviar • Enter")
@@ -272,12 +270,9 @@ class Desktop(QWidget):
         self.busy=True
         self.current=""
         self.cancel=Event()
-        self.state("Preparando o Qwen local…")
+        self.state("Iniciando…")
         def work():
             try:
-                if self.session.server.model!=self.model:
-                    self.session.server.close()
-                    self.session.server=Server(model=self.model,vision=None if self.session.auto_vision else False)
                 self.session.server.start(self.cancel)
                 self.queue.put({"event":"ready","ms":self.session.server.load_ms,"visual":bool(self.session.server.vision)})
                 if self.session.auto_vision and not self.pending and not self.cancel.is_set():
@@ -320,7 +315,7 @@ class Desktop(QWidget):
         def work():
             try:
                 win,png,combined=share or (None,None,False)
-                result=self.session.run(text,self.queue.put,self.cancel,model=self.model,
+                result=self.session.run(text,self.queue.put,self.cancel,
                                         window=win,png=png,combined=combined,approve=self.approve)
             except Exception as exc:
                 result={"status":"error","answer":str(exc) or type(exc).__name__}
@@ -570,26 +565,19 @@ class Desktop(QWidget):
         menu.addAction("Limpar conversa e descarregar modelo",self.clear)
         menu.addSeparator()
         menu.addAction(("✓  " if self.speak else "")+"Falar respostas",self.toggle_voice)
-        for model in ("4B","2B"):
-            item=menu.addAction(("✓  " if self.model==model else "")+f"Qwen 3.5   ·   {model}"+("   (experimental)" if model=="2B" else ""))
-            item.setEnabled(not self.busy)
-            item.triggered.connect(lambda checked=False,m=model:self.select(m))
         menu.addSeparator()
-        menu.addAction("Centralizar barra",self.position)
+        if self.windowFlags() & Qt.WindowType.FramelessWindowHint:
+            menu.addAction("Centralizar barra",self.position)
         menu.addAction("Sair",self.close)
-        menu.exec(self.opts.mapToGlobal(self.opts.rect().bottomLeft()))
+        corner=self.opts.rect().bottomRight()
+        corner.setX(corner.x()-menu.sizeHint().width())
+        menu.exec(self.opts.mapToGlobal(corner))
 
     def toggle_voice(self):
         self.speak=not self.speak
         if not self.speak:
             self.voice.stop()
             self.audio.setText("Ler em voz alta")
-
-    def select(self,model):
-        if not self.busy and self.model!=model:
-            self.session.server.close()
-            self.model=model
-            self.state("Pronto")
 
     def memory(self):
         if self.busy or self.listening:

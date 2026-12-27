@@ -146,4 +146,3 @@ def install_routines(reg,mem,cancel):
         try: tool=compile_tool(reg,row["steps"],cancel,authorized)
         except ValueError: continue
         reg.add(tool)
-
