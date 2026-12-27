@@ -41,6 +41,19 @@ def style_pair(text):
     return axis,value
 
 
+def plan_step(item):
+    step={"status":"pending","note":""}
+    if isinstance(item,dict):
+        if set(item)!={"title","tool"} or not isinstance(item["tool"],str) or not item["tool"].isidentifier():
+            raise ValueError("Contrato inválido")
+        step["tool"]=item["tool"]
+        item=item["title"]
+    if not isinstance(item,str) or not 1<=len(item.strip())<=240:
+        raise ValueError("Etapa inválida")
+    step["title"]=item.strip()
+    return step
+
+
 class Memory:
     """Owner-confirmed records; no automatic promotion of model-generated claims."""
     def __init__(self, path, *, embedder=None):
@@ -83,11 +96,7 @@ class Memory:
             raise ValueError("Objetivo inválido")
         if not isinstance(steps, list) or not 1 <= len(steps) <= 12:
             raise ValueError("O plano deve conter de 1 a 12 etapas")
-        clean=[]
-        for step in steps:
-            if not isinstance(step, str) or not 1 <= len(step.strip()) <= 240:
-                raise ValueError("Etapa inválida")
-            clean.append({"title":step.strip(),"status":"pending","note":""})
+        clean=[plan_step(step) for step in steps]
         ident=uuid.uuid4().hex[:16]
         now=datetime.now(timezone.utc).isoformat()
         with self.db:
@@ -95,7 +104,7 @@ class Memory:
                             (ident,goal.strip(),"active",json.dumps(clean,ensure_ascii=False),0,now,now))
         return self.get_plan(ident)
 
-    def update_plan(self, ident, step_index, status, note="",*,expected=None):
+    def update_plan(self, ident, step_index, status, note="",*,expected=None,receipt=None):
         import json
         if status not in ("pending","in_progress","completed","blocked"):
             raise ValueError("Estado inválido")
@@ -114,6 +123,8 @@ class Memory:
         if any(s["status"]!="completed" for s in steps[:step_index]):
             raise ValueError("Conclua as etapas anteriores primeiro")
         steps[step_index].update(status=status,note=note)
+        if receipt is not None:
+            steps[step_index]["receipt"]=receipt
         current=next((i for i,s in enumerate(steps) if s["status"] in ("pending","in_progress","blocked")),len(steps))
         plan_status="completed" if all(s["status"]=="completed" for s in steps) else "blocked" if any(s["status"]=="blocked" for s in steps) else "active"
         with self.db:
@@ -134,9 +145,7 @@ class Memory:
         if not isinstance(remaining,list) or not 1<=len(remaining)<=12-start:
             raise ValueError("Quantidade de etapas inválida")
         prefix=plan["steps"][:start]
-        if any(not isinstance(x,str) or not 1<=len(x.strip())<=240 for x in remaining):
-            raise ValueError("Etapa inválida")
-        replacement=[dict(title=x.strip(),status="pending",note="") for x in remaining]
+        replacement=[plan_step(item) for item in remaining]
         def titles(rows): return [" ".join(r["title"].casefold().split()) for r in rows]
         names=titles(replacement)
         if names==titles(previous) or len(set(names))!=len(names) or set(names)&set(titles(prefix)):

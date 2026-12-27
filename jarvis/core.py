@@ -50,6 +50,8 @@ class Agent:
     def run(self, text, on_event=lambda event:None, cancel=None, image=None):
         cancel=cancel or Event()
         if not isinstance(text,str) or not 0<len(text)<=8000: raise ValueError("Entrada inválida")
+        from .evidence import Evidence
+        self.registry.evidence=Evidence()
         started=time.perf_counter()
         payload = text if not image else [{"type":"text","text":text},
             {"type":"image_url","image_url":{"url":"data:image/png;base64,"+image}}]
@@ -65,7 +67,8 @@ class Agent:
             trace.append(record); on_event(record)
         def finish(status, answer):
             emit("finished",status=status)
-            return {"status":status,"answer":answer,"trace":trace}
+            return {"status":status,"answer":answer,"trace":trace,
+                    "evidence_counts":self.registry.evidence.summary()}
         while self.history and len(json.dumps(self.history,ensure_ascii=False))>self.max_history_chars:
             self.history.pop(0)
         # O compartilhamento explícito já pede a observação. A decisão semântica
@@ -168,7 +171,7 @@ class Agent:
                     extra=min(8,extra+1)
                 if result["ok"] and name in ("append_text","save_note","remember","revise_memory","activate_app"):
                     committed.add(effect_key)
-                if not result["ok"] and signature is not None:
+                if not result["ok"] and signature is not None and not result.get("missing_proof"):
                     failed_attempts.add(signature)
                 elif result["ok"] and name in self.registry.effects and name not in ("update_plan","revise_plan","start_plan"):
                     # Uma mudança confirmada pode tornar válida uma tentativa anterior.

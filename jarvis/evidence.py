@@ -43,6 +43,9 @@ class Evidence:
 
     def receipt(self, plan, index):
         if self.ticket and self.ticket[:3] == (plan["id"], plan["updated"], index):
+            expected = plan["steps"][index].get("tool")
+            if expected and expected != self.ticket[3]:
+                return None
             return {"tool": self.ticket[3], "kind": self.ticket[4]}
         return None
 

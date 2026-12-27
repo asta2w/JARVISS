@@ -20,12 +20,18 @@ class Tool:
             "parameters":{"type":"object","properties":{key:{"type":"string","description":val} for key,val in self.fields.items()},
                           "required":list(self.fields),"additionalProperties":False}}}
 
+class MissingProof(Exception):
+    pass
+
+
 class StaleTarget(Exception):
     """O executor confirmou que não houve efeito."""
 
 
 class Registry:
     def __init__(self):
+        from .evidence import Evidence
+        self.evidence = Evidence()
         self.entries = {}
         self.compact = False
         self.revealed = set()
@@ -44,6 +50,11 @@ class Registry:
         return [t.spec() for t in self.entries.values() if self.available(t.name)
                 and (not self.compact or self.observe or t.name in visible)]
     def invoke(self, name, args):
+        result = self._invoke(name,args)
+        self.evidence.observe(getattr(self,"plan",None), name, result)
+        return result
+
+    def _invoke(self,name,args):
         start = time.perf_counter()
         try:
             if self.blocked:
@@ -66,6 +77,8 @@ class Registry:
                 self.private=True
             return {"ok":True,"evidence":result,"ms":round((time.perf_counter()-start)*1000,3)}
         except Exception as exc:
+            if isinstance(exc,MissingProof):
+                return {"ok":False,"precondition":True,"missing_proof":True,"error":"Etapa sem prova válida. Confira o resultado da etapa atual ou marque como bloqueada."}
             if isinstance(exc,StaleTarget):
                 return {"ok":False,"error":"Interface alterada antes da ação. Nenhum efeito.",
                         "precondition":True,"stale":True,"ms":round((time.perf_counter()-start)*1000,3)}

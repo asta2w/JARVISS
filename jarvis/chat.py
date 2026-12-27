@@ -500,6 +500,6 @@ class Chat(Desktop):
                 self.log(f"Primeira ferramenta após a leitura   ·   {stats['first_action_ms']/1000:.2f} s")
             if stats["first_text_ms"] is not None:
                 stats["first_text_ms"]+=self.task_load
-            self.save_stats(dict(type="turn",model=self.session.server.model,status=e["status"],total_ms=elapsed,load_ms=self.task_load,**stats))
+            self.save_stats(dict(type="turn",evidence=e.get("evidence_counts"),model=self.session.server.model,status=e["status"],total_ms=elapsed,load_ms=self.task_load,**stats))
             self.log("Concluído" if e["status"]=="answered" else "Interrompido")
         super().handle(e)

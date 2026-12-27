@@ -6,7 +6,7 @@ from threading import Event
 
 from jarvis.memory import Memory
 from jarvis.skills import install
-from jarvis.tools import Registry
+from jarvis.tools import Registry, build_registry
 
 
 class PlanningTests(unittest.TestCase):
@@ -16,7 +16,7 @@ class PlanningTests(unittest.TestCase):
         self.memory = Memory(Path(self.tmp.name) / "memory.db")
         self.addCleanup(self.memory.close)
         self.approved = False
-        self.registry = install(Registry(), None, self.memory,
+        self.registry = install(build_registry(Path(self.tmp.name), self.memory), Path(self.tmp.name), self.memory,
                                 lambda _: self.approved, Event(), provisional={})
 
     def test_plan_lifecycle_and_resume(self):
@@ -32,6 +32,7 @@ class PlanningTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.memory.update_plan(plan_id, 2, "in_progress", "pular etapas")
 
+        self.assertTrue(self.registry.invoke("list_files",{"path":"."})["ok"])
         progress = self.registry.invoke("update_plan", {
             "plan_id": plan_id, "step_index": "0", "status": "completed",
             "note_text": "Inventário verificado"
@@ -42,6 +43,7 @@ class PlanningTests(unittest.TestCase):
         self.assertEqual(self.registry.invoke("list_active_plans", {})["evidence"][0]["id"], plan_id)
 
         for index in (1, 2):
+            self.assertTrue(self.registry.invoke('list_files',{'path':'.'})['ok'])
             self.assertTrue(self.registry.invoke("update_plan", {
                 "plan_id": plan_id, "step_index": str(index), "status": "completed",
                 "note_text": "Validado"
