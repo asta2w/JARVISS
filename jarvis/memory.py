@@ -74,11 +74,36 @@ class Memory:
             plan_id TEXT NOT NULL, revision INTEGER NOT NULL, first_step INTEGER NOT NULL,
             previous TEXT NOT NULL, replacement TEXT NOT NULL, reason TEXT NOT NULL,
             created TEXT NOT NULL, PRIMARY KEY(plan_id,revision))""")
+        # Metadados sem o conteúdo esquecido. A criação do registro desambigua
+        # IDs que o SQLite pode voltar a atribuir depois de uma exclusão.
+        self.db.execute("CREATE TABLE IF NOT EXISTS context_revision (id INTEGER PRIMARY KEY, value INTEGER NOT NULL)")
+        self.db.execute("INSERT OR IGNORE INTO context_revision VALUES(1,0)")
+        self.db.execute("""CREATE TABLE IF NOT EXISTS plan_sources(
+            plan TEXT, source INTEGER, created TEXT, PRIMARY KEY(plan,source,created))""")
+        self.sources=set()
+        self.index_revision=None
         from .consolidation import setup
         setup(self.db)
         from .procedures import setup as setup_routines
         setup_routines(self.db)
         self.db.commit()
+
+    def revision(self):
+        return self.db.execute("SELECT value FROM context_revision WHERE id=1").fetchone()[0]
+
+    def invalidate(self):
+        self.db.execute("UPDATE context_revision SET value=value+1 WHERE id=1")
+        self.sources.clear()
+        if self.index is not None: self.index.clear()
+
+    def link_plan(self, ident):
+        self.db.executemany("INSERT OR IGNORE INTO plan_sources VALUES(?,?,?)",
+                            ((ident,i,stamp) for i,stamp in self.sources))
+
+    def plan_visible(self, ident):
+        return not self.db.execute("""SELECT 1 FROM plan_sources s WHERE plan=? AND NOT EXISTS
+            (SELECT 1 FROM memories m WHERE m.id=s.source AND m.created=s.created AND m.active=1)
+            LIMIT 1""",(ident,)).fetchone()
 
     def task(self, ident, status):
         with self.db:
@@ -100,6 +125,7 @@ class Memory:
         ident=uuid.uuid4().hex[:16]
         now=datetime.now(timezone.utc).isoformat()
         with self.db:
+            self.link_plan(ident)
             self.db.execute("INSERT INTO task_plans VALUES (?,?,?,?,?,?,?)",
                             (ident,goal.strip(),"active",json.dumps(clean,ensure_ascii=False),0,now,now))
         return self.get_plan(ident)
@@ -128,6 +154,7 @@ class Memory:
         current=next((i for i,s in enumerate(steps) if s["status"] in ("pending","in_progress","blocked")),len(steps))
         plan_status="completed" if all(s["status"]=="completed" for s in steps) else "blocked" if any(s["status"]=="blocked" for s in steps) else "active"
         with self.db:
+            self.link_plan(ident)
             changed=self.db.execute("UPDATE task_plans SET steps=?,current_step=?,status=?,updated=? WHERE id=? AND updated=?",
                             (json.dumps(steps,ensure_ascii=False),current,plan_status,datetime.now(timezone.utc).isoformat(),ident,row[2]))
             if changed.rowcount!=1: raise ValueError("Plano desatualizado")
@@ -156,6 +183,7 @@ class Memory:
             self.db.execute("BEGIN IMMEDIATE")
             if self.get_plan(ident)!=plan: raise ValueError("Plano alterado durante a revisão")
             revision=self.db.execute("SELECT COUNT(*) FROM plan_revisions WHERE plan_id=?",(ident,)).fetchone()[0]+1
+            self.link_plan(ident)
             self.db.execute("INSERT INTO plan_revisions VALUES (?,?,?,?,?,?,?)",
                             (ident,revision,start,json.dumps(previous),json.dumps(replacement),reason.strip(),now))
             self.db.execute("UPDATE task_plans SET steps=?,status='active',updated=? WHERE id=?",
@@ -164,9 +192,11 @@ class Memory:
 
     def get_plan(self, ident):
         import json
+        if not self.plan_visible(ident): raise ValueError("Plano com referência revogada")
         row=self.db.execute("SELECT id,goal,status,steps,current_step,created,updated FROM task_plans WHERE id=?",(ident,)).fetchone()
         if not row:
             raise ValueError("Plano inexistente")
+        self.sources.update(self.db.execute("SELECT source,created FROM plan_sources WHERE plan=?",(ident,)))
         plan=dict(zip(("id","goal","status","steps","current_step","created","updated"),row))
         plan["steps"]=json.loads(row[3])
         last=self.db.execute("SELECT revision,reason FROM plan_revisions WHERE plan_id=? ORDER BY revision DESC LIMIT 1",(ident,)).fetchone()
@@ -175,7 +205,12 @@ class Memory:
 
     def list_plans(self):
         rows=self.db.execute("SELECT id,goal,status,current_step,updated FROM task_plans WHERE status IN ('active','blocked') ORDER BY updated DESC LIMIT 10").fetchall()
-        return [dict(zip(("id","goal","status","current_step","updated"),row)) for row in rows]
+        plans=[]
+        for row in rows:
+            if self.plan_visible(row[0]):
+                self.sources.update(self.db.execute("SELECT source,created FROM plan_sources WHERE plan=?",(row[0],)))
+                plans.append(dict(zip(("id","goal","status","current_step","updated"),row)))
+        return plans
 
     def remember(self, kind, text, supersedes=None):
         if kind=="style":
@@ -189,6 +224,7 @@ class Memory:
                 n = self.db.execute("UPDATE memories SET active=0 WHERE id=? AND active=1", (supersedes,)).rowcount
                 if n != 1:
                     raise ValueError("Memória anterior inexistente")
+                self.invalidate()
             c = self.db.execute("INSERT INTO memories(kind,text,source,created,supersedes) VALUES(?,?,?,?,?)",
                 (kind,text,"owner",datetime.now(timezone.utc).isoformat(),supersedes))
             if self.index is not None:
@@ -221,6 +257,10 @@ class Memory:
         an explicitly supplied experimental embedder can add semantic ranking.
         """
         if self.index is not None:
+            revision=self.revision()
+            if revision!=self.index_revision:
+                self.index.clear()
+                self.index_revision=revision
             self.index.mode = "lexical"
         query_tokens=[t for t in _tokens(query) if t not in _STOPWORDS]
         words=set(query_tokens)
@@ -259,11 +299,31 @@ class Memory:
         ordered=[row for _,row in ranked]
         if self.index is not None:
             ordered=self.index.rank(query,rows,ordered)
+        self.sources.update((row[0],row[4]) for row in ordered[:5])
         return [dict(zip(("id","kind","text","source","created"),row))
                 for row in ordered[:5]]
 
     def forget(self, ident):
         with self.db:
+            row=self.db.execute("SELECT created,text FROM memories WHERE id=?",(ident,)).fetchone()
+            if not row: return 0
+            self.invalidate()
+            # Cobertura de planos legados que copiam o texto integral.
+            import json
+            for pid,goal,steps in self.db.execute("SELECT id,goal,steps FROM task_plans"):
+                fields=[goal]+[v for s in json.loads(steps) for v in (s["title"],s["note"])]
+                fields.extend(r[0] for r in self.db.execute("SELECT reason FROM plan_revisions WHERE plan_id=?",(pid,)))
+                if any(row[1].casefold() in field.casefold() for field in fields):
+                    self.db.execute("INSERT OR IGNORE INTO plan_sources VALUES(?,?,?)",(pid,ident,row[0]))
+            # Uma união não pode reaparecer pela desfação de outra união.
+            merged=[r[0] for r in self.db.execute("""WITH RECURSIVE derived(id) AS (
+                SELECT ? UNION SELECT merged_id FROM memory_reviews JOIN derived
+                ON left_id=derived.id OR right_id=derived.id
+                WHERE merged_id IS NOT NULL AND undone IS NULL)
+                SELECT id FROM derived WHERE id<>?""",(ident,ident))]
+            for mid in merged:
+                self.db.execute("UPDATE memories SET active=0 WHERE id=?",(mid,))
+                self.db.execute("DELETE FROM memory_reviews WHERE merged_id=?",(mid,))
             self.db.execute("DELETE FROM memory_reviews WHERE left_id=? OR right_id=? OR merged_id=?",(ident,)*3)
             count = self.db.execute("DELETE FROM memories WHERE id=?",(ident,)).rowcount
             if self.index is not None:

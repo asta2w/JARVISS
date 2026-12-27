@@ -65,14 +65,14 @@ def install(reg,folder,mem,approve,cancel,window=None,provisional=None):
             return mem.db.execute("SELECT text FROM memories WHERE id=? AND active=1 AND kind='personal' AND source='owner'",(ident,)).fetchone()
         if current()!=(old,): raise ValueError()
         if operation=="corrigir" and text.strip() and text.strip()!=old:
-            confirm(f"Corrigir esta memória pessoal? A versão anterior ficará inativa.\n\n{old}\n\nNova versão\n{text}")
+            confirm(f"Corrigir e limpar a conversa e a fila? A versão anterior ficará inativa. Planos vinculados sairão do contexto.\n\n{old}\n\nNova versão\n{text}")
             if current()!=(old,): raise ValueError()
             new=mem.remember("personal",text.strip(),supersedes=ident)
             if current() or not mem.db.execute("SELECT 1 FROM memories WHERE id=? AND active=1 AND text=?",(new,text.strip())).fetchone():
                 raise RuntimeError()
             return {"corrigida":True,"id":new}
         if operation=="excluir" and not text:
-            confirm(f"Excluir permanentemente este registro? Versões anteriores não serão apagadas.\n\n{old}")
+            confirm(f"Excluir este registro e limpar a conversa e a fila? Planos vinculados sairão do contexto. Versões anteriores inativas serão mantidas.\n\n{old}")
             if current()!=(old,) or mem.forget(ident)!=1 or current(): raise RuntimeError()
             return {"excluida":True,"id":ident}
         raise ValueError()

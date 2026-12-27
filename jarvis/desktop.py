@@ -394,6 +394,14 @@ class Desktop(QWidget):
 
     def handle(self,e):
         kind=e["event"]
+        if kind=="context_revoked":
+            self.output.clear()
+            self.last_answer=self.current=""
+            self.had_delta=False
+            self.voice.stop()
+            self.share=None
+            self.pending.clear()
+            return
         if kind=="warm":
             self.busy=False
             if self.cancel.is_set():

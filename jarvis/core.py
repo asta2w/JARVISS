@@ -41,6 +41,10 @@ def observation_json(result):
     return json.dumps(result,ensure_ascii=False,separators=(",",":"))
 
 
+class Turn(list):
+    """Revisão local fora do JSON enviado ao modelo."""
+
+
 class Agent:
     def __init__(self, engine, registry, max_steps=5, max_history_chars=12000):
         self.engine,self.registry=engine,registry
@@ -55,7 +59,12 @@ class Agent:
         started=time.perf_counter()
         payload = text if not image else [{"type":"text","text":text},
             {"type":"image_url","image_url":{"url":"data:image/png;base64,"+image}}]
-        turn=[{"role":"user","content":payload}]
+        mem=getattr(self.registry,"memory",None)
+        revision=mem.revision() if mem else None
+        if mem and any(getattr(t,"revision",-1)!=revision for t in self.history):
+            self.history.clear()
+        turn=Turn([{"role":"user","content":payload}])
+        turn.revision=revision
         trace=[]
         failed_attempts=set()
         refreshes=0
@@ -88,6 +97,9 @@ class Agent:
         for step in range(self.max_steps+8):
             if step>=self.max_steps+extra: break
             if cancel.is_set(): return finish("cancelled","Tarefa interrompida.")
+            if mem and mem.revision()!=revision:
+                self.history.clear()
+                return finish("unconfirmed","A memória mudou durante o pedido. Interrompi para evitar usar dados antigos.")
             messages=[{"role":"system","content":WINDOW_CONTRACT if observe else self.contract}]+[m for t in self.history for m in t]+turn
             emit("inference_start",step=step)
             try:
@@ -116,6 +128,9 @@ class Agent:
                 emit("inference_error",error=type(exc).__name__)
                 return finish("error","Falha no modelo local: "+str(exc))
             if cancel.is_set(): return finish("cancelled","Tarefa interrompida.")
+            if mem and mem.revision()!=revision:
+                self.history.clear()
+                return finish("unconfirmed","A memória foi atualizada durante a resposta.")
             if not isinstance(msg,dict) or msg.get("role")!="assistant":
                 return finish("invalid","Papel inválido.")
             calls=msg.get("tool_calls",[])
@@ -133,7 +148,8 @@ class Agent:
                 if not image and not getattr(self.registry,"private",False):
                     self.history.append(turn)
                 elif not image and not observe and not getattr(self.registry,"saw_screen",False):
-                    self.history.append([turn[0],msg])
+                    turn[:]=[turn[0],msg]
+                    self.history.append(turn)
                 return finish("answered",content)
             ids=set()
             for call in calls:
@@ -177,6 +193,12 @@ class Agent:
                     # Uma mudança confirmada pode tornar válida uma tentativa anterior.
                     failed_attempts.clear()
                 emit("tool_end",tool=name if isinstance(name,str) and name in self.registry.entries else "invalid",ok=result["ok"],ms=result.get("ms"))
+                if name=="adapt_style" and result["ok"] and mem and mem.revision()!=revision:
+                    self.history.clear()
+                    return finish("answered","Preferência de conversa atualizada.")
+                if name=="revise_memory" and result["ok"]:
+                    self.history.clear()
+                    return finish("answered","Memória excluída." if result["evidence"].get("excluida") else "Memória corrigida.")
                 on_event({"event":"observation","result":result})
                 if (result["ok"] and name=="change_control" and result["evidence"].get("verified")
                         and self.registry.observe and not cancel.is_set()):

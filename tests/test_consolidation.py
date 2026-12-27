@@ -37,7 +37,8 @@ class Consolidation(unittest.TestCase):
         merged=review(self.mem,self.pair,"Sala oeste",approved=True)
         self.mem.forget(self.a)
         with self.assertRaises(ValueError): undo(self.mem,merged,approved=True)
-        self.assertEqual(self.mem.search("oeste")[0]["id"],merged)
+        self.assertFalse(self.mem.search("oeste"))
+        self.assertFalse(next(row for row in self.mem.export() if row["id"]==merged)["active"])
 
     def test_revision_blocks_undo(self):
         merged=review(self.mem,self.pair,"Sala oeste",approved=True)

@@ -126,6 +126,7 @@ def build_registry(workspace, memory, apps=None):
         items = sorted(islice(resolve(path).iterdir(),101),key=lambda p:p.name)
         return {"path":path,"entries":[p.name for p in items[:100]],"truncated":len(items)>100}
     r = Registry()
+    r.memory = memory
     r.add(Tool("local_time","Consulta a data e a hora local reais.",{},lambda:{"time":datetime.now().astimezone().isoformat(timespec="seconds")}))
     r.add(Tool("system_info","Consulta sistema, arquitetura, RAM livre e espaço do disco C.",{},system_info))
     r.add(Tool("list_files","Descobre arquivos. Liste a raiz e use read_text para obter o conteúdo.",{"path":"Use . por padrão ou nome da subpasta."},list_dir))

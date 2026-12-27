@@ -79,6 +79,7 @@ def review(mem,pair,text,*,approved=False):
             raise ValueError("Par já revisado")
         merged=None
         if text is not None:
+            mem.invalidate()
             db.execute("UPDATE memories SET active=0 WHERE id IN (?,?)",ids)
             merged=db.execute("""INSERT INTO memories(kind,text,source,created)
                 VALUES(?,?,'owner-review',?)""",(a["kind"],text.strip(),now)).lastrowid
@@ -98,5 +99,6 @@ def undo(mem,merged,*,approved=False):
             raise ValueError("Revisão já alterada ou indisponível")
         if db.execute("UPDATE memories SET active=1 WHERE id IN (?,?) AND active=0",ids).rowcount!=2:
             raise ValueError("Uma origem está indisponível")
+        mem.invalidate()
         db.execute("UPDATE memory_reviews SET undone=? WHERE merged_id=?",(datetime.now(timezone.utc).isoformat(),merged))
     if mem.index is not None: mem.index.clear()

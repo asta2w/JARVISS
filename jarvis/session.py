@@ -30,6 +30,21 @@ class Session:
         self.navigation = {}
         self.perception=False
         self.last = 0
+        self.revision = None
+        self.sources = set()
+
+    def synchronize(self, mem, emit):
+        revision = mem.revision()
+        changed = self.revision is not None and self.revision != revision
+        if changed:
+            self.history.clear()
+            self.sources.clear()
+            self.provisional.clear()
+            self.navigation.clear()
+            self.server.close()  # Remove também o KV do processo local da sessão.
+            emit({"event":"context_revoked"})
+        self.revision = revision
+        mem.sources = self.sources
 
     def contract(self,mem):
         prefs={axis:value for axis,(_,value) in mem.styles().items()}
@@ -52,6 +67,7 @@ class Session:
         folder=checked(STATE/"workspace")
         folder.mkdir(exist_ok=True)
         with storage() as mem:
+            if self.revision is None: self.revision=mem.revision()
             reg=install(build_registry(folder,mem),folder,mem,lambda _:False,cancel,provisional=self.provisional)
             if self.perception:
                 from .perception import attach_sight
@@ -62,6 +78,7 @@ class Session:
     def run(self, text, emit, cancel, panel=False, *, model="auto", window=None, png=None, combined=False, approve=None, target=None):
         ident = uuid.uuid4().hex
         with storage() as mem:
+            self.synchronize(mem,emit)
             mem.task(ident, "running")
             status = "failed"
             try:
@@ -101,6 +118,7 @@ class Session:
                     from .perception import attach_sight
                     attach_sight(registry,target,cancel)
                 self.optimize(registry)
+                registry.memory=mem
                 agent = Agent(engine, registry, max_steps=7 if approve else 5,
                               max_history_chars=4500 if self.server.ctx<8192 else 12000)
                 agent.contract = self.contract(mem)
@@ -130,6 +148,7 @@ class Session:
                 status = "cancelled"
                 return {"status":status, "answer":"Tarefa interrompida.", "trace":[]}
             finally:
+                self.synchronize(mem,emit)
                 mem.task(ident,status)
                 self.last = time.monotonic()
                 if (self.server.monitor and self.server.monitor.state!="ok") or status not in ("answered","denied","unconfirmed","vision_deferred") or (png and not self.auto_vision):
@@ -138,6 +157,8 @@ class Session:
     def close(self):
         self.server.close()
         shutdown()
+        self.sources.clear()
+        self.revision=None
         self.history.clear()
         self.provisional.clear()
         self.navigation.clear()

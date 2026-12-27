@@ -1,0 +1,71 @@
+{
+  "mode": "scripted_local",
+  "steps": [
+    {
+      "case": "note_only",
+      "accepted": false,
+      "observer": false,
+      "reads": 0,
+      "effects": 0,
+      "failures": 0
+    },
+    {
+      "case": "catalog",
+      "accepted": false,
+      "observer": false,
+      "reads": 0,
+      "effects": 0,
+      "failures": 0
+    },
+    {
+      "case": "read",
+      "accepted": true,
+      "observer": true,
+      "reads": 1,
+      "effects": 0,
+      "failures": 0
+    },
+    {
+      "case": "failed",
+      "accepted": false,
+      "observer": false,
+      "reads": 0,
+      "effects": 0,
+      "failures": 1
+    },
+    {
+      "case": "read_then_failure",
+      "accepted": false,
+      "observer": false,
+      "reads": 1,
+      "effects": 0,
+      "failures": 1
+    },
+    {
+      "case": "reloaded",
+      "accepted": false,
+      "observer": false,
+      "reads": 1,
+      "effects": 0,
+      "failures": 0
+    },
+    {
+      "case": "effect",
+      "accepted": true,
+      "observer": true,
+      "reads": 0,
+      "effects": 1,
+      "failures": 0
+    }
+  ],
+  "unsupported": {
+    "status": "answered",
+    "calls": 0
+  },
+  "revocation": {
+    "before": true,
+    "db_hits_after": 0,
+    "in_next_prompt": false,
+    "after_clear": false
+  }
+}
