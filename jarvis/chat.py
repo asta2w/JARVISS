@@ -7,33 +7,37 @@ from PySide6.QtCore import Qt, QTimer, QRectF
 from PySide6.QtGui import QColor, QPainter, QIcon, QPixmap, QPen
 from PySide6.QtWidgets import (QWidget,QLabel,QFrame,QPushButton,QVBoxLayout,QHBoxLayout,
                               QTextEdit,QGridLayout,QStackedWidget,QSizePolicy)
-from .desktop import Desktop, Orb, button, STYLE, LABELS, MINT, DIM, CORAL
+from .visual import action, icon, Wave, emblem
+from .desktop import Desktop, button, STYLE, LABELS, MINT, DIM, CORAL
 from .session import Session
 from .server import STATE, checked
 
 
 SHEET=STYLE+"""
-QWidget#workbench { background:#0e131b; }
-QFrame#mainPane {background:#0e131b;}
-QFrame#header { background:#131a24; border-bottom:1px solid #253142; }
-QFrame#rail { background:#121923; border-left:1px solid #263241; }
-QFrame#composer { background:#1b2533; border:1px solid #374659; border-radius:16px; }
-QLabel#brand { font-weight:700; font-size:17px; letter-spacing:3px; }
-QLabel#ready { color:#82ebd1; font-size:13px; }
-QLabel#intro { font-size:25px; font-weight:600; }
-QLabel#metric { font-family:Consolas; font-size:23px; font-weight:600; }
-QLabel#section { font-size:11px; font-weight:600; color:#9bb1c6; letter-spacing:1.6px; }
-QLabel#subtitle { font-size:14px; color:#9aaec3; }
-QComboBox { background:#202c3b; border-radius:9px; padding:7px 12px; min-width:115px; }
-QComboBox QAbstractItemView { background:#192332; selection-background-color:#32605c; }
-QPushButton { border-radius:9px; padding:7px 10px; }
-QPushButton#suggest { padding:10px 15px; text-align:left; background:#192332; }
-QPushButton#suggest:hover { background:#23374a; }
-QTextEdit#entry { padding:1px; font-size:16px; background:transparent; }
-QTextEdit#conversation { font-size:16px; }
-QTextEdit#log { font-size:13px; color:#aec0d5; }
-QFrame#rule {background:#273343;}
-QScrollBar::add-page:vertical,QScrollBar::sub-page:vertical { background:transparent; }
+QWidget#workbench, QFrame#mainPane {background:#0c0e14;}
+QFrame#header {background:#0c0e14;}
+QFrame#rail { background:#12151e; border-left:1px solid #222632; }
+QFrame#composer { background:#191c26; border:1px solid #383d50; border-radius:22px; }
+QLabel#brand { font-weight:700; font-size:16px; letter-spacing:2px; }
+QLabel#ready { color:#aeb5c8; font-size:13px; }
+QLabel#intro {font-size:33px; font-weight:600; letter-spacing:-1px; color:#f5f7ff;}
+QLabel#metric {font-family:Consolas; font-size:21px; font-weight:600;}
+QLabel#section {font-size:11px; font-weight:600; color:#989fc4; letter-spacing:1.4px;}
+QLabel#subtitle {font-size:14px; color:#9aaec3;}
+QLabel#muted {color:#9199b0; font-size:12px;}
+QPushButton {border-radius:10px; padding:8px 11px; background:#222633;}
+QPushButton#chip {font-size:13px; color:#d4d8e5; padding:8px 14px; border-radius:17px; background:#141720; border:1px solid #272b39;}
+QPushButton#chip:hover, QPushButton#toolbar:hover, QPushButton#icon:hover, QPushButton#toolbar:checked {background:#262b3b;}
+QPushButton#toolbar {color:#cdd1df; background:transparent; padding:8px 11px; font-size:13px;}
+QPushButton#accent {background:#a9b8ff;}
+QPushButton#accent:hover {background:#c5cfff;}
+QTextEdit#entry {padding:2px; font-size:16px; color:#f6f7ff; background:transparent;}
+QTextEdit#conversation {font-size:16px; padding:0 10px;}
+QTextEdit#log {font-size:13px; color:#adb6cf;}
+QFrame#rule {background:#2a2e3d;}
+QScrollBar::add-page:vertical,QScrollBar::sub-page:vertical {background:transparent;}
+QMenu {background:#191d28; border:1px solid #333949; padding:6px;}
+QMenu::item:selected {background:#2b3043;}
 """
 
 
@@ -54,8 +58,8 @@ class Composer(QTextEdit):
         super().__init__(objectName="entry")
         self.send=send
         self.setAcceptRichText(False)
-        self.setPlaceholderText("Escreva uma mensagem…")
-        self.setFixedHeight(62)
+        self.setPlaceholderText("Peça algo ao JARVIS…")
+        self.setFixedHeight(54)
         self.setTabChangesFocus(True)
 
     def text(self):
@@ -143,11 +147,11 @@ class Chat(Desktop):
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground,True)
         self.setObjectName("workbench")
         self.setStyleSheet(SHEET)
-        self.setMinimumWidth(845)
-        self.setMinimumHeight(590)
+        self.setMinimumWidth(610)
+        self.setMinimumHeight(480)
         self.setMaximumWidth(16777215)
         self.setWindowTitle("JARVIS  •  Conversa local")
-        self.resize(1110,746)
+        self.resize(1050,735)
         area=self.screen().availableGeometry()
         self.resize(min(self.width(),area.width()-50),min(self.height(),area.height()-68))
         self.move(area.center()-self.rect().center())
@@ -156,18 +160,27 @@ class Chat(Desktop):
         main.setSpacing(0)
         header=QFrame(objectName="header")
         head=QHBoxLayout(header)
-        head.setContentsMargins(21,12,24,12)
-        head.setSpacing(13)
-        self.orb=Orb(self)
-        self.setWindowIcon(QIcon(self.orb.grab()))
-        self.orb.setToolTip("Arraste para mover")
-        head.addWidget(self.orb)
+        head.setContentsMargins(24,15,20,12)
+        head.setSpacing(8)
+        mark=emblem()
+        self.setWindowIcon(QIcon(mark))
+        logo=QLabel()
+        logo.setPixmap(mark.scaled(34,34,Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.SmoothTransformation))
+        head.addWidget(logo)
         head.addWidget(label("JARVIS","brand"))
+        head.addSpacing(10)
+        self.dot=label("●")
+        self.dot.setStyleSheet("color:#6ddcc4;font-size:11px")
+        head.addWidget(self.dot)
         self.status=label("Pronto","ready")
         self.status.setSizePolicy(QSizePolicy.Policy.Ignored,QSizePolicy.Policy.Preferred)
         head.addWidget(self.status,1)
-        head.addWidget(button("Memória",self.memory))
-        self.opts=button("•••",self.menu,"Opções","icon")
+        head.addWidget(action("new",self.clear,"Nova conversa"))
+        head.addWidget(action("memory",self.memory,"Memória e rotinas"))
+        self.stats_btn=action("activity",self.toggle_stats,"Mostrar ou ocultar desempenho"," Atividade","toolbar")
+        self.stats_btn.setCheckable(True)
+        head.addWidget(self.stats_btn)
+        self.opts=action("settings",self.menu,"Opções")
         head.addWidget(self.opts)
         main.addWidget(header)
         body=QHBoxLayout()
@@ -175,27 +188,44 @@ class Chat(Desktop):
         main.addLayout(body,1)
         self.panel=QFrame(objectName="mainPane")
         body.addWidget(self.panel,1)
-        left=QVBoxLayout(self.panel)
-        left.setContentsMargins(24,18,24,17)
+        center=QHBoxLayout(self.panel)
+        center.setContentsMargins(20,0,20,0)
+        column=QWidget()
+        column.setMaximumWidth(800)
+        center.addWidget(column)
+        left=QVBoxLayout(column)
+        left.setContentsMargins(0,0,0,22)
+        left.setSpacing(9)
         self.pages=QStackedWidget()
         left.addWidget(self.pages,1)
         intro=QWidget()
         start=QVBoxLayout(intro)
-        start.setContentsMargins(15,0,15,0)
-        start.addStretch()
+        start.setContentsMargins(0,0,0,0)
+        start.setSpacing(0)
+        start.addStretch(4)
+        self.wave=Wave()
+        start.addWidget(self.wave,6)
         heading=label("Como posso ajudar?","intro")
-        heading.setStyleSheet("font-size:27px;font-weight:600;color:#e4effa")
+        heading.setStyleSheet("font-size:32px;font-weight:600;color:#f5f7ff;letter-spacing:-0.8px")
+        heading.setAlignment(Qt.AlignmentFlag.AlignCenter)
         start.addWidget(heading)
-        hint=label("Converse, consulte seus arquivos ou compartilhe uma janela.","subtitle")
-        hint.setStyleSheet("font-size:15px;color:#9aaec3")
-        hint.setWordWrap(True)
-        start.addWidget(hint)
-        start.addSpacing(15)
-        for phrase in ["Quanta memória está livre agora?","Quais aplicativos estão abertos?","O que há na pasta de trabalho?"]:
-            example=button(phrase,lambda t=phrase:self.suggest(t),kind="suggest")
-            example.setStyleSheet("QPushButton {font-size:14px;padding:13px 17px;text-align:left;background:#1a2533;} QPushButton:hover {background:#264255;}")
-            start.addWidget(example)
-        start.addStretch()
+        start.addSpacing(22)
+        actions=QHBoxLayout()
+        actions.setSpacing(9)
+        actions.addStretch()
+        for name,title,callback,color in [
+            ("screen","Ver janela",self.sharing,"#63e4d7"),
+            ("folder","Meus arquivos",lambda:self.suggest("O que há na minha pasta de trabalho?"),"#9aaaff"),
+            ("apps","Aplicativos",lambda:self.suggest("Quais aplicativos estão abertos?"),"#c2a0fa")]:
+            chip=action(name,callback,title," "+title,"chip",color,17)
+            chip.setStyleSheet("""QPushButton{background:#151821;border:1px solid #2b303f;
+                color:#d5d9e7;font-size:14px;padding:9px 15px;border-radius:18px;}
+                QPushButton:hover{background:#222939;border-color:#494f68;}""")
+            actions.addWidget(chip)
+            if name=="screen": self.share_chip=chip
+        actions.addStretch()
+        start.addLayout(actions)
+        start.addStretch(6)
         self.pages.addWidget(intro)
         self.output=QTextEdit(readOnly=True,objectName="conversation")
         self.output.document().setMaximumBlockCount(900)
@@ -212,22 +242,26 @@ class Chat(Desktop):
         box.addWidget(self.entry)
         controls=QHBoxLayout()
         box.addLayout(controls)
-        self.share_btn=button("＋",self.sharing,"Compartilhar uma janela • um pedido","icon")
+        self.share_btn=action("plus",self.sharing,"Compartilhar uma janela")
         controls.addWidget(self.share_btn)
-        self.mic=button("",self.listen,"Ditar • clique novamente para terminar","icon")
-        self.mic.setStyleSheet("font-family:'Segoe MDL2 Assets';font-size:17px")
+        self.mic=action("mic",self.listen,"Ditar mensagem")
         controls.addWidget(self.mic)
-        self.audio=button("Ler em voz alta",self.read)
+        self.audio=button("Ler em voz alta",self.read,kind="toolbar")
+        self.audio.hide()
         controls.addWidget(self.audio)
         controls.addStretch()
-        self.pause_btn=button("Pausar",self.pause)
+        self.pause_btn=button("Pausar",self.pause,kind="toolbar")
+        self.pause_btn.hide()
         controls.addWidget(self.pause_btn)
-        self.send=button("↑",self.primary,"Enviar • Enter","accent")
+        self.send=action("send",self.primary,"Enviar • Enter",kind="accent",color="#15182a",size=23)
         controls.addWidget(self.send)
         left.addWidget(composer)
-        left.addWidget(label("Enter envia    ·    Shift + Enter quebra linha    ·    Esc interrompe"))
-        rail=QFrame(objectName="rail")
-        rail.setFixedWidth(303)
+        foot=label("Enter envia     ·     Shift + Enter quebra a linha     ·     Esc interrompe")
+        foot.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        left.addWidget(foot)
+        self.rail=rail=QFrame(objectName="rail")
+        rail.hide()
+        rail.setFixedWidth(280)
         right=QVBoxLayout(rail)
         right.setSpacing(10)
         right.setContentsMargins(21,23,21,19)
@@ -259,9 +293,28 @@ class Chat(Desktop):
         self.events.document().setMaximumBlockCount(120)
         self.events.setMinimumHeight(64)
         right.addWidget(self.events,1)
-        right.addWidget(button("Nova conversa",self.clear))
+
         body.addWidget(rail)
         self.entry.setFocus()
+
+    def toggle_stats(self):
+        if self.stats_btn.isChecked() and self.width()<835:
+            self.resize(min(950,self.screen().availableGeometry().width()),self.height())
+        self.rail.setVisible(self.stats_btn.isChecked())
+        self.entry.setFocus()
+
+    def showEvent(self,event):
+        super().showEvent(event)
+        try:
+            import ctypes as c
+            dark=c.c_int(1)
+            for attr in (20,19):
+                if c.windll.dwmapi.DwmSetWindowAttribute(c.c_void_p(int(self.winId())),attr,c.byref(dark),4)==0: break
+        except (AttributeError,OSError): pass
+
+    def closeEvent(self,e):
+        super().closeEvent(e)
+        if e.isAccepted(): self.timer.stop()
 
     def expand(self,show=True):
         if show and self.isMinimized():
@@ -282,18 +335,41 @@ class Chat(Desktop):
 
     def user_line(self,text):
         self.active=True
+        self.started=time.monotonic()
         self.task_load=0
         self.trace=[]
         self.graph.reset()
         for key in ("speed","first","input","out","total"):
             self.metrics[key].setText("—")
-        self.line("VOCÊ","#94acc7",True)
-        self.append("\n"+text+"\n")
+        self.pages.setCurrentIndex(1)
+        self.message_header("Você","#b1baff",True)
+        self.append(text+"\n")
+        from PySide6.QtGui import QTextBlockFormat
+        self.output.textCursor().setBlockFormat(QTextBlockFormat())
         self.log("Pedido recebido")
 
+    def message_header(self,title,color,right=False):
+        from PySide6.QtGui import QTextBlockFormat, QTextCharFormat, QTextCursor
+        cursor=self.output.textCursor()
+        cursor.movePosition(QTextCursor.MoveOperation.End)
+        block=QTextBlockFormat()
+        block.setAlignment(Qt.AlignmentFlag.AlignRight if right else Qt.AlignmentFlag.AlignLeft)
+        block.setTopMargin(14)
+        block.setBottomMargin(6)
+        if not self.output.document().isEmpty(): cursor.insertBlock(block)
+        else: cursor.setBlockFormat(block)
+        style=QTextCharFormat()
+        style.setFontPointSize(10)
+        style.setFontWeight(600)
+        style.setForeground(QColor(color))
+        cursor.insertText(title,style)
+        block.setTopMargin(0)
+        block.setBottomMargin(3)
+        cursor.insertBlock(block)
+        self.output.setTextCursor(cursor)
+
     def bot_line(self):
-        self.line("JARVIS",MINT,True)
-        self.append("\n")
+        self.message_header("Jarvis",MINT)
 
     def sample(self):
         if self.active:
@@ -315,6 +391,20 @@ class Chat(Desktop):
         if self.preparing:
             self.send.setText("↑")
             self.send.setToolTip("Enviar para a fila")
+            self.send.setAccessibleName("Enviar para a fila")
+        self.share_chip.setEnabled(self.share_btn.isEnabled())
+        stop=(self.busy and not self.preparing) or self.listening
+        self.send.setText("")
+        self.send.setIcon(icon("stop" if stop else "send","#161a29"))
+        self.send.setObjectName("stop" if stop else "accent")
+        self.send.style().unpolish(self.send)
+        self.send.style().polish(self.send)
+        self.share_btn.setText("")
+        self.share_btn.setIcon(icon("close" if self.share else "plus"))
+        self.audio.setVisible(bool(self.last_answer) and not self.busy)
+        self.pause_btn.setVisible(self.paused or stop)
+        self.status.setToolTip(self.status.text())
+        self.dot.setStyleSheet("font-size:11px;color:"+("#adadff" if self.busy else "#efbb80" if self.paused else "#6ddcc4"))
         if not self.share:
             self.attachment.hide()
         else:
@@ -337,6 +427,8 @@ class Chat(Desktop):
     def clear(self):
         super().clear()
         if not self.busy and not self.listening:
+            self.active=False
+            self.audio.hide()
             self.pages.setCurrentIndex(0)
             self.events.clear()
             self.graph.reset()
@@ -359,7 +451,7 @@ class Chat(Desktop):
             self.save_stats({"type":"start","model":self.session.server.model,"ms":e["ms"],"vision":e["visual"]})
             self.log("Motor pronto")
         elif kind=="priming":
-            self.state("Preparando o primeiro turno…")
+            self.state("Preparando a conversa…")
         elif kind=="primed":
             self.log(f"Chat aquecido   ·   {e['ms']/1000:.2f} s")
             self.save_stats({"type":"prime","ms":e["ms"]})
@@ -370,10 +462,14 @@ class Chat(Desktop):
             if self.cancel.is_set():
                 self.session.server.close()
             if not e["ok"]:
-                self.pending.clear()
-                self.line(e["text"],CORAL)
-            self.state("Pausado" if self.paused else "Pronto" if e["ok"] else "Carga interrompida")
+                if self.pending:
+                    self.paused=True
+                    self.pause_btn.setText("Retomar")
+                self.log(e["text"])
+            self.state(e["text"] if not e["ok"] else "Pausado" if self.paused else "Pronto")
             return
+        elif kind=="learning_unavailable":
+            self.log("Rotina não registrada")
         elif kind=="tool_end":
             self.log(("✓ " if e["ok"] else "× ")+LABELS.get(e["tool"],e["tool"])+f"  {e.get('ms') or 0:.0f} ms")
         elif kind=="delta":

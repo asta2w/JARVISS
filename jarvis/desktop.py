@@ -560,9 +560,10 @@ class Desktop(QWidget):
             menu.addAction("Minimizar",self.showMinimized)
         else:
             menu.addAction("Recolher" if self.panel.isVisible() else "Abrir conversa",lambda:self.expand(not self.panel.isVisible()))
-        menu.addAction("Preparar modelo agora",self.warm).setEnabled(not self.busy and not self.paused and not self.listening)
-        menu.addAction("Memória pessoal",self.memory)
-        menu.addAction("Limpar conversa e descarregar modelo",self.clear)
+        menu.addAction("Reativar assistente",self.warm).setEnabled(not self.busy and not self.paused and not self.listening)
+        menu.addAction("Memória e rotinas",self.memory)
+        menu.addAction("Retomar" if self.paused else "Pausar",self.pause).setEnabled(not self.listening)
+        menu.addAction("Nova conversa",self.clear)
         menu.addSeparator()
         menu.addAction(("✓  " if self.speak else "")+"Falar respostas",self.toggle_voice)
         menu.addSeparator()

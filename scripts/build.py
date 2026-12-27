@@ -4,21 +4,20 @@ import os
 import shutil
 import subprocess
 import sys
-from PIL import Image,ImageDraw
+from PIL import Image
 
 root=Path(__file__).absolute().parents[1]
 work=root/"work"/"build"
 if root.drive.upper()!="C:" or shutil.disk_usage(root).free<12*1024**3:
     raise SystemExit("Sem espaço para o build no C.")
 work.mkdir(parents=True,exist_ok=True)
-icon=Image.new("RGBA",(256,256))
-pen=ImageDraw.Draw(icon)
-pen.ellipse((2,2,253,253),fill="#102932")
-pen.arc((5,5,250,250),115,350,fill="#7bebce",width=12)
-pen.rounded_rectangle((45,74,211,183),radius=49,fill="#7bebce")
-for x in (88,145):
-    pen.rounded_rectangle((x,102,x+23,155),radius=11,fill="#102932")
-icon.save(work/"jarvis.ico")
+sys.path.insert(0,str(root))
+from PySide6.QtWidgets import QApplication
+from jarvis.visual import emblem
+app=QApplication(["build","-platform","offscreen"])
+if not emblem().save(str(work/"jarvis.png")): raise RuntimeError("Ícone indisponível")
+with Image.open(work/"jarvis.png") as icon:
+    icon.save(work/"jarvis.ico")
 env={**os.environ,"PYINSTALLER_CONFIG_DIR":str(work/"cache"),"TMP":str(work),"TEMP":str(work)}
 fx=Path("C:/Windows/Microsoft.NET/Framework64/v4.0.30319")
 (root/"state"/"tmp").mkdir(parents=True,exist_ok=True)

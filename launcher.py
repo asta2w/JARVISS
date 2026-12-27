@@ -3,5 +3,20 @@ import sys
 from jarvis.__main__ import main
 
 if __name__=="__main__":
+    if sys.argv[1:]==["--check-ui"]:
+        from PySide6.QtWidgets import QApplication
+        from PySide6.QtCore import Qt
+        from jarvis.chat import Chat
+        app=QApplication(["JARVIS","-platform","offscreen"])
+        ui=Chat(auto=False)
+        ui.setAttribute(Qt.WidgetAttribute.WA_DontShowOnScreen)
+        ui.show()
+        app.processEvents()
+        ok=ui.rail.isHidden() and not ui.grab().isNull()
+        ui.stats_btn.click()
+        app.processEvents()
+        ok=ok and ui.rail.isVisible() and ui.session.server.proc is None
+        ui.close()
+        sys.exit(0 if ok else 2)
     sys.argv=[sys.argv[0],"--chat"]
     main()
