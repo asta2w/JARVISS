@@ -21,16 +21,30 @@ class WhisperService:
         self.last_error=""
         self.host="127.0.0.1"
         self.port=8178
+        self.verified=False
         self.root=ROOT/"runtime"/"voice"/"whisper"
         self.binary=self.root/"bin"/"whisper-server.exe"
         self.model=self.root/"ggml-small.bin"
 
     def _ready(self,timeout=.15):
+        if self.verified:
+            try:
+                with socket.create_connection((self.host,self.port),timeout=timeout):
+                    return True
+            except OSError:
+                self.verified=False
+                return False
+        conn=http.client.HTTPConnection(self.host,self.port,timeout=timeout)
         try:
-            with socket.create_connection((self.host,self.port),timeout=timeout):
-                return True
-        except OSError:
+            conn.request("GET","/")
+            response=conn.getresponse()
+            banner=response.read(2048)
+            self.verified=(response.status==200 and b"Whisper.cpp Server" in banner)
+            return self.verified
+        except (OSError,http.client.HTTPException):
             return False
+        finally:
+            conn.close()
 
     def _start(self):
         if self._ready(): return True
@@ -109,6 +123,7 @@ class WhisperService:
     def close(self):
         proc=self.proc
         self.proc=None
+        self.verified=False
         if proc and proc.poll() is None:
             proc.terminate()
             try: proc.wait(timeout=3)

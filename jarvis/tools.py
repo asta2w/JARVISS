@@ -1,5 +1,8 @@
 import json
 import platform
+import subprocess
+import shutil
+import urllib.request
 import stat
 import os
 from .server import checked
@@ -46,7 +49,7 @@ class Registry:
         if effect:
             self.effects.add(tool.name)
     def specs(self):
-        visible={"observe_screen","local_time","system_info","discover_capabilities"} | self.revealed
+        visible={"observe_screen","freefall_inspect_screen","local_time","system_info","discover_capabilities"} | self.revealed
         return [t.spec() for t in self.entries.values() if self.available(t.name)
                 and (not self.compact or self.observe or t.name in visible)]
     def invoke(self, name, args):
@@ -80,7 +83,7 @@ class Registry:
                 if names & {"list_files","read_text"}: self.revealed.update({"list_files","read_text"})
                 if names & {"list_apps","attach_window","activate_app"}:
                     self.revealed.update({"list_apps","attach_window","activate_app"})
-            if name.startswith("routine_") or name in ("adapt_style","search_research","activate_app","list_apps","remember","revise_memory","save_note"):
+            if name.startswith("routine_") or name in ("adapt_style","search_research","activate_app","list_apps","remember","revise_memory","save_note","freefall_inspect_screen"):
                 self.private=True
             return {"ok":True,"evidence":result,"ms":round((time.perf_counter()-start)*1000,3)}
         except Exception as exc:
@@ -107,6 +110,80 @@ def system_info():
         raise ctypes.WinError()
     return {"os":platform.system(),"release":platform.release(),"arch":platform.machine(),
             "ram_livre_GiB":round(buf[2]/2**30,2),"C_livre_GiB":round(shutil.disk_usage("C:/").free/2**30,2)}
+
+
+def _ollama_ready():
+    try:
+        with urllib.request.urlopen("http://127.0.0.1:11434/api/tags",timeout=.5) as response:
+            return response.status==200
+    except (OSError,ValueError):
+        return False
+
+
+def _ensure_ollama():
+    if _ollama_ready(): return None
+    executable=shutil.which("ollama.exe") or shutil.which("ollama")
+    if not executable:
+        raise RuntimeError("Ollama local não foi encontrado no PATH")
+    env=os.environ.copy()
+    env.update({"OLLAMA_HOST":"127.0.0.1:11434","OLLAMA_MAX_LOADED_MODELS":"1","OLLAMA_NUM_PARALLEL":"1"})
+    proc=subprocess.Popen([executable,"serve"],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,env=env,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+    deadline=time.monotonic()+20
+    while time.monotonic()<deadline:
+        if proc.poll() is not None:
+            raise RuntimeError("Ollama encerrou durante a inicialização")
+        if _ollama_ready(): return proc
+        time.sleep(.25)
+    proc.terminate()
+    try: proc.wait(timeout=3)
+    except subprocess.TimeoutExpired: proc.kill()
+    raise RuntimeError("Ollama local não respondeu em 20 segundos")
+
+
+def _stop_owned_ollama(proc):
+    if proc and proc.poll() is None:
+        proc.terminate()
+        try: proc.wait(timeout=5)
+        except subprocess.TimeoutExpired: proc.kill()
+
+
+def freefall_inspect_screen(task,model="qwen3.5:0.8b"):
+    """Fresh full-desktop visual inspection through Freefall; no input injection."""
+    if not isinstance(task,str) or not task.strip() or len(task)>800:
+        raise ValueError("Instrução visual inválida (1–800 caracteres)")
+    if model not in ("qwen3.5:0.8b","qwen3.5:2b"):
+        raise ValueError("Modelo visual não permitido")
+    root=Path(__file__).resolve().parents[1]
+    source=root/"research"/"Freefall-Windows-v3.0.0"/"source"
+    python=source/".venv"/"Scripts"/"python.exe"
+    if not python.is_file():
+        raise FileNotFoundError("Freefall local não está instalado")
+    observer=root/"scripts"/"freefall_observe.py"
+    if not observer.is_file():
+        raise FileNotFoundError("Observador visual do Freefall não está instalado")
+    command=[str(python),str(observer),"--task",task.strip(),"--model",model]
+    owned_ollama=_ensure_ollama()
+    try:
+        try:
+            result=subprocess.run(command,cwd=str(source),capture_output=True,text=True,
+                encoding="utf-8",errors="replace",timeout=150,
+                creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+        except subprocess.TimeoutExpired as exc:
+            raise RuntimeError("Observação visual excedeu 150 segundos; nenhuma ação foi executada") from exc
+    finally:
+        _stop_owned_ollama(owned_ollama)
+    output=(result.stdout or "").strip()
+    if result.returncode!=0:
+        detail=(result.stderr or output or "sem diagnóstico")[-1200:]
+        raise RuntimeError("Observação visual falhou: "+detail)
+    try:
+        evidence=json.loads(output)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError("Observador visual retornou um resultado inválido") from exc
+    if evidence.get("mode")!="observe-only" or evidence.get("injection") is not False or not evidence.get("answer"):
+        raise RuntimeError("Observação visual não passou na validação de segurança")
+    return evidence
 
 
 def build_registry(workspace, memory, apps=None):
@@ -154,6 +231,9 @@ def build_registry(workspace, memory, apps=None):
     r.add(Tool("list_files","Descobre arquivos. Liste a raiz e use read_text para obter o conteúdo.",{"path":"Use . por padrão ou nome da subpasta."},list_dir))
     r.add(Tool("read_text","Lê texto local no workspace autorizado, até 8 KiB.",{"path":"Caminho relativo."},read_text))
     r.add(Tool("search_memory","Recupera memórias explícitas do proprietário.",{"query":"Termos para recuperar."},memory.search))
+    if (Path(__file__).resolve().parents[1]/"research"/"Freefall-Windows-v3.0.0"/"source"/".venv"/"Scripts"/"python.exe").is_file():
+        r.add(Tool("freefall_inspect_screen","Observa a tela inteira com a captura local do Freefall e o Qwen do Ollama. Somente leitura; nunca injeta mouse/teclado.",
+                   {"task":"O que observar ou explicar na tela atual (máximo 800 caracteres).", "model":"qwen3.5:0.8b para rápido; qwen3.5:2b para análise visual mais cuidadosa."},freefall_inspect_screen))
     if apps:
         from .panel import launch
         r.add(Tool("launch_app","Abre apenas o painel de teste do JARVIS e verifica a janela.",

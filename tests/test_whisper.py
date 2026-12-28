@@ -37,6 +37,7 @@ class WhisperLocal(unittest.TestCase):
 
     def test_missing_model_falls_back_without_starting_process(self):
         service=WhisperService()
+        service.port=0
         service.binary=service.root/"missing-whisper-server.exe"
         service.model=service.root/"missing-model.bin"
         self.assertFalse(service._start())
@@ -52,6 +53,28 @@ class WhisperLocal(unittest.TestCase):
         with patch.object(service,"_start",return_value=True), patch("jarvis.listen.http.client.HTTPConnection",return_value=conn):
             self.assertIsNone(service.transcribe(b"\x00\x00"*100))
         self.assertIn("503",service.last_error)
+        conn.close.assert_called_once()
+
+    def test_only_accepts_a_verified_whisper_server(self):
+        service=WhisperService()
+        response=Mock(status=200)
+        response.read.return_value=b'<title>Whisper.cpp Server</title>'
+        conn=Mock()
+        conn.getresponse.return_value=response
+        with patch('jarvis.listen.http.client.HTTPConnection',return_value=conn):
+            self.assertTrue(service._ready())
+        self.assertTrue(service.verified)
+        conn.close.assert_called_once()
+
+    def test_rejects_an_unrelated_local_http_service(self):
+        service=WhisperService()
+        response=Mock(status=200)
+        response.read.return_value=b'<title>Unrelated local server</title>'
+        conn=Mock()
+        conn.getresponse.return_value=response
+        with patch('jarvis.listen.http.client.HTTPConnection',return_value=conn):
+            self.assertFalse(service._ready())
+        self.assertFalse(service.verified)
         conn.close.assert_called_once()
 
     def test_close_only_terminates_owned_process(self):
