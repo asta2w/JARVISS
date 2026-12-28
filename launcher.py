@@ -26,5 +26,5 @@ if __name__=="__main__":
         ok=ok and not bar.standby and not bar.panel.isVisible() and not bar.grab().isNull() and (BUNDLE/"scripts"/"ocr.ps1").is_file()
         bar.close()
         sys.exit(0 if ok else 2)
-    sys.argv=[sys.argv[0],"--chat" if sys.argv[1:]==["--chat"] else "--gui"]
+    sys.argv=[sys.argv[0],"--gui" if sys.argv[1:]==["--gui"] else "--chat"]
     main()

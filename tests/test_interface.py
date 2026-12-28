@@ -1,8 +1,9 @@
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, Mock
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QDialog, QPushButton, QComboBox
 from jarvis.chat import Chat
+from jarvis.desktop import Desktop
 from jarvis.review import review_memories,review_routines
 from jarvis.memory import Memory
 from jarvis.procedures import record,catalog
@@ -12,6 +13,7 @@ class Interface(unittest.TestCase):
     def setUp(self):
         self.chat=Chat(auto=False)
         self.chat.setAttribute(Qt.WidgetAttribute.WA_DontShowOnScreen)
+        self.chat.overlay.setAttribute(Qt.WidgetAttribute.WA_DontShowOnScreen)
         self.chat.show()
         self.chat.app.processEvents()
         self.addCleanup(self.chat.close)
@@ -38,6 +40,46 @@ class Interface(unittest.TestCase):
         self.assertIn("resposta",ui.output.toPlainText())
         ui.clear()
         self.assertEqual(ui.pages.currentIndex(),0)
+
+    def test_compact_overlay_uses_same_chat_session(self):
+        ui=self.chat
+        ui.toggle_compact()
+        self.assertTrue(ui.compact)
+        self.assertTrue(ui.overlay.isVisible())
+        self.assertTrue(ui.isHidden())
+        ui.overlay.entry.setText("Abra o YouTube")
+        with patch.object(ui,"submit") as submit:
+            ui.overlay.send()
+            submit.assert_called_once_with()
+        self.assertEqual(ui.entry.text(),"Abra o YouTube")
+        self.assertEqual(ui.overlay.entry.text(),"")
+        ui.show_full()
+        self.assertFalse(ui.compact)
+        self.assertFalse(ui.overlay.isVisible())
+        self.assertTrue(ui.isVisible())
+
+    def test_continuous_voice_can_be_stopped_without_canceling_task(self):
+        ui=self.chat
+        with patch.object(Desktop,"listen",side_effect=lambda:setattr(ui,"listening",True)):
+            ui.listen()
+            self.assertTrue(ui.conversation)
+            ui.busy=True
+            ui.listen()
+        self.assertFalse(ui.conversation)
+        self.assertTrue(ui.micstop.is_set())
+        self.assertTrue(ui.busy)
+        self.assertFalse(ui.cancel.is_set())
+
+    def test_continuous_voice_rearms_after_speech_output(self):
+        ui=self.chat
+        ui.conversation=True
+        ui.voice.proc=Mock(returncode=0)
+        ui.voice.proc.poll.return_value=0
+        with patch.object(Desktop,"listen",side_effect=lambda:setattr(ui,"listening",True)) as listen:
+            ui.tick()
+        listen.assert_called_once_with()
+        self.assertTrue(ui.listening)
+        self.assertTrue(ui.conversation)
 
     def click(self,method,title):
         def run(dialog):

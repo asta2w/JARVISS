@@ -8,7 +8,7 @@ A documentação do Skydive descreve o envio contínuo de imagens e áudio a um 
 
 ## Conversa local
 
-- O microfone começa desligado. Iniciar a sessão de voz autoriza o envio automático da transcrição final ao modelo local. **Esc** com a barra em foco ou a repetição do atalho cancela o turno e a sessão. O modo de ditado do chat completo continua exigindo revisão.
+- O microfone começa desligado. Iniciar a sessão de voz autoriza o envio automático da transcrição final ao modelo local. **Esc** com a barra em foco ou a repetição do atalho cancela o turno e a sessão. No histórico desta versão, o modo de ditado do chat completo exigia revisão; a versão 0.12.0 mudou o microfone do chat para conversa contínua com envio automático da transcrição final, descrita em [Modo Desktop Contínuo](MODO-DESKTOP-CONTINUO.md).
 - O Windows fornece áudio PCM mono de 16 kHz em blocos de 100 ms. O Vosk processa esses blocos localmente e mostra hipóteses parciais. Apenas a frase encerrada é enviada. O detector de energia tenta encerrar após 800 ms de pausa e pelo menos três blocos de fala. Cada trecho tem limite de 12 s. Ruído ou som do jogo podem causar falhas.
 - O sintetizador usa uma voz pt-BR instalada no Windows. A escuta é suspensa enquanto o modelo trabalha e o computador fala. Após a reprodução, a barra volta a ouvir se a sessão ainda estiver ativa. Silêncio sem transcrição, erros ou cancelamento encerram a conversa. Não há palavra de ativação ou escuta contínua em repouso.
 - O áudio fica em RAM. Textos finais e respostas aparecem no histórico local da conversa. O modelo pode errar palavras, intenções e idioma. Ações que já exigiam confirmação mantêm suas proteções.

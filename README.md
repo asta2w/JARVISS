@@ -1,31 +1,33 @@
-# JARVIS Local · 0.11.0
+# JARVIS Local · 0.12.0
 
 [Proposta de arquitetura integrada](docs/ARQUITETURA-COGNITIVA.md) · [Pesquisa técnica](docs/PESQUISA-COGNITIVA.md) · [Experimentos e migração](docs/EXPERIMENTOS-COGNITIVOS.md). Auditoria da versão 0.10.0, sem mudança no aplicativo.
 
 Assistente pessoal para Windows. Conversa por texto, recebe ditado, lê respostas, busca arquivos e memórias, consulta a pesquisa do projeto e interage com controles acessíveis. O Qwen local escolhe ferramentas. Nenhum comando de terminal é fornecido ao modelo.
 
-[M1 · Contratos de conclusão e esquecimento](docs/M1-CONTRATOS.md) · [M2 · Laboratório isolado e testes em português](docs/M2-LABORATORIO.md) · [M3 · Fidelidade da intenção](docs/M3-FIDELIDADE-INTENCAO.md)
+[M1 · Contratos de conclusão e esquecimento](docs/M1-CONTRATOS.md) · [M2 · Laboratório isolado e testes em português](docs/M2-LABORATORIO.md) · [M3 · Fidelidade da intenção](docs/M3-FIDELIDADE-INTENCAO.md) · [Modo Desktop Contínuo](docs/MODO-DESKTOP-CONTINUO.md)
 
-A versão 0.11.0 preserva a barra e a conversa. Após corrigir ou excluir uma memória, a sessão limpa a conversa e a fila e descarrega o modelo para invalidar o contexto. O próximo pedido pode ter carga fria. Planos antigos sem critério verificável precisam de revisão antes de concluir. O laboratório M2 não roda junto com o aplicativo.
+A versão 0.12.0 inicia a experiência Desktop Contínuo: chat completo, mini overlay flutuante e conversa por voz contínua. A barra Companion anterior permanece disponível em modo separado. Após corrigir ou excluir uma memória, a sessão limpa a conversa e a fila e descarrega o modelo para invalidar o contexto. O próximo pedido pode ter carga fria. Planos antigos sem critério verificável precisam de revisão antes de concluir. O laboratório M2 não roda junto com o aplicativo.
 
 ## Abrir
 
-Abra o executável mais recente na pasta do projeto ou use **Iniciar JARVIS.cmd**. A barra flutuante é a interface padrão. Mantenha uma sessão aberta por vez. Se uma atualização tiver sido compilada enquanto a versão anterior estava em execução, o novo binário poderá ter a versão no nome.
+Abra o executável mais recente na pasta do projeto ou use **Iniciar JARVIS.cmd**. O chat completo é a interface padrão; use o botão de mini janela para recolher em overlay. A barra Companion antiga continua disponível com `python -m jarvis --gui`. Mantenha uma sessão aberta por vez. Se uma atualização tiver sido compilada enquanto a versão anterior estava em execução, o novo binário poderá ter a versão no nome.
+
+### Barra Companion antiga (`--gui`)
 
 ![Barra flutuante](docs/barra-010.png)
 
 - Diga **“Assistente, que horas são?”** ou digite e pressione Enter. A barra abre com microfone local ativo. Enquanto digita, a ativação por voz fica suspensa. Após uma resposta falada, você pode continuar sem repetir a chamada. O silêncio devolve a barra à espera.
 - Clique no microfone ou use Esc na barra para silenciar. A próxima abertura volta a habilitar a escuta. Outras pessoas ou áudio ambiente também podem ativar a conversa. Consulte [voz e resultados](docs/CONVERSA-010.md).
 - O modelo pode pedir uma leitura da janela que estava em foco antes de você chamar a barra. Enquanto ocioso, o assistente acompanha apenas os identificadores da janela e do processo. O modo de leitura não autoriza alterações. A [avaliação de voz e percepção](docs/PRESENCA-09.md) descreve as limitações.
-- Para abrir o chat completo, use o argumento `--chat` ou `python -m jarvis --chat`. Nesse modo, compartilhe a janela manualmente e revise o ditado antes de enviar.
+- Para abrir a barra Companion antiga, use `python -m jarvis --gui`. O chat completo agora é o modo padrão do iniciador.
 
 ## Chat completo
 
-O chat inicia o motor local e, havendo margem, o projetor de visão. **Shift + Enter** quebra a linha. A seleção do modelo é automática.
+O chat inicia o motor local e, havendo margem, o projetor de visão. **Shift + Enter** quebra a linha. A seleção do modelo é automática. O botão de mini janela recolhe o chat para um overlay flutuante sempre no topo; o overlay compartilha a mesma sessão, fila e motor. Reabrir restaura a conversa completa sem interromper o trabalho.
 
 O aplicativo mantém métricas de tempo, tokens e ferramentas em arquivo local. O resumo técnico fica disponível com `python -m benchmarks.diagnostics`.
 
-- **Microfone** inicia até 8 s de áudio. Clique de novo para encerrar antes. Revise e pressione Enter para enviar. Esc descarta. O ditado pode errar nomes.
+- **Microfone** inicia uma conversa contínua no chat completo: Vosk transcreve localmente, o JARVIS responde com voz SAPI local e volta a escutar até você clicar novamente para parar. A fala é segmentada por detecção de silêncio e limite por segmento; ainda não é full-duplex e não interrompe a fala do JARVIS por barge-in. O microfone físico ainda precisa de validação prolongada.
 - **+** compartilha uma janela por um pedido. Escolha texto e controles, captura avulsa ou os dois juntos. Confira a prévia e evite dados privados. O modo de controles permite ler texto acessível, alternar opções, trocar abas, rolar ou acrescentar texto ao fim de um editor compatível. Um aplicativo pode expor conteúdo fora da área visível. Evite compartilhar janelas com dados confidenciais.
 - O modelo também pode descobrir e abrir aplicativos ou solicitar acesso a uma janela pelo nome. Confira o programa, a janela e o conteúdo nas confirmações. Alterações pedem nova autorização. A edição só acrescenta texto, sem comando para enviar ou salvar. O aplicativo de destino pode implementar salvamento automático.
 - **Enter durante a resposta** adiciona um pedido à fila. O quadrado ou **Esc** cancela o trabalho e limpa a fila. **Pausar** interrompe a tarefa, conserva a fila e devolve o pedido atual para revisão. **Retomar** reativa a fila. Reenvie o pedido interrompido se ainda fizer sentido. Parar não desfaz uma ação já executada.

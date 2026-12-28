@@ -1,3 +1,17 @@
+# JARVIS Local · 0.12.0 · 28/12/2026
+
+Modo Desktop Contínuo iniciado em branch isolada: chat completo com mini overlay flutuante compartilhando a mesma sessão e conversa por voz contínua (Vosk local + SAPI), com parada de voz independente do cancelamento da tarefa. O launcher CMD e o launcher Python passam a abrir o chat completo; a barra Companion anterior permanece em `--gui`. Novos testes cobrem alternância chat/overlay, fila/sessão compartilhada, parada de voz e reativação da escuta.
+
+- Base: `48829e1`; branch `feature/desktop-companion-20261228`.
+- `python -m compileall -q jarvis tests`: aprovado.
+- `python -m unittest discover -s tests -v`: 176/176 aprovados.
+- `python launcher.py --check-ui`: aprovado, sem microfone ou inferência.
+- Clones de pesquisa: OpenJarvis `5e15339` e Freefall `9c899c0`, em `research/`, sem instalar dependências.
+- OpenJarvis exige Python `<3.14`; o ambiente atual é Python 3.14. Freefall Windows permanece preview; Background exige aplicação privada e Drive não está habilitado no cliente headless.
+- A prévia de tela em tempo real e a integração do executor Freefall ainda não foram implementadas. Microfone físico e desempenho em uso prolongado permanecem pendentes.
+- Build versionado: `JARVIS-0.12.0.exe`, 49.932.554 bytes, SHA-256 `2dd9f0cf7efbf9718bf6f519bce792fddb969a358615ece0f2e37e806813262f`.
+- `JARVIS-0.12.0.exe --check-ui`: exit 0. Teste visual em desktop real e microfone físico permanecem pendentes.
+
 # JARVIS Local · 0.11.0 · 28/12/2026
 
 Base remota 8419b9d. [M1](M1-CONTRATOS.md) validado em escopo restrito a arquivos e notas. [M2](M2-LABORATORIO.md) em laboratório separado. Aplicativo 65f09a2, build com `python scripts/build.py --versioned`. Executável local JARVIS-0.11.0.exe aprovado em `--check-ui`, sem microfone ou inferência nesse teste. A suíte executou 161 testes, com um ignorado por indisponibilidade de link simbólico. [Manifesto de evidências](../evidence/benchmarks/m1-m2-manifest.json).

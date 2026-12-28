@@ -9,5 +9,6 @@ runtime/
 *.log
 
 work/
+/research/
 /JARVIS.exe
 /JARVIS-*.exe

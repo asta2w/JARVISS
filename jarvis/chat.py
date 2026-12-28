@@ -11,6 +11,7 @@ from .visual import action, icon, Wave, emblem
 from .desktop import Desktop, button, STYLE, LABELS, MINT, DIM, CORAL
 from .session import Session
 from .server import STATE, checked
+from .overlay import MiniOverlay
 
 
 SHEET=STYLE+"""
@@ -135,6 +136,8 @@ class Chat(Desktop):
         self.task_load=0
         super().__init__(interrupted)
         self.session=Session(auto_vision=True)
+        self.compact=False
+        self.overlay=MiniOverlay(self)
         self.timer=QTimer(self)
         self.timer.timeout.connect(self.sample)
         self.timer.start(250)
@@ -179,6 +182,8 @@ class Chat(Desktop):
         self.stats_btn=action("activity",self.toggle_stats,"Mostrar ou ocultar desempenho"," Atividade","toolbar")
         self.stats_btn.setCheckable(True)
         self.stats_btn.hide()
+        self.compact_btn=action("screen",self.toggle_compact,"Mini janela flutuante")
+        head.addWidget(self.compact_btn)
         self.opts=action("settings",self.menu,"Opções")
         head.addWidget(self.opts)
         main.addWidget(header)
@@ -313,7 +318,29 @@ class Chat(Desktop):
 
     def closeEvent(self,e):
         super().closeEvent(e)
-        if e.isAccepted(): self.timer.stop()
+        if e.isAccepted():
+            self.timer.stop()
+            self.overlay.hide()
+
+    def toggle_compact(self):
+        if self.compact:
+            self.show_full()
+            return
+        self.compact=True
+        area=self.screen().availableGeometry()
+        self.overlay.move(area.right()-self.overlay.width()-18,area.top()+18)
+        self.hide()
+        self.overlay.show()
+        self.overlay.raise_()
+        self.overlay.refresh()
+
+    def show_full(self):
+        self.compact=False
+        self.overlay.hide()
+        self.showNormal()
+        self.show()
+        self.raise_()
+        self.activateWindow()
 
     def expand(self,show=True):
         if show and self.isMinimized():
@@ -392,6 +419,7 @@ class Chat(Desktop):
             self.send.setToolTip("Enviar para a fila")
             self.send.setAccessibleName("Enviar para a fila")
         self.share_chip.setEnabled(self.share_btn.isEnabled())
+        self.mic.setEnabled(not self.paused and (not self.busy or self.conversation))
         stop=(self.busy and not self.preparing) or self.listening
         self.send.setText("")
         self.send.setIcon(icon("stop" if stop else "send","#161a29"))
@@ -410,6 +438,38 @@ class Chat(Desktop):
             win,png,combined=self.share
             self.attachment.setText(("Imagem e controles" if combined else "Imagem" if png else "Controles")+"  ·  "+win.title[:60]+"   ·   − para remover")
             self.attachment.show()
+        if hasattr(self,"overlay"):
+            self.overlay.refresh()
+
+    def listen(self):
+        if self.conversation:
+            self.conversation=False
+            self.micstop.set()
+            self.voice.stop()
+            self.state("Conversa por voz encerrada")
+            return
+        if self.listening:
+            self.micstop.set()
+            self.state("Encerrando microfone…")
+            return
+        if self.busy or self.paused or self.closing:
+            self.state("Aguarde a tarefa ou retome antes de falar")
+            return
+        self.conversation=True
+        super().listen()
+        if not self.listening:
+            self.conversation=False
+        else:
+            self.state("Conversa contínua • fale naturalmente • clique para parar")
+
+    def tick(self):
+        playing=self.voice.proc
+        super().tick()
+        ended=playing is not None and self.voice.proc is None
+        if ended and self.conversation and not self.busy and not self.listening and not self.paused and not self.closing:
+            super().listen()
+        if hasattr(self,"overlay") and self.overlay.isVisible():
+            self.overlay.refresh()
 
     def submit(self):
         if len(self.entry.text())>8000:
