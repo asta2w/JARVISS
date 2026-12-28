@@ -1,8 +1,122 @@
 """Áudio PCM16 mono local. O modo de conversa é habilitado pelo usuário."""
+import atexit
 import ctypes as c
+import http.client
+import io
 import json
+import secrets
+import socket
+import subprocess
+import threading
 import time
+import wave
 from .server import ROOT, checked
+
+
+class WhisperService:
+    """Whisper.cpp local HTTP service. Vosk keeps live partials; Whisper refines the final utterance."""
+    def __init__(self):
+        self.proc=None
+        self.lock=threading.Lock()
+        self.last_error=""
+        self.host="127.0.0.1"
+        self.port=8178
+        self.root=ROOT/"runtime"/"voice"/"whisper"
+        self.binary=self.root/"bin"/"whisper-server.exe"
+        self.model=self.root/"ggml-small.bin"
+
+    def _ready(self,timeout=.15):
+        try:
+            with socket.create_connection((self.host,self.port),timeout=timeout):
+                return True
+        except OSError:
+            return False
+
+    def _start(self):
+        if self._ready(): return True
+        if not self.binary.is_file() or not self.model.is_file():
+            self.last_error="Whisper local não instalado"
+            return False
+        try:
+            self.proc=subprocess.Popen(
+                [str(self.binary),"-m",str(self.model),"-t","2","-l","pt","-ng","-nt",
+                 "--host",self.host,"--port",str(self.port),"--inference-path","/v1/audio/transcriptions"],
+                cwd=str(self.binary.parent),stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+            deadline=time.monotonic()+35
+            while time.monotonic()<deadline:
+                if self.proc.poll() is not None:
+                    self.last_error="whisper-server encerrou durante a inicialização"
+                    self.proc=None
+                    return False
+                if self._ready(): return True
+                time.sleep(.15)
+            self.last_error="tempo esgotado ao iniciar Whisper"
+            self.close()
+            return False
+        except (OSError,ValueError) as exc:
+            self.last_error=str(exc)[:180]
+            self.close()
+            return False
+
+    @staticmethod
+    def _wav(pcm):
+        out=io.BytesIO()
+        with wave.open(out,"wb") as audio:
+            audio.setnchannels(1)
+            audio.setsampwidth(2)
+            audio.setframerate(16000)
+            audio.writeframes(pcm)
+        return out.getvalue()
+
+    def transcribe(self,pcm):
+        if not pcm: return None
+        with self.lock:
+            if not self._start(): return None
+            boundary="----JARVIS"+secrets.token_hex(16)
+            wav_data=self._wav(pcm)
+            parts=[]
+            def field(name,value,filename=None,content_type=None):
+                head=f"--{boundary}\r\nContent-Disposition: form-data; name=\"{name}\""
+                if filename: head+=f"; filename=\"{filename}\""
+                head+="\r\n"
+                if content_type: head+=f"Content-Type: {content_type}\r\n"
+                parts.extend((head.encode(),b"\r\n",value if isinstance(value,bytes) else str(value).encode(),b"\r\n"))
+            field("model","whisper-1")
+            field("language","pt")
+            field("response_format","json")
+            field("file",wav_data,"audio.wav","audio/wav")
+            parts.append(f"--{boundary}--\r\n".encode())
+            body=b"".join(parts)
+            conn=http.client.HTTPConnection(self.host,self.port,timeout=75)
+            try:
+                conn.request("POST","/v1/audio/transcriptions",body=body,
+                             headers={"Content-Type":f"multipart/form-data; boundary={boundary}"})
+                response=conn.getresponse()
+                raw=response.read()
+                if response.status!=200:
+                    raise RuntimeError(f"Whisper HTTP {response.status}: {raw[:180].decode(errors='replace')}")
+                result=json.loads(raw.decode("utf-8"))
+                text=(result.get("text") or "").strip()
+                self.last_error=""
+                return text or None
+            except (OSError,ValueError,RuntimeError,http.client.HTTPException) as exc:
+                self.last_error=str(exc)[:180]
+                return None
+            finally:
+                conn.close()
+
+    def close(self):
+        proc=self.proc
+        self.proc=None
+        if proc and proc.poll() is None:
+            proc.terminate()
+            try: proc.wait(timeout=3)
+            except subprocess.TimeoutExpired: proc.kill()
+
+
+WHISPER=WhisperService()
+atexit.register(WHISPER.close)
 
 
 def load_model():
@@ -40,9 +154,11 @@ class Recognizer:
         rec=lib.vosk_recognizer_new(self.model,16000)
         if not rec: raise RuntimeError("Falha no reconhecedor")
         parts=[]
+        audio=bytearray()
         previous=""
         def feed(chunk):
             nonlocal previous
+            audio.extend(chunk)
             done=lib.vosk_recognizer_accept_waveform(rec,chunk,len(chunk))
             if done<0: raise RuntimeError("Falha no áudio")
             if done:
@@ -56,8 +172,8 @@ class Recognizer:
                 previous=phrase
         try:
             capture(feed)
-            parts.append(json.loads(lib.vosk_recognizer_final_result(rec))["text"])
-            return " ".join(parts).strip()
+            final=" ".join(parts+[json.loads(lib.vosk_recognizer_final_result(rec))["text"]]).strip()
+            return WHISPER.transcribe(bytes(audio)) or final
         finally:
             lib.vosk_recognizer_free(rec)
 
@@ -67,6 +183,8 @@ class Recognizer:
         rec=lib.vosk_recognizer_new(self.model,16000)
         if not rec: raise RuntimeError("Falha no reconhecedor")
         try:
+            refined=WHISPER.transcribe(pcm)
+            if refined: return refined
             if lib.vosk_recognizer_accept_waveform(rec,pcm,len(pcm))<0:
                 raise RuntimeError("Falha no áudio")
             return json.loads(lib.vosk_recognizer_final_result(rec))["text"]
