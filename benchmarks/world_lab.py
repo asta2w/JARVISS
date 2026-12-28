@@ -48,6 +48,7 @@ class World:
 
     def revise(self,key,value):
         old=self.rows[key]
+        if old.stale: raise ValueError("Primeiro reconcilie a versão pendente")
         if old.value==value: return []
         self.rows[key]=replace(old,value=value,revision=old.revision+1,stale=False)
         affected=self.impacted(key)-{key}
@@ -123,3 +124,27 @@ def learn(environment,budget,order=None,prior=None):
         pool=[h for h in pool if h[idx]==observed]
     choice=prior if prior in pool else pool[0] if len(pool)==1 else None
     return choice,log,rejected
+
+def challenge(guess,history,probe,limit):
+    """Falsificação fora da amostra de ajuste. Evitar repetir intervenções."""
+    if guess is None: return None,[]
+    past={r[0] for r in history}
+    checks=[]
+    # Priorizar entradas mais distantes das observadas.
+    while len(checks)<limit and len(past)<len(INPUTS):
+        i=max((k for k in range(len(INPUTS)) if k not in past),
+              key=lambda k:min(((j^k).bit_count() for j in past),default=0))
+        predicted=guess[i]
+        actual=probe(i)
+        checks.append((i,predicted,actual))
+        if predicted!=actual: return None,checks
+        past.add(i)
+    return guess,checks
+
+
+def effort(*,conflict=False,unverified=False,external_gap=False,alternative_supported=False):
+    """Política experimental sobre sinais estruturados, sem classificação de frases."""
+    if external_gap: return "research_if_authorized"
+    if conflict and alternative_supported: return "independent_model"
+    if conflict or unverified: return "verify"
+    return "direct"

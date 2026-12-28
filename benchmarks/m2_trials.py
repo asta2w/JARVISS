@@ -8,7 +8,7 @@ import platform
 import random
 import sys
 
-from .world_lab import World, Fact, KINDS, HYPOTHESES, INPUTS, learn
+from .world_lab import World, Fact, KINDS, HYPOTHESES, INPUTS, learn, challenge
 
 
 def digest(obj):
@@ -57,9 +57,18 @@ def causal_case(rng,truth,order):
     changed=rng.choice([t for t in HYPOTHESES if t!=truth])
     revised,events,rejected=learn(changed.__getitem__,5,prior=previous)
     # Uma lei ternária fica fora do espaço de hipóteses. Medir falsa confiança.
-    unknown=tuple(int(sum(x)>=2) for x in INPUTS)
+    # Casos reservados distam um bit da hipótese anterior, sem escolher
+    # o bit pelo resultado da busca. Não pertencem à família treinada.
+    flip=rng.randrange(8)
+    unknown=tuple(v ^ int(i==flip) for i,v in enumerate(previous))
+    assert unknown not in HYPOTHESES
     guess,unknown_log,_=learn(unknown.__getitem__,5,prior=previous)
-    return dict(table=truth,order=order,layout=permutation,active_trace=trace,random_trace=control_trace,
+    partial,partial_log=challenge(guess,unknown_log,unknown.__getitem__,1)
+    checked,verification=challenge(guess,unknown_log,unknown.__getitem__,8)
+    stable,stable_log=challenge(previous,training,probe,8)
+    return dict(unknown=unknown,one_abstained=partial is None,one_trace=partial_log,
+        checked_abstained=checked is None,verification=verification,stable_exact=stable==truth,
+        stable_log=stable_log,table=truth,order=order,layout=permutation,active_trace=trace,random_trace=control_trace,
         active_exact=hypothesis==truth,random_exact=control==truth,training=training,
         transferred=transfer==truth,checks=checks,positional_exact=blind==truth,
         changed=changed,abandoned=rejected,changed_exact=revised==changed,change_trace=events,
@@ -74,7 +83,7 @@ def run(seed):
     causal=[causal_case(rng,truth,rng.sample(range(8),8)) for truth in HYPOTHESES for _ in range(4)]
     summary={field:sum(r[field] for r in causal) for field in
              ("active_exact","random_exact","transferred","positional_exact",
-              "abandoned","changed_exact","unseen_abstained")}
+              "abandoned","changed_exact","unseen_abstained","one_abstained","checked_abstained","stable_exact")}
     for n in (32,128,512):
         group=[r for r in worlds if r["n"]==n]
         stats=dict(suffix_extra=sum(r["suffix_extra"] for r in group))
