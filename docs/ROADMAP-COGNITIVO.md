@@ -2,7 +2,7 @@
 
 1. [M1](M1-CONTRATOS.md) passou no conjunto pareado de arquivos e notas. Próximo limite é a fidelidade entre intenção e contrato e a extensão de verificadores a capacidades com evidência independente.
 2. [M2](M2-LABORATORIO.md) permanece isolado. Comparar extração de dependências em linguagem natural, retenção após correções e calibração da abstenção em famílias novas antes de integrar.
-3. Manter os pilotos PT-BR separados de testes de interface. Incluir avaliação cega de explicações e diálogos longos. Nomic e comparação de frameworks continuam pendentes.
+3. [M3 · Fidelidade da intenção](M3-FIDELIDADE-INTENCAO.md): protocolo e avaliador inicial criados, ainda sem inferência real. Medir a correspondência entre pedido, restrições, autoridade e efeitos permitidos antes de integrar ao executor. Manter pilotos PT-BR separados de testes de interface. Nomic e comparação de frameworks continuam pendentes.
 
 ## Histórico de 26/12/2026
 
