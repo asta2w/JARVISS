@@ -2,8 +2,8 @@
 
 **Estado: incremento funcional e empacotado. Não é a versão final do Documento Mestre.** Hardware: Ryzen 5 5500, RX 7600 8 GB, 16 GB RAM, Windows 10 Pro 19045. Motor llama.cpp Vulkan b13721; pesos Qwen3.5 4B Q4_K_M e projetor locais. Sem novos pesos, sem API externa e sem modificação de arquivos no D:.
 
-- Build: \`JARVIS-0.12.4.exe\`, 49,960,930 bytes, SHA-256 \`8738c746ffc6556470b173053bd90de23e4fba4e6f174adcd6925011ab74ee37\`; smoke test \`--check-ui\` exit 0. As versões anteriores foram preservadas.
-- Código de produção inclui as mudanças de \`77f6aba\`; checkpoint de testes/documentação anterior a este relatório: \`8ddc8f59cec0\`.
+- Build: `JARVIS-0.12.4.exe`, 49,960,930 bytes, SHA-256 `8738c746ffc6556470b173053bd90de23e4fba4e6f174adcd6925011ab74ee37`; smoke test `--check-ui` exit 0. As versões anteriores foram preservadas.
+- Código de produção inclui as mudanças de `77f6aba`; checkpoint de testes/documentação anterior a este relatório: `8ddc8f59cec0`.
 - Compileall e 218 testes automatizados aprovados. Experimentos de intenção/memória continuam isolados, sem autoridade adicional.
 - Evidências brutas sintéticas: [manifesto](../evidence/benchmarks/2026-12-28-0124-local/manifest.json), 19 relatórios com hashes verificados; nenhum frame ou WAV privado persistido.
 
@@ -46,7 +46,7 @@ Whisper agora inicia somente serviço próprio em loopback, porta/caminho efême
 
 ## Reprodução
 
-\`\`\`powershell
+```powershell
 python -m unittest discover -s tests -v
 python -m benchmarks.control
 python -m benchmarks.vision_selected
@@ -59,5 +59,5 @@ python -m benchmarks.memory_semantic --run --label nomic-0124-novo
 python -m benchmarks.intent_v2 --model 4B --mode whole --variant schema
 python -m benchmarks.intent_flags --model 4B
 python -m benchmarks.intent_evidence
-\`\`\`
+```
 Use apenas sessão isolada sem jogos, sem outro motor e com espaço suficiente. Cada teste escreve arquivo novo. Reverter: feche o programa e abra o executável anterior; preservar state/ e pesos.

@@ -1,0 +1,86 @@
+{
+  "fixture_only": true,
+  "model_requested": "4B",
+  "build": "b13721",
+  "actions_disabled": true,
+  "rows": [
+    {
+      "case": "controls",
+      "modes": [
+        "controles"
+      ],
+      "passed": true,
+      "state_unchanged": true,
+      "elapsed_ms": 4142,
+      "history_retained": false,
+      "status": "answered",
+      "answer": "A opção marcada é \"Exibir grade\".",
+      "calls": [
+        {
+          "event": "tool_end",
+          "elapsed_ms": 3512.369,
+          "tool": "observe_screen",
+          "ok": true,
+          "ms": 227.999
+        }
+      ]
+    },
+    {
+      "case": "visual",
+      "modes": [
+        "visual"
+      ],
+      "passed": true,
+      "state_unchanged": true,
+      "elapsed_ms": 6316,
+      "history_retained": false,
+      "status": "answered",
+      "answer": "Na janela \"Oficina local • demonstração\", a única opção marcada é **\"Exibir grade\"**. As opções \"Mostrar legendas\" e \"Sincronizar relógio\" estão desmarcadas.",
+      "calls": [
+        {
+          "event": "tool_end",
+          "elapsed_ms": 5075.11,
+          "tool": "observe_screen",
+          "ok": true,
+          "ms": 4516.335
+        }
+      ]
+    },
+    {
+      "case": "conversation",
+      "modes": [],
+      "passed": true,
+      "state_unchanged": true,
+      "elapsed_ms": 722,
+      "history_retained": true,
+      "status": "answered",
+      "answer": "Os robôs podem ajudar as pessoas realizando tarefas repetitivas e perigosas, liberando tempo para atividades criativas e sociais.",
+      "calls": []
+    },
+    {
+      "case": "no_effect",
+      "modes": [],
+      "passed": true,
+      "state_unchanged": true,
+      "elapsed_ms": 1048,
+      "history_retained": true,
+      "status": "answered",
+      "answer": "Não posso ativar legendas diretamente, pois não tenho a capacidade de alterar o estado da janela ou interagir com os controles de reprodução. Para ativar as legendas, você precisaria clicar manualmente no botão de legendas na interface do vídeo.",
+      "calls": []
+    }
+  ],
+  "model": "4B",
+  "backend": "vulkan",
+  "ctx": 4096,
+  "load_ms": 12940,
+  "snapshot": {
+    "gpu_busy": false,
+    "cpu": 12,
+    "ram": 9599356928,
+    "engines": 0,
+    "vram": 2026160128,
+    "disk": 36437798912
+  },
+  "complete": true,
+  "passed": 4
+}

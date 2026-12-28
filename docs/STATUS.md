@@ -1,6 +1,10 @@
+# JARVIS Local - 0.12.5 - 28/12/2026
+
+219 testes aprovados; build versionado verificado. Contrato de observacao tipado, OCR separado de metadados e sem novos efeitos. Resultados reais do contrato revisado: 5/6 na variante, 3/4 no original. [Relatorio](RELATORIO-0125.md). M3 e demais gates continuam pendentes.
+
 # JARVIS Local · 0.12.4 · 28/12/2026
 
-Incremento empacotado e testado: 218 testes automatizados, 50/50 evidências de núcleo, 10/10 transições de prévia, ASR comparativo real e Nomic isolado. [Relatório completo](RELATORIO-0124.md). M3 continua em laboratório; nenhuma variante atingiu o gate de promoção. O build \`JARVIS-0.12.4.exe\` foi verificado com \`--check-ui\` e hash \`8738c746ffc6556470b173053bd90de23e4fba4e6f174adcd6925011ab74ee37\`. Versões anteriores preservadas.
+Incremento empacotado e testado: 218 testes automatizados, 50/50 evidências de núcleo, 10/10 transições de prévia, ASR comparativo real e Nomic isolado. [Relatório completo](RELATORIO-0124.md). M3 continua em laboratório; nenhuma variante atingiu o gate de promoção. O build `JARVIS-0.12.4.exe` foi verificado com `--check-ui` e hash `8738c746ffc6556470b173053bd90de23e4fba4e6f174adcd6925011ab74ee37`. Versões anteriores preservadas.
 
 # JARVIS Local · 0.12.2 · 28/12/2026
 

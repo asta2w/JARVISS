@@ -18,9 +18,13 @@ class Tool:
     description: str
     fields: dict
     run: Callable
+    choices: dict | None = None
     def spec(self):
+        props={key:{"type":"string","description":val} for key,val in self.fields.items()}
+        for key,values in (self.choices or {}).items():
+            props[key]["enum"]=list(values)
         return {"type":"function","function":{"name":self.name,"description":self.description,
-            "parameters":{"type":"object","properties":{key:{"type":"string","description":val} for key,val in self.fields.items()},
+            "parameters":{"type":"object","properties":props,
                           "required":list(self.fields),"additionalProperties":False}}}
 
 class MissingProof(Exception):
@@ -72,6 +76,8 @@ class Registry:
             tool = self.entries[name]
             if not isinstance(args, dict) or set(args) != set(tool.fields) or any(not isinstance(x,str) or len(x)>2000 for x in args.values()):
                 raise ValueError("Argumentos inválidos")
+            if any(args[key] not in choices for key,choices in (tool.choices or {}).items()):
+                raise ValueError("Argumentos fora das opcoes permitidas")
             result = tool.run(**args)
             if self.compact and name=="discover_capabilities":
                 names={r["name"] for r in result if r["name"]!=name}

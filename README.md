@@ -1,4 +1,4 @@
-# JARVIS Local · 0.12.4
+# JARVIS Local · 0.12.5
 
 [Proposta de arquitetura integrada](docs/ARQUITETURA-COGNITIVA.md) · [Pesquisa técnica](docs/PESQUISA-COGNITIVA.md) · [Experimentos e migração](docs/EXPERIMENTOS-COGNITIVOS.md). Auditoria da versão 0.10.0, sem mudança no aplicativo.
 
@@ -6,7 +6,7 @@ Assistente pessoal para Windows. Conversa por texto, recebe ditado, lê resposta
 
 [M1 · Contratos de conclusão e esquecimento](docs/M1-CONTRATOS.md) · [M2 · Laboratório isolado e testes em português](docs/M2-LABORATORIO.md) · [M3 · Fidelidade da intenção](docs/M3-FIDELIDADE-INTENCAO.md) · [Modo Desktop Contínuo](docs/MODO-DESKTOP-CONTINUO.md)
 
-A versão 0.12.4 evolui a experiência Desktop Contínuo: chat completo, mini overlay flutuante, conversa por voz contínua, prévia visual local de uma janela selecionada e observação pontual com o Qwen multimodal local quando disponível. A versão 0.12.0 iniciou a experiência com o overlay e a voz contínua. A barra Companion anterior permanece disponível em modo separado. Após corrigir ou excluir uma memória, a sessão limpa a conversa e a fila e descarrega o modelo para invalidar o contexto. O próximo pedido pode ter carga fria. Planos antigos sem critério verificável precisam de revisão antes de concluir. O laboratório M2 não roda junto com o aplicativo.
+A versão 0.12.5 evolui a experiência Desktop Contínuo: chat completo, mini overlay flutuante, conversa por voz contínua, prévia visual local de uma janela selecionada e observação pontual com o Qwen multimodal local quando disponível. A versão 0.12.0 iniciou a experiência com o overlay e a voz contínua. A barra Companion anterior permanece disponível em modo separado. Após corrigir ou excluir uma memória, a sessão limpa a conversa e a fila e descarrega o modelo para invalidar o contexto. O próximo pedido pode ter carga fria. Planos antigos sem critério verificável precisam de revisão antes de concluir. O laboratório M2 não roda junto com o aplicativo.
 
 ## Abrir
 
@@ -111,3 +111,6 @@ Os resultados brutos históricos ficam em `results/`. Para preservar uma linha d
 ## Memoria hibrida experimental
 
 A busca BM25 continua sendo o padrao. O indice opcional em RAM combina ranking lexical e vetorial por fusao de rankings, sem alterar o banco existente. Por enquanto, Nomic e avaliado exclusivamente em base ficticia, com CPU e dois threads, servidor local efemero e sem downloads. Nao inicia no chat normal. O ensaio recusa jogos conhecidos em execucao e outro motor ativo. Para avaliar em sessao isolada: `python -m benchmarks.memory_semantic --run --label nomic-isolated-01`. Veja `docs/ROADMAP-COGNITIVO.md`.
+
+
+[Validacao 0.12.5: contrato de observacao](docs/RELATORIO-0125.md).

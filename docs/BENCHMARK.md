@@ -91,3 +91,8 @@ A bateria 0.4 cognitiva ainda não foi executada. Há jogos abertos nesta sessã
 
 ## Rodada 0.12.4 · 28/12/2026
 Veja [relatório da rodada](RELATORIO-0124.md) e [manifesto](../evidence/benchmarks/2026-12-28-0124-local/manifest.json). Novas medidas reais de núcleo, UIA, imagem, ASR, memória e intenção, sem alterar a linha de base histórica.
+
+
+## 0.12.5
+
+[Relatorio de observacao e regressao](RELATORIO-0125.md): modos tipados e separacao entre OCR e metadados; resultados reais por variante, estados inalterados, limites e evidencias.

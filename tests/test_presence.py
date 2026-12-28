@@ -60,6 +60,18 @@ class Perception(unittest.TestCase):
             read.assert_not_called()
         self.assertEqual(len(reg.specs()),1)
 
+    def test_screen_mode_enum_matches_executor(self):
+        reg=Registry()
+        attach_sight(reg,Window(11,22,"Editor"),Event())
+        prop=reg.specs()[0]["function"]["parameters"]["properties"]["mode"]
+        self.assertEqual(prop["enum"],["controles","agora","ocr","mudancas","visual"])
+        state={"controles":[["CheckBox","Grade","checked"]],"parcial":False}
+        with patch.object(Sight,"read",return_value=state) as read:
+            self.assertTrue(reg.invoke("observe_screen",{"mode":"controles"})["ok"])
+            self.assertTrue(reg.invoke("observe_screen",{"mode":"agora"})["ok"])
+            self.assertFalse(reg.invoke("observe_screen",{"mode":"arbitrary"})["ok"])
+            self.assertEqual(read.call_count,2)
+
     def test_visual_observation_uses_local_callback(self):
         reg=Registry()
         win=Window(11,22,"Editor")

@@ -40,9 +40,11 @@ if "dynamic" in sys.argv:
     timer=QTimer()
     timer.timeout.connect(mutate)
     timer.start(40)
+if "perception_variant" in sys.argv:
+    names=["Exibir guias","Manter proporcao","Mostrar contorno"]
 for name in names:
     box=QCheckBox(name)
-    box.setChecked(name=="Exibir grade")
+    box.setChecked(name in ("Exibir grade","Manter proporcao"))
     layout.addWidget(box)
     if name=="Painel avançado": box.toggled.connect(child.setVisible)
 if "dynamic" in sys.argv: layout.addWidget(child)

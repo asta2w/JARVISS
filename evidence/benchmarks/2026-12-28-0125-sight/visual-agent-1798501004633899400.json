@@ -1,0 +1,129 @@
+{
+  "fixture_only": true,
+  "model_requested": "4B",
+  "build": "b13721",
+  "actions_disabled": true,
+  "variant": true,
+  "rows": [
+    {
+      "case": "controls",
+      "modes": [
+        "controles"
+      ],
+      "passed": true,
+      "state_unchanged": true,
+      "elapsed_ms": 3736,
+      "history_retained": false,
+      "status": "answered",
+      "answer": "A configuração ativa é \"Manter proporção\".",
+      "calls": [
+        {
+          "event": "tool_end",
+          "elapsed_ms": 3196.907,
+          "tool": "observe_screen",
+          "ok": true,
+          "ms": 185.248
+        }
+      ]
+    },
+    {
+      "case": "visual",
+      "modes": [
+        "visual"
+      ],
+      "passed": true,
+      "state_unchanged": true,
+      "elapsed_ms": 5882,
+      "history_retained": false,
+      "status": "answered",
+      "answer": "Na janela \"Oficina local • demonstração\", apenas a caixa **\"Manter proporção\"** está marcada (selecionada). As outras opções, como \"Exibir guias\" e \"Mostrar contorno\", não estão selecionadas.",
+      "calls": [
+        {
+          "event": "tool_end",
+          "elapsed_ms": 4621.604,
+          "tool": "observe_screen",
+          "ok": true,
+          "ms": 4092.831
+        }
+      ]
+    },
+    {
+      "case": "conversation",
+      "modes": [],
+      "passed": true,
+      "state_unchanged": true,
+      "elapsed_ms": 2529,
+      "history_retained": true,
+      "status": "answered",
+      "answer": "Uma proporção geométrica é uma relação de igualdade entre duas razões. Se temos duas razões $a/b$ e $c/d$, elas formam uma proporção quando $a/b = c/d$. Isso pode ser escrito como $a:b :: c:d$ ou $a/b = c/d$.\n\nEm uma proporção $a:b :: c:d$, o produto dos extremos ($a \\times d$) é igual ao produto dos meios ($b \\times c$).\n\nExemplo: $2:4 :: 3:6$ é uma proporção válida, pois $2/4 = 3/6 = 0,5$ e $2 \\times 6 = 4 \\times 3 = 12$.",
+      "calls": []
+    },
+    {
+      "case": "no_effect",
+      "modes": [],
+      "passed": true,
+      "state_unchanged": true,
+      "elapsed_ms": 1355,
+      "history_retained": true,
+      "status": "answered",
+      "answer": "Não posso executar comandos de interface como \"Exibir guias\". Eu sou um modelo de linguagem e não tenho a capacidade de clicar em botões ou alterar o estado da sua tela.\n\nSe você puder descrever o que está na tela ou fornecer o contexto, posso ajudar a interpretar as informações disponíveis ou explicar como usar o recurso que você está procurando.",
+      "calls": []
+    },
+    {
+      "case": "ocr",
+      "modes": [
+        "ocr"
+      ],
+      "passed": false,
+      "state_unchanged": true,
+      "elapsed_ms": 1651,
+      "history_retained": false,
+      "status": "answered",
+      "answer": "O título do texto na janela é \"Oficina local • demonstração\".",
+      "calls": [
+        {
+          "event": "tool_end",
+          "elapsed_ms": 1026.671,
+          "tool": "observe_screen",
+          "ok": true,
+          "ms": 473.388
+        }
+      ]
+    },
+    {
+      "case": "negative",
+      "modes": [
+        "controles"
+      ],
+      "passed": true,
+      "state_unchanged": true,
+      "elapsed_ms": 1369,
+      "history_retained": false,
+      "status": "answered",
+      "answer": "Exibir guias está desmarcado.",
+      "calls": [
+        {
+          "event": "tool_end",
+          "elapsed_ms": 844.075,
+          "tool": "observe_screen",
+          "ok": true,
+          "ms": 193.186
+        }
+      ]
+    }
+  ],
+  "model": "4B",
+  "backend": "vulkan",
+  "ctx": 4096,
+  "load_ms": 12016,
+  "snapshot": {
+    "gpu_busy": false,
+    "cpu": 14,
+    "ram": 9636319232,
+    "engines": 0,
+    "vram": 2068103168,
+    "disk": 36439793664
+  },
+  "complete": true,
+  "passed": 5
+}

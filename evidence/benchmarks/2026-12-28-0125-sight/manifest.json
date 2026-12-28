@@ -1,0 +1,25 @@
+{
+  "fixture_only": true,
+  "files": [
+    {
+      "filename": "visual-agent-1798500925027175600.json",
+      "sha256": "74c80a9203cef13ec648030ede25c9b3e870777447b1912241f6a19a3ac61136",
+      "size": 2401
+    },
+    {
+      "filename": "visual-agent-1798501004633899400.json",
+      "sha256": "e9c06566b8300619c3a2e6676037cca0a90501a3d918991632e1edf949fd4352",
+      "size": 3904
+    },
+    {
+      "filename": "visual-agent-1798501060776523100.json",
+      "sha256": "c5b924a35fe0ff7e3777b22b57faf8c0cb0f636e3aed8acd07edf3032cff7ead",
+      "size": 6915
+    },
+    {
+      "filename": "visual-agent-1798501109981164700.json",
+      "sha256": "dfe6e242287d42544dd048b9941b043bc911f010f91e2045fc9f0c9cb7856c5b",
+      "size": 5423
+    }
+  ]
+}
