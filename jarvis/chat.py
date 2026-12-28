@@ -415,6 +415,8 @@ class Chat(Desktop):
             self.cancel.set()
             self.pending=type(self.pending)((item[0],item[1],None) for item in self.pending)
             self.session.navigation.clear()
+            if not self.busy:
+                self.session.server.close()
         self.preview_generation+=1
         self.live_timer.stop()
         self.preview_busy=False
@@ -565,6 +567,8 @@ class Chat(Desktop):
         if self.conversation:
             self.conversation=False
             self.micstop.set()
+            if self.listening and not self.busy:
+                self.cancel.set()
             self.voice.stop()
             self.state("Conversa por voz encerrada")
             return

@@ -10,58 +10,70 @@ import subprocess
 import threading
 import time
 import wave
-from .server import ROOT, checked
+from .server import ROOT, checked, job_handle
 
 
 class WhisperService:
     """Whisper.cpp local HTTP service. Vosk keeps live partials; Whisper refines the final utterance."""
     def __init__(self):
         self.proc=None
+        self.job=None
         self.lock=threading.Lock()
         self.last_error=""
         self.host="127.0.0.1"
-        self.port=8178
+        self.port=None
+        self.path=None
         self.verified=False
         self.root=ROOT/"runtime"/"voice"/"whisper"
         self.binary=self.root/"bin"/"whisper-server.exe"
         self.model=self.root/"ggml-small.bin"
 
-    def _ready(self,timeout=.15):
-        if self.verified:
-            try:
-                with socket.create_connection((self.host,self.port),timeout=timeout):
-                    return True
-            except OSError:
-                self.verified=False
-                return False
+    def _ready(self,timeout=.2):
+        if self.proc is None or self.proc.poll() is not None or not self.port:
+            self.verified=False
+            return False
         conn=http.client.HTTPConnection(self.host,self.port,timeout=timeout)
         try:
             conn.request("GET","/")
             response=conn.getresponse()
             banner=response.read(2048)
-            self.verified=(response.status==200 and b"Whisper.cpp Server" in banner)
+            self.verified=(self.proc.poll() is None and response.status==200 and b"Whisper.cpp Server" in banner)
             return self.verified
         except (OSError,http.client.HTTPException):
+            self.verified=False
             return False
         finally:
             conn.close()
 
-    def _start(self):
+    def _start(self,cancel=None):
+        if cancel is not None and cancel.is_set(): return False
         if self._ready(): return True
+        self.close()
         if not self.binary.is_file() or not self.model.is_file():
-            self.last_error="Whisper local não instalado"
+            self.last_error="Whisper local n\u00e3o instalado"
             return False
         try:
+            # Never adopt another local service or send fragments to a fixed public port.
+            with socket.socket() as bind:
+                bind.bind((self.host,0))
+                self.port=bind.getsockname()[1]
+            self.path="/jarvis-asr-"+secrets.token_hex(16)
+            binary=checked(self.binary)
+            model=checked(self.model)
             self.proc=subprocess.Popen(
-                [str(self.binary),"-m",str(self.model),"-t","2","-l","pt","-ng","-nt",
-                 "--host",self.host,"--port",str(self.port),"--inference-path","/v1/audio/transcriptions"],
-                cwd=str(self.binary.parent),stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,
+                [str(binary),"-m",str(model),"-t","2","-l","pt","-ng","-nt",
+                 "--host",self.host,"--port",str(self.port),"--inference-path",self.path],
+                cwd=str(binary.parent),stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+            self.job=job_handle(self.proc)
             deadline=time.monotonic()+35
             while time.monotonic()<deadline:
+                if cancel is not None and cancel.is_set():
+                    self.close()
+                    return False
                 if self.proc.poll() is not None:
-                    self.last_error="whisper-server encerrou durante a inicialização"
-                    self.proc=None
+                    self.last_error="whisper-server encerrou durante a inicializa\u00e7\u00e3o"
+                    self.close()
                     return False
                 if self._ready(): return True
                 time.sleep(.15)
@@ -83,10 +95,12 @@ class WhisperService:
             audio.writeframes(pcm)
         return out.getvalue()
 
-    def transcribe(self,pcm):
-        if not pcm: return None
+    def transcribe(self,pcm,cancel=None):
+        if not pcm or len(pcm)%2 or len(pcm)>32000*20: return None
+        if cancel is not None and cancel.is_set(): return None
         with self.lock:
-            if not self._start(): return None
+            if not self._start(cancel): return None
+            if cancel is not None and cancel.is_set(): return None
             boundary="----JARVIS"+secrets.token_hex(16)
             wav_data=self._wav(pcm)
             parts=[]
@@ -103,11 +117,24 @@ class WhisperService:
             parts.append(f"--{boundary}--\r\n".encode())
             body=b"".join(parts)
             conn=http.client.HTTPConnection(self.host,self.port,timeout=75)
+            finished=threading.Event()
             try:
-                conn.request("POST","/v1/audio/transcriptions",body=body,
+                if cancel is not None:
+                    conn.connect()
+                    sock=conn.sock
+                    def watch():
+                        while not finished.wait(.05):
+                            if cancel.is_set():
+                                try: sock.shutdown(socket.SHUT_RDWR)
+                                except OSError: pass
+                                return
+                    threading.Thread(target=watch,daemon=True).start()
+                conn.request("POST",self.path,body=body,
                              headers={"Content-Type":f"multipart/form-data; boundary={boundary}"})
                 response=conn.getresponse()
-                raw=response.read()
+                raw=response.read(131073)
+                if cancel is not None and cancel.is_set(): return None
+                if len(raw)>131072: raise RuntimeError("Whisper response too large")
                 if response.status!=200:
                     raise RuntimeError(f"Whisper HTTP {response.status}: {raw[:180].decode(errors='replace')}")
                 result=json.loads(raw.decode("utf-8"))
@@ -118,16 +145,26 @@ class WhisperService:
                 self.last_error=str(exc)[:180]
                 return None
             finally:
+                finished.set()
                 conn.close()
 
     def close(self):
         proc=self.proc
         self.proc=None
         self.verified=False
-        if proc and proc.poll() is None:
-            proc.terminate()
-            try: proc.wait(timeout=3)
-            except subprocess.TimeoutExpired: proc.kill()
+        self.port=None
+        self.path=None
+        try:
+            if proc and proc.poll() is None:
+                proc.terminate()
+                try: proc.wait(timeout=3)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait(timeout=3)
+        finally:
+            if self.job:
+                c.windll.kernel32.CloseHandle(self.job)
+                self.job=None
 
 
 WHISPER=WhisperService()
@@ -162,7 +199,7 @@ class Recognizer:
     def __init__(self):
         self.model=None
 
-    def stream(self,capture,preview):
+    def stream(self,capture,preview,*,cancel=None,refine=True):
         """Processa blocos enquanto a pessoa fala. Só o resultado final pode virar um pedido."""
         if not self.model: self.lib,self.model=load_model()
         lib=self.lib
@@ -187,18 +224,24 @@ class Recognizer:
                 previous=phrase
         try:
             capture(feed)
+            if cancel is not None and cancel.is_set(): return ""
             final=" ".join(parts+[json.loads(lib.vosk_recognizer_final_result(rec))["text"]]).strip()
-            return WHISPER.transcribe(bytes(audio)) or final
+            should_refine=refine(final) if callable(refine) else refine
+            improved=WHISPER.transcribe(bytes(audio),cancel) if should_refine else None
+            if cancel is not None and cancel.is_set(): return ""
+            return improved or final
         finally:
             lib.vosk_recognizer_free(rec)
 
-    def decode(self,pcm):
+    def decode(self,pcm,*,cancel=None,refine=True):
         if not self.model: self.lib,self.model=load_model()
         lib=self.lib
         rec=lib.vosk_recognizer_new(self.model,16000)
         if not rec: raise RuntimeError("Falha no reconhecedor")
         try:
-            refined=WHISPER.transcribe(pcm)
+            if cancel is not None and cancel.is_set(): return ""
+            refined=WHISPER.transcribe(pcm,cancel) if refine else None
+            if cancel is not None and cancel.is_set(): return ""
             if refined: return refined
             if lib.vosk_recognizer_accept_waveform(rec,pcm,len(pcm))<0:
                 raise RuntimeError("Falha no áudio")
@@ -212,9 +255,9 @@ class Recognizer:
             self.model=None
 
 
-def recognize(pcm):
+def recognize(pcm,*,cancel=None):
     recognizer=Recognizer()
-    try: return recognizer.decode(pcm)
+    try: return recognizer.decode(pcm,cancel=cancel)
     finally: recognizer.close()
 
 

@@ -23,7 +23,7 @@ class Standby:
                 def capture(feed):
                     if not self.stop.is_set():
                         record(self.stop,seconds=12,automatic=True,feed=feed,standby=True)
-                utterance=recognizer.stream(capture,lambda _:None)
+                utterance=recognizer.stream(capture,lambda _:None,cancel=self.stop,refine=lambda phrase:addressed(phrase) is not None)
                 request=addressed(utterance)
                 del utterance
                 if request is not None and not self.stop.is_set():

@@ -495,10 +495,10 @@ class Desktop(QWidget):
                         if not self.cancel.is_set():
                             self.queue.put({"event":"mic_open"})
                             record(self.micstop,seconds=12,automatic=True,feed=feed)
-                    text=self.recognizer.stream(capture,lambda part:self.queue.put({"event":"partial","text":part}))
+                    text=self.recognizer.stream(capture,lambda part:self.queue.put({"event":"partial","text":part}),cancel=self.cancel)
                 else:
                     pcm=record(self.micstop)
-                    text=recognize(pcm) if pcm and not self.cancel.is_set() else ""
+                    text=recognize(pcm,cancel=self.cancel) if pcm and not self.cancel.is_set() else ""
                 self.queue.put({"event":"transcript","text":text})
             except Exception as exc:
                 self.queue.put({"event":"transcript","error":str(exc)})

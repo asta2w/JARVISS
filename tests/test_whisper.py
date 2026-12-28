@@ -2,6 +2,7 @@ import io
 import json
 import unittest
 import wave
+from threading import Event
 from unittest.mock import Mock, patch
 
 from jarvis.listen import WhisperService
@@ -19,6 +20,8 @@ class WhisperLocal(unittest.TestCase):
 
     def test_local_multipart_request_returns_text(self):
         service=WhisperService()
+        service.path="/jarvis-asr-test"
+        service.port=12345
         response=Mock(status=200)
         response.read.return_value=json.dumps({"text":"Olá, irmão. Tudo certo?"}).encode()
         conn=Mock()
@@ -28,7 +31,7 @@ class WhisperLocal(unittest.TestCase):
         self.assertEqual(result,"Olá, irmão. Tudo certo?")
         args,kwargs=conn.request.call_args
         self.assertEqual(args[0],"POST")
-        self.assertEqual(args[1],"/v1/audio/transcriptions")
+        self.assertEqual(args[1],service.path)
         self.assertIn(b'name="language"',kwargs["body"])
         self.assertIn(b"pt",kwargs["body"])
         self.assertIn(b'filename="audio.wav"',kwargs["body"])
@@ -57,6 +60,9 @@ class WhisperLocal(unittest.TestCase):
 
     def test_only_accepts_a_verified_whisper_server(self):
         service=WhisperService()
+        service.proc=Mock()
+        service.proc.poll.return_value=None
+        service.port=51317
         response=Mock(status=200)
         response.read.return_value=b'<title>Whisper.cpp Server</title>'
         conn=Mock()
@@ -68,6 +74,9 @@ class WhisperLocal(unittest.TestCase):
 
     def test_rejects_an_unrelated_local_http_service(self):
         service=WhisperService()
+        service.proc=Mock()
+        service.proc.poll.return_value=None
+        service.port=51317
         response=Mock(status=200)
         response.read.return_value=b'<title>Unrelated local server</title>'
         conn=Mock()
@@ -76,6 +85,28 @@ class WhisperLocal(unittest.TestCase):
             self.assertFalse(service._ready())
         self.assertFalse(service.verified)
         conn.close.assert_called_once()
+
+    def test_never_adopts_an_external_service(self):
+        service=WhisperService()
+        service.port=8178
+        with patch("jarvis.listen.http.client.HTTPConnection") as conn:
+            self.assertFalse(service._ready())
+            conn.assert_not_called()
+
+    def test_cancelled_audio_is_not_sent(self):
+        service=WhisperService()
+        stop=Event(); stop.set()
+        with patch.object(service,"_start") as start, patch("jarvis.listen.http.client.HTTPConnection") as conn:
+            self.assertIsNone(service.transcribe(b"\x00\x00"*1600,stop))
+            start.assert_not_called()
+            conn.assert_not_called()
+
+    def test_bounded_pcm(self):
+        service=WhisperService()
+        with patch.object(service,"_start") as start:
+            for pcm in (b"",b"\x01",b"\x00"*(32000*21)):
+                self.assertIsNone(service.transcribe(pcm))
+            start.assert_not_called()
 
     def test_close_only_terminates_owned_process(self):
         service=WhisperService()
