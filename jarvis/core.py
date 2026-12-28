@@ -71,12 +71,20 @@ class Agent:
         operations=0
         extra=0
         committed=set()
+        proof_missing=False
+        verified_steps=set()
         def emit(event,**data):
             record={"event":event,"elapsed_ms":round((time.perf_counter()-started)*1000,3),**data}
             trace.append(record); on_event(record)
         def finish(status, answer):
             emit("finished",status=status)
-            return {"status":status,"answer":answer,"trace":trace,
+            plan=getattr(self.registry,"plan",None)
+            delivery="not_assessed"
+            if plan and status=="answered" and plan["id"] in verified_steps and plan["status"]=="completed":
+                delivery="steps_verified"
+            elif plan:
+                delivery="unconfirmed"
+            return {"status":status,"answer":answer,"trace":trace,"delivery":delivery,
                     "evidence_counts":self.registry.evidence.summary()}
         while self.history and len(json.dumps(self.history,ensure_ascii=False))>self.max_history_chars:
             self.history.pop(0)
@@ -107,6 +115,7 @@ class Agent:
                     first = True
                     def token(piece):
                         nonlocal first
+                        if proof_missing: return
                         if first:
                             emit("first_delta",step=step)
                             first = False
@@ -142,6 +151,8 @@ class Agent:
                 return finish("invalid","Ações devem ser realizadas uma por vez.")
             turn.append(msg)
             if not calls:
+                if proof_missing:
+                    return finish("unconfirmed","A etapa não foi comprovada. O plano continua pendente.")
                 content=msg.get("content")
                 if not isinstance(content,str) or not content.strip():
                     return finish("invalid","Modelo não forneceu resposta.")
@@ -183,6 +194,11 @@ class Agent:
                     result=self.registry.invoke(name,args)
                 except (ValueError,TypeError) as exc:
                     result={"ok":False,"error":"Argumentos JSON inválidos"}
+                if result.get("missing_proof"):
+                    proof_missing=True
+                elif result["ok"] and name=="update_plan" and args.get("status")=="completed":
+                    verified_steps.add(args["plan_id"])
+                    proof_missing=False
                 if result["ok"] and name in bookkeeping and getattr(self.registry,"plan",None):
                     extra=min(8,extra+1)
                 if result["ok"] and name in ("append_text","save_note","remember","revise_memory","activate_app"):

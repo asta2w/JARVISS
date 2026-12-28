@@ -192,7 +192,7 @@ class Companion(Desktop):
             stats=summarize(e.get("trace",[]))
             for key in ("first_text_ms","first_action_ms"):
                 if stats[key] is not None: stats[key]+=self.task_load
-            self.save_stats(dict(type="turn",evidence=e.get("evidence_counts"),load_ms=self.task_load,voice=self.conversation,model=self.session.server.model,backend=self.session.server.backend,
+            self.save_stats(dict(type="turn",delivery=e.get("delivery"),evidence=e.get("evidence_counts"),load_ms=self.task_load,voice=self.conversation,model=self.session.server.model,backend=self.session.server.backend,
                          status=e["status"],total_ms=round(1000*(time.monotonic()-self.started)),**stats))
         if e["event"] in ("mic_open","partial"):
             if self.listening and not self.cancel.is_set():

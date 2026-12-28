@@ -46,5 +46,6 @@ class Proof(unittest.TestCase):
         for text in ("Oi", "Será que pensar é agir?", "Criei um arquivo!"):
             reply=agent.run(text)
             self.assertEqual(reply["status"],"answered")
+            self.assertEqual(reply["delivery"],"not_assessed")
             self.assertEqual(reply["evidence_counts"],dict(reads=0,effects=0,failures=0))
         self.assertEqual(engine.calls,3)

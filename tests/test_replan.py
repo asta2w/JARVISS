@@ -95,6 +95,13 @@ class Replan(unittest.TestCase):
         Agent(Script([self.get,self.revise]),reg).run("teste",cancel=self.stop)
         self.assertEqual(self.m.get_plan(self.id),self.plan)
 
+    def test_unsupported_completion(self):
+        model=Script([self.get,self.mark(0),None])
+        result=Agent(model,self.reg).run("continue")
+        self.assertEqual(result["status"],"unconfirmed")
+        self.assertEqual(result["delivery"],"unconfirmed")
+        self.assertNotEqual(result["answer"],"fim")
+
     def test_budget(self):
         result=Agent(Script([self.get,("local_time",{}),("system_info",{})]),self.reg,max_steps=2).run("teste")
         self.assertEqual(result["status"],"budget_exhausted")
