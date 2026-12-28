@@ -70,6 +70,8 @@ class Replan(unittest.TestCase):
         self.assertEqual(self.m.get_plan(self.id),self.plan)
 
     def test_no_repeat_after_commit(self):
+        self.m.revise_plan(self.plan,[dict(title="Nota",tool="save_note",resource="new",
+            criterion="equals",expected="teste")],"Escrever",approved=True)
         note=("save_note",{"text":"teste"})
         result=Agent(Script([self.get,note,self.revise,note]),self.reg).run("teste")
         self.assertEqual(result["status"],"recovery_stopped")

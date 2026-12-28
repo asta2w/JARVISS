@@ -101,3 +101,19 @@ class CompletionTests(unittest.TestCase):
         entry.run=swap
         self.read()
         self.assertFalse(self.finish()["ok"])
+
+    def test_no_wrong_write_or_replay(self):
+        step=dict(title="Nota",tool="save_note",resource="new",criterion="equals",expected="certo")
+        self.m.revise_plan(self.p,[step],"novo pedido",approved=True)
+        self.r.invoke("get_plan",dict(plan_id=self.ident))
+        self.assertFalse(self.r.invoke("save_note",dict(text="errado"))["ok"])
+        self.assertFalse(list(self.folder.glob("nota-*")))
+        self.assertTrue(self.r.invoke("save_note",dict(text="certo"))["ok"])
+        new=install(build_registry(self.folder,self.m),self.folder,self.m,lambda _:False,Event())
+        new.invoke("get_plan",dict(plan_id=self.ident))
+        self.assertTrue(new.invoke("save_note",dict(text="certo"))["evidence"]["retomada"])
+        files=list(self.folder.glob("nota-*"))
+        self.assertEqual(len(files),1)
+        files[0].write_text("mudou")
+        self.assertFalse(new.invoke("save_note",dict(text="certo"))["ok"])
+        self.assertEqual(len(list(self.folder.glob("nota-*"))),1)

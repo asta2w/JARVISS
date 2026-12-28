@@ -101,6 +101,9 @@ class Memory:
         self.db.execute("""CREATE TABLE IF NOT EXISTS step_sources(
             plan TEXT, step INTEGER, source INTEGER, created TEXT,
             PRIMARY KEY(plan,step,source,created))""")
+        self.db.execute("""CREATE TABLE IF NOT EXISTS plan_notes(
+            plan TEXT, revision INTEGER, step INTEGER, filename TEXT,
+            PRIMARY KEY(plan,revision,step))""")
         self.lookup={}
         self.index_revision=None
         from .consolidation import setup

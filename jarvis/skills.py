@@ -92,8 +92,32 @@ def install(reg,folder,mem,approve,cancel,window=None,provisional=None):
     def note(text):
         if not text.strip():
             raise ValueError()
+        from .tools import MissingProof
+        plan=getattr(reg,"plan",None)
+        key=None
+        if plan:
+            if plan["status"]!="active" or plan!=mem.get_plan(plan["id"]):
+                raise MissingProof()
+            step=plan["steps"][plan["current_step"]]
+            if step.get("tool")!="save_note" or step.get("expected")!=text:
+                raise MissingProof()
+            key=(plan["id"],plan.get("revision",0),plan["current_step"])
+            existing=mem.db.execute("SELECT filename FROM plan_notes WHERE plan=? AND revision=? AND step=?",key).fetchone()
+            if existing:
+                # Retomada somente por releitura. Não repetir escrita incerta.
+                file=existing[0]
+                if Path(file).name!=file or not file.startswith("nota-"): raise RuntimeError()
+                target=checked(folder/file)
+                if target.stat().st_nlink!=1 or target.stat().st_size!=len(text.encode()) or target.read_bytes()!=text.encode():
+                    raise RuntimeError()
+                return {"arquivo":file,"confirmado":True,"retomada":True}
         name="nota-"+secrets.token_hex(4)+".txt"
         confirm("Criar "+name+" na pasta do JARVIS?\n\n"+text)
+        if key:
+            with mem.db:
+                mem.db.execute("BEGIN IMMEDIATE")
+                if plan!=mem.get_plan(plan["id"]) or cancel.is_set(): raise MissingProof()
+                mem.db.execute("INSERT INTO plan_notes VALUES(?,?,?,?)",(*key,name))
         path=checked(folder/name)
         with path.open("xb") as out:
             out.write(text.encode())
