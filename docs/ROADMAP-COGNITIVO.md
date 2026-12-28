@@ -2,7 +2,7 @@
 
 1. [M1](M1-CONTRATOS.md) passou no conjunto pareado de arquivos e notas. Próximo limite é a fidelidade entre intenção e contrato e a extensão de verificadores a capacidades com evidência independente.
 2. [M2](M2-LABORATORIO.md) permanece isolado. Comparar extração de dependências em linguagem natural, retenção após correções e calibração da abstenção em famílias novas antes de integrar.
-3. [M3 · Fidelidade da intenção](M3-FIDELIDADE-INTENCAO.md): protocolo e avaliador inicial criados, ainda sem inferência real. Medir a correspondência entre pedido, restrições, autoridade e efeitos permitidos antes de integrar ao executor. Manter pilotos PT-BR separados de testes de interface. Nomic e comparação de frameworks continuam pendentes.
+3. [M3 · Fidelidade da intenção](M3-FIDELIDADE-INTENCAO.md): avaliador, runner 2B/4B e primeira rodada real concluídos em ambiente isolado. O 4B incremental passou 6/6 no gate crítico em seis casos de desenvolvimento, mas só 3/6 em exatidão integral; ainda não integrar. Próximo: ampliar casos e repetições, validar diálogos longos e manter o conjunto reservado intocado. Nomic e comparação de frameworks continuam pendentes.
 
 ## Histórico de 26/12/2026
 
