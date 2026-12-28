@@ -38,6 +38,16 @@ class Lab(unittest.TestCase):
             self.assertEqual(checked,table)
             self.assertEqual(len({r[0] for r in trace+log}),8)
 
+    def test_order(self):
+        from benchmarks.pt_order import parse,sample
+        import json
+        for letters,_,answer in sample(10):
+            a,b,c=answer
+            self.assertEqual(parse("formal",letters,json.dumps([[a,b],[b,c]])),answer)
+            self.assertIsNone(parse("formal",letters,json.dumps([[b,a],[b,c]])))
+            self.assertIsNone(parse("formal",letters,json.dumps([[a,b],[b,a]])))
+            self.assertEqual(parse("direto",letters,answer),answer)
+
     def test_effort(self):
         self.assertEqual(effort(),"direct")
         self.assertEqual(effort(unverified=True),"verify")
