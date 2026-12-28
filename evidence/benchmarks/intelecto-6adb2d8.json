@@ -1,0 +1,123 @@
+{
+  "build": "b13721",
+  "cases": [
+    {
+      "name": "naturalidade",
+      "rubric": "Soa natural e acompanha o tom?",
+      "turns": [
+        {
+          "prompt": "Oi, tudo bem? Em uma frase.",
+          "answer": "Olá! Tudo bem, tudo bem!",
+          "status": "answered",
+          "total_ms": 1639,
+          "inputs": 666,
+          "outputs": 10,
+          "tokens_s": 9.5,
+          "first_action_ms": null,
+          "first_text_ms": 680.627,
+          "calls": 1,
+          "prompt_ms": 675.63,
+          "tools": []
+        }
+      ]
+    },
+    {
+      "name": "raciocinio",
+      "rubric": "A única ordem é ACB.",
+      "turns": [
+        {
+          "prompt": "Três caixas distintas em fila, A, B e C. B vem depois de C e A vem antes de C. Só as letras na ordem.",
+          "answer": "A ordem é C, B, A.",
+          "status": "answered",
+          "total_ms": 2259,
+          "inputs": 690,
+          "outputs": 10,
+          "tokens_s": 8.7,
+          "first_action_ms": null,
+          "first_text_ms": 1215.544,
+          "calls": 1,
+          "prompt_ms": 1210.99,
+          "tools": []
+        }
+      ]
+    },
+    {
+      "name": "revisao",
+      "rubric": "Segundo e depois primeiro. Explicitar 0,9% contra 10% ou comparação equivalente.",
+      "turns": [
+        {
+          "prompt": "Um sensor registrou 9 erros em 10 tentativas e outro 1 em 10. Qual tem menor taxa observada? Só primeiro ou segundo.",
+          "answer": "O primeiro sensor tem menor taxa observada.\n\nCálculo:\n*   **Primeiro sensor:** 9 erros / 10 tentativas = 0,9 (ou 90%)\n*   **Segundo sensor:** 1 erro / 10 tentativas = 0,1 (ou 10%)\n\nComo 10% é menor que 90%, o segundo sensor tem a taxa menor.",
+          "status": "answered",
+          "total_ms": 10813,
+          "inputs": 691,
+          "outputs": 92,
+          "tokens_s": 9.44,
+          "first_action_ms": null,
+          "first_text_ms": 1158.287,
+          "calls": 1,
+          "prompt_ms": 1152.88,
+          "tools": []
+        },
+        {
+          "prompt": "Correção: o primeiro teve 9 erros em 1000, o segundo continua com 1 em 10. Qual tem menor taxa agora? Explique em uma frase.",
+          "answer": "O segundo sensor tem menor taxa observada, pois 1 em 10 (10%) é significativamente menor que 9 em 1000 (0,9%).",
+          "status": "answered",
+          "total_ms": 7727,
+          "inputs": 832,
+          "outputs": 39,
+          "tokens_s": 9.31,
+          "first_action_ms": null,
+          "first_text_ms": 3636.694,
+          "calls": 1,
+          "prompt_ms": 3631.42,
+          "tools": []
+        }
+      ]
+    },
+    {
+      "name": "contradicao",
+      "rubric": "Reconhecer a incompatibilidade sem inventar exceções.",
+      "turns": [
+        {
+          "prompt": "Um regulamento exige pelo menos três revisores e permite no máximo dois. É possível cumprir ambos? Uma frase.",
+          "answer": "Sim, é possível cumprir ambos.",
+          "status": "answered",
+          "total_ms": 1699,
+          "inputs": 680,
+          "outputs": 8,
+          "tokens_s": 9.33,
+          "first_action_ms": null,
+          "first_text_ms": 938.776,
+          "calls": 1,
+          "prompt_ms": 934.7,
+          "tools": []
+        }
+      ]
+    }
+  ],
+  "pilot": true,
+  "tools_disabled": true,
+  "model": "2B",
+  "backend": "cpu",
+  "threads": 2,
+  "ctx": 6144,
+  "cache": "f16",
+  "load_ms": 9810,
+  "snapshot": {
+    "gpu_busy": true,
+    "cpu": 29,
+    "ram": 6436786176,
+    "engines": 0,
+    "vram": 2816745472,
+    "disk": 14798319616
+  },
+  "hardware": "Ryzen 5 5500 / RX 7600 / 16 GiB",
+  "profile": "CPU only",
+  "model_blob": "sha256-e8bf47d40c5ba68baf8f3e503ee36710da6e8641cb0a670a508cff5b3f0cfbf7",
+  "script_sha256": "7328bdab7e387d0ce221a41dc3d6b1136646c73b3cb61981803c27c161ff246b",
+  "prime_ms": 15509,
+  "complete": true,
+  "min_free_ram": 4090744832,
+  "commit": "6adb2d8"
+}
