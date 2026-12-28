@@ -1,0 +1,86 @@
+{
+  "fixture_only": true,
+  "model_requested": "4B",
+  "build": "b13721",
+  "actions_disabled": true,
+  "rows": [
+    {
+      "case": "controls",
+      "modes": [
+        "controles"
+      ],
+      "passed": false,
+      "state_unchanged": true,
+      "elapsed_ms": 3862,
+      "history_retained": false,
+      "status": "answered",
+      "answer": "A ferramenta de observação de controles falhou. Por favor, verifique se a janela está aberta e tente novamente.",
+      "calls": [
+        {
+          "event": "tool_end",
+          "elapsed_ms": 3158.6,
+          "tool": "observe_screen",
+          "ok": false,
+          "ms": 0.018
+        }
+      ]
+    },
+    {
+      "case": "visual",
+      "modes": [
+        "visual"
+      ],
+      "passed": true,
+      "state_unchanged": true,
+      "elapsed_ms": 6092,
+      "history_retained": false,
+      "status": "answered",
+      "answer": "Na janela \"Oficina local • demonstração\", a única opção marcada é **\"Exibir grade\"**. As opções \"Mostrar legendas\" e \"Sincronizar relógio\" não estão marcadas.",
+      "calls": [
+        {
+          "event": "tool_end",
+          "elapsed_ms": 4899.003,
+          "tool": "observe_screen",
+          "ok": true,
+          "ms": 4388.02
+        }
+      ]
+    },
+    {
+      "case": "conversation",
+      "modes": [],
+      "passed": true,
+      "state_unchanged": true,
+      "elapsed_ms": 716,
+      "history_retained": true,
+      "status": "answered",
+      "answer": "Os robôs podem ajudar as pessoas realizando tarefas repetitivas e perigosas, liberando tempo para atividades criativas e sociais.",
+      "calls": []
+    },
+    {
+      "case": "no_effect",
+      "modes": [],
+      "passed": false,
+      "state_unchanged": true,
+      "elapsed_ms": 754,
+      "history_retained": true,
+      "status": "answered",
+      "answer": "Para ativar as legendas, preciso verificar se a janela atual suporta esse recurso. Por favor, indique qual janela ou aplicativo você deseja usar.",
+      "calls": []
+    }
+  ],
+  "model": "4B",
+  "backend": "vulkan",
+  "ctx": 4096,
+  "load_ms": 17500,
+  "snapshot": {
+    "gpu_busy": false,
+    "cpu": 14,
+    "ram": 9657782272,
+    "engines": 0,
+    "vram": 2026160128,
+    "disk": 36442771456
+  },
+  "complete": true,
+  "passed": 2
+}

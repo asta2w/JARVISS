@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "microphone_used": false,
+  "lab_idle_seconds": 0.5,
+  "production_idle_seconds": 60,
+  "recognized": "O teste local terminou.",
+  "owned_started": true,
+  "released": true,
+  "release_ms": 601
+}

@@ -1,0 +1,297 @@
+{
+  "kind": "real_local_cpu_embedding",
+  "created_utc": "2026-12-28T23:29:31.049738+00:00",
+  "model_sha256": "970aa74c0a90ef7482477cf803618e776e173c007bf957f635f1015bfcfef0e6",
+  "model_bytes": 274290656,
+  "load_ms": 2379.161,
+  "commit": "8ddc8f59cec0cfbc5f9039e2ca60a6ebc3dfe63b",
+  "threads": 2,
+  "context": 2048,
+  "threshold": 0.65,
+  "dimension": 768,
+  "hardware": "Ryzen 5 5500 / RX 7600 / 16 GB",
+  "lexical": {
+    "recall_at_1": 0.875,
+    "recall_at_5": 0.875,
+    "negative_empty": 2,
+    "p50_ms": 0.0765,
+    "p95_ms": 0.273,
+    "cases": [
+      {
+        "query": "qual felino Aurora adora?",
+        "expected": 0,
+        "returned": [
+          0
+        ],
+        "ms": 0.273,
+        "mode": "lexical"
+      },
+      {
+        "query": "como Breno se desloca ate o emprego?",
+        "expected": 1,
+        "returned": [
+          1
+        ],
+        "ms": 0.095,
+        "mode": "lexical"
+      },
+      {
+        "query": "Clara gosta de explicacoes sucintas?",
+        "expected": 2,
+        "returned": [
+          2
+        ],
+        "ms": 0.082,
+        "mode": "lexical"
+      },
+      {
+        "query": "quando Davi guarda copias dos arquivos?",
+        "expected": 3,
+        "returned": [
+          3
+        ],
+        "ms": 0.078,
+        "mode": "lexical"
+      },
+      {
+        "query": "qual alimento Elisa deve evitar?",
+        "expected": 4,
+        "returned": [
+          4
+        ],
+        "ms": 0.074,
+        "mode": "lexical"
+      },
+      {
+        "query": "que instrumento Fabio toca no fim de semana?",
+        "expected": 5,
+        "returned": [
+          5
+        ],
+        "ms": 0.081,
+        "mode": "lexical"
+      },
+      {
+        "query": "nome da iniciativa ficticia",
+        "expected": 6,
+        "returned": [],
+        "ms": 0.069,
+        "mode": "lexical"
+      },
+      {
+        "query": "qual lugar de leitura fica proximo de Heloisa?",
+        "expected": 7,
+        "returned": [
+          7
+        ],
+        "ms": 0.075,
+        "mode": "lexical"
+      },
+      {
+        "query": "temperatura do oceano em Marte",
+        "expected": null,
+        "returned": [],
+        "ms": 0.069,
+        "mode": "lexical"
+      },
+      {
+        "query": "codigo postal de Saturno",
+        "expected": null,
+        "returned": [],
+        "ms": 0.067,
+        "mode": "lexical"
+      }
+    ]
+  },
+  "hybrid_cold": {
+    "recall_at_1": 1.0,
+    "recall_at_5": 1.0,
+    "negative_empty": 2,
+    "p50_ms": 43.19,
+    "p95_ms": 429.974,
+    "cases": [
+      {
+        "query": "qual felino Aurora adora?",
+        "expected": 0,
+        "returned": [
+          0
+        ],
+        "ms": 429.974,
+        "mode": "hybrid"
+      },
+      {
+        "query": "como Breno se desloca ate o emprego?",
+        "expected": 1,
+        "returned": [
+          1
+        ],
+        "ms": 42.844,
+        "mode": "hybrid"
+      },
+      {
+        "query": "Clara gosta de explicacoes sucintas?",
+        "expected": 2,
+        "returned": [
+          2
+        ],
+        "ms": 43.315,
+        "mode": "hybrid"
+      },
+      {
+        "query": "quando Davi guarda copias dos arquivos?",
+        "expected": 3,
+        "returned": [
+          3
+        ],
+        "ms": 43.106,
+        "mode": "hybrid"
+      },
+      {
+        "query": "qual alimento Elisa deve evitar?",
+        "expected": 4,
+        "returned": [
+          4
+        ],
+        "ms": 40.864,
+        "mode": "hybrid"
+      },
+      {
+        "query": "que instrumento Fabio toca no fim de semana?",
+        "expected": 5,
+        "returned": [
+          5
+        ],
+        "ms": 43.274,
+        "mode": "hybrid"
+      },
+      {
+        "query": "nome da iniciativa ficticia",
+        "expected": 6,
+        "returned": [
+          6
+        ],
+        "ms": 37.3,
+        "mode": "hybrid"
+      },
+      {
+        "query": "qual lugar de leitura fica proximo de Heloisa?",
+        "expected": 7,
+        "returned": [
+          7
+        ],
+        "ms": 55.532,
+        "mode": "hybrid"
+      },
+      {
+        "query": "temperatura do oceano em Marte",
+        "expected": null,
+        "returned": [],
+        "ms": 62.528,
+        "mode": "hybrid"
+      },
+      {
+        "query": "codigo postal de Saturno",
+        "expected": null,
+        "returned": [],
+        "ms": 33.151,
+        "mode": "hybrid"
+      }
+    ]
+  },
+  "hybrid_warm": {
+    "recall_at_1": 1.0,
+    "recall_at_5": 1.0,
+    "negative_empty": 2,
+    "p50_ms": 43.582,
+    "p95_ms": 59.871,
+    "cases": [
+      {
+        "query": "qual felino Aurora adora?",
+        "expected": 0,
+        "returned": [
+          0
+        ],
+        "ms": 59.871,
+        "mode": "hybrid"
+      },
+      {
+        "query": "como Breno se desloca ate o emprego?",
+        "expected": 1,
+        "returned": [
+          1
+        ],
+        "ms": 43.512,
+        "mode": "hybrid"
+      },
+      {
+        "query": "Clara gosta de explicacoes sucintas?",
+        "expected": 2,
+        "returned": [
+          2
+        ],
+        "ms": 43.652,
+        "mode": "hybrid"
+      },
+      {
+        "query": "quando Davi guarda copias dos arquivos?",
+        "expected": 3,
+        "returned": [
+          3
+        ],
+        "ms": 43.758,
+        "mode": "hybrid"
+      },
+      {
+        "query": "qual alimento Elisa deve evitar?",
+        "expected": 4,
+        "returned": [
+          4
+        ],
+        "ms": 41.799,
+        "mode": "hybrid"
+      },
+      {
+        "query": "que instrumento Fabio toca no fim de semana?",
+        "expected": 5,
+        "returned": [
+          5
+        ],
+        "ms": 44.298,
+        "mode": "hybrid"
+      },
+      {
+        "query": "nome da iniciativa ficticia",
+        "expected": 6,
+        "returned": [
+          6
+        ],
+        "ms": 38.549,
+        "mode": "hybrid"
+      },
+      {
+        "query": "qual lugar de leitura fica proximo de Heloisa?",
+        "expected": 7,
+        "returned": [
+          7
+        ],
+        "ms": 54.486,
+        "mode": "hybrid"
+      },
+      {
+        "query": "temperatura do oceano em Marte",
+        "expected": null,
+        "returned": [],
+        "ms": 39.559,
+        "mode": "hybrid"
+      },
+      {
+        "query": "codigo postal de Saturno",
+        "expected": null,
+        "returned": [],
+        "ms": 34.125,
+        "mode": "hybrid"
+      }
+    ]
+  },
+  "valid": true
+}

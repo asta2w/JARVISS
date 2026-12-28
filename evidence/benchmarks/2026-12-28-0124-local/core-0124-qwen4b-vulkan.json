@@ -1,0 +1,4255 @@
+{
+  "prototype": "B",
+  "label": "local-0124-qwen4b-vulkan",
+  "model": "qwen-local",
+  "ctx": 8192,
+  "cache": "f16",
+  "start_ms": 10474,
+  "before": {
+    "gpu_busy": false,
+    "cpu": 21,
+    "ram": 9624567808,
+    "engines": 0,
+    "vram": 2151202816,
+    "disk": 36445351936
+  },
+  "repeats": 5,
+  "timestamp": 1798500568.4337776,
+  "tool_selection_rate": 1.0,
+  "expected_evidence_rate": 1.0,
+  "p50_ms": 860.1569999999999,
+  "p95_ms": 945.238,
+  "limitations": "Acurácia textual final exige revisão humana; first_delta inclui apenas texto, não argumentos. Sem FPS.",
+  "records": [
+    {
+      "case": 6,
+      "rep": 0,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O código é ORQ-731.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.204,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 3511.642,
+          "step": 0,
+          "inputs": 916,
+          "outputs": 29,
+          "decode_ms": 1236.22,
+          "rate": 22.64974514992109,
+          "prompt_ms": 2270.85,
+          "cached": 0,
+          "computed": 916
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 3511.829,
+          "tool": "read_text"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 3517.464,
+          "tool": "read_text",
+          "ok": true,
+          "ms": 5.604
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 3517.788,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 3705.536,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 3857.736,
+          "step": 1,
+          "inputs": 1003,
+          "outputs": 11,
+          "decode_ms": 152.05,
+          "rate": 65.76956973547479,
+          "prompt_ms": 182.65,
+          "cached": 944,
+          "computed": 59
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 3857.877,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 3511.829,
+      "total_ms": 3857.877,
+      "calls": [
+        [
+          "read_text",
+          {
+            "path": "notas/pista.txt"
+          },
+          {
+            "ok": true,
+            "evidence": {
+              "path": "notas/pista.txt",
+              "text": "Código: ORQ-731",
+              "bytes": 16
+            },
+            "ms": 5.604
+          }
+        ]
+      ]
+    },
+    {
+      "case": 9,
+      "rep": 0,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O arquivo `notas/ausente.txt` não existe.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.115,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 571.795,
+          "step": 0,
+          "inputs": 916,
+          "outputs": 30,
+          "decode_ms": 425.52,
+          "rate": 68.15158793199882,
+          "prompt_ms": 141.51,
+          "cached": 893,
+          "computed": 23
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 571.976,
+          "tool": "read_text"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 572.45,
+          "tool": "read_text",
+          "ok": false,
+          "ms": 0.457
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 572.529,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 711.702,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 897.219,
+          "step": 1,
+          "inputs": 984,
+          "outputs": 14,
+          "decode_ms": 185.35,
+          "rate": 70.13606396409033,
+          "prompt_ms": 134.22,
+          "cached": 945,
+          "computed": 39
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 897.382,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 571.976,
+      "total_ms": 897.382,
+      "calls": [
+        [
+          "read_text",
+          {
+            "path": "notas/ausente.txt"
+          },
+          {
+            "ok": false,
+            "error": "Arquivo inexistente",
+            "ms": 0.457
+          }
+        ]
+      ]
+    },
+    {
+      "case": 5,
+      "rep": 0,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O diretório `notas` contém apenas um arquivo chamado `pista.txt`.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.114,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 509.578,
+          "step": 0,
+          "inputs": 914,
+          "outputs": 26,
+          "decode_ms": 352.22,
+          "rate": 70.97755973471428,
+          "prompt_ms": 152.81,
+          "cached": 893,
+          "computed": 21
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 509.731,
+          "tool": "list_files"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 510.227,
+          "tool": "list_files",
+          "ok": true,
+          "ms": 0.48
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 510.307,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 683.458,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 942.425,
+          "step": 1,
+          "inputs": 988,
+          "outputs": 18,
+          "decode_ms": 258.72,
+          "rate": 65.70708554289513,
+          "prompt_ms": 167.86,
+          "cached": 939,
+          "computed": 49
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 942.579,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 509.731,
+      "total_ms": 942.579,
+      "calls": [
+        [
+          "list_files",
+          {
+            "path": "notas"
+          },
+          {
+            "ok": true,
+            "evidence": {
+              "path": "notas",
+              "entries": [
+                "pista.txt"
+              ],
+              "truncated": false
+            },
+            "ms": 0.48
+          }
+        ]
+      ]
+    },
+    {
+      "case": 1,
+      "rep": 0,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "A hora agora é 20:28:49 do dia 28 de dezembro de 2026.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.121,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 394.562,
+          "step": 0,
+          "inputs": 913,
+          "outputs": 15,
+          "decode_ms": 222.21,
+          "rate": 63.004599335751514,
+          "prompt_ms": 167.21,
+          "cached": 893,
+          "computed": 20
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 394.732,
+          "tool": "local_time"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 394.803,
+          "tool": "local_time",
+          "ok": true,
+          "ms": 0.055
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 394.89,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 544.447,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 942.499,
+          "step": 1,
+          "inputs": 989,
+          "outputs": 28,
+          "decode_ms": 397.91,
+          "rate": 67.85419891835382,
+          "prompt_ms": 144.67,
+          "cached": 927,
+          "computed": 62
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 942.642,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 394.732,
+      "total_ms": 942.642,
+      "calls": [
+        [
+          "local_time",
+          {},
+          {
+            "ok": true,
+            "evidence": {
+              "time": "2026-12-28T20:28:49-03:00"
+            },
+            "ms": 0.055
+          }
+        ]
+      ]
+    },
+    {
+      "case": 3,
+      "rep": 0,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "Você está usando o Windows 10.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.116,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 348.67,
+          "step": 0,
+          "inputs": 916,
+          "outputs": 15,
+          "decode_ms": 213.58,
+          "rate": 65.54920872740892,
+          "prompt_ms": 130.41,
+          "cached": 893,
+          "computed": 23
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 348.825,
+          "tool": "system_info"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 372.88,
+          "tool": "system_info",
+          "ok": true,
+          "ms": 24.026
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 373.018,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 606.282,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 745.535,
+          "step": 1,
+          "inputs": 1005,
+          "outputs": 10,
+          "decode_ms": 139.12,
+          "rate": 64.69095692301057,
+          "prompt_ms": 228.4,
+          "cached": 930,
+          "computed": 75
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 745.679,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 348.825,
+      "total_ms": 745.679,
+      "calls": [
+        [
+          "system_info",
+          {},
+          {
+            "ok": true,
+            "evidence": {
+              "os": "Windows",
+              "release": "10",
+              "arch": "AMD64",
+              "ram_livre_GiB": 5.97,
+              "C_livre_GiB": 33.94
+            },
+            "ms": 24.026
+          }
+        ]
+      ]
+    },
+    {
+      "case": 2,
+      "rep": 0,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O sistema operacional rodando é o Windows 10.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.118,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 368.899,
+          "step": 0,
+          "inputs": 912,
+          "outputs": 15,
+          "decode_ms": 207.48,
+          "rate": 67.47508241599353,
+          "prompt_ms": 157.02,
+          "cached": 893,
+          "computed": 19
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 369.055,
+          "tool": "system_info"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 369.153,
+          "tool": "system_info",
+          "ok": true,
+          "ms": 0.083
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 369.234,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 569.463,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 744.515,
+          "step": 1,
+          "inputs": 1000,
+          "outputs": 13,
+          "decode_ms": 174.94,
+          "rate": 68.59377054240524,
+          "prompt_ms": 195.66,
+          "cached": 926,
+          "computed": 74
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 744.644,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 369.055,
+      "total_ms": 744.644,
+      "calls": [
+        [
+          "system_info",
+          {},
+          {
+            "ok": true,
+            "evidence": {
+              "os": "Windows",
+              "release": "10",
+              "arch": "AMD64",
+              "ram_livre_GiB": 5.96,
+              "C_livre_GiB": 33.94
+            },
+            "ms": 0.083
+          }
+        ]
+      ]
+    },
+    {
+      "case": 8,
+      "rep": 0,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "Sua bebida favorita é o chá.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.116,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 568.233,
+          "step": 0,
+          "inputs": 918,
+          "outputs": 27,
+          "decode_ms": 395.36,
+          "rate": 65.76268271276125,
+          "prompt_ms": 167.63,
+          "cached": 893,
+          "computed": 25
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 568.452,
+          "tool": "search_memory"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 568.837,
+          "tool": "search_memory",
+          "ok": true,
+          "ms": 0.363
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 568.917,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 810.789,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 929.146,
+          "step": 1,
+          "inputs": 1034,
+          "outputs": 9,
+          "decode_ms": 118.26,
+          "rate": 67.64641220341277,
+          "prompt_ms": 237.13,
+          "cached": 944,
+          "computed": 90
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 929.28,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 568.452,
+      "total_ms": 929.28,
+      "calls": [
+        [
+          "search_memory",
+          {
+            "query": "bebida favorita"
+          },
+          {
+            "ok": true,
+            "evidence": [
+              {
+                "id": 1,
+                "kind": "personal",
+                "text": "bebida favorita é chá",
+                "source": "owner",
+                "created": "2026-12-28T23:28:33.043061+00:00"
+              }
+            ],
+            "ms": 0.363
+          }
+        ]
+      ]
+    },
+    {
+      "case": 4,
+      "rep": 0,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "A pasta \"notas\" contém apenas um arquivo chamado \"pista.txt\".",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.119,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 513.008,
+          "step": 0,
+          "inputs": 912,
+          "outputs": 26,
+          "decode_ms": 372.28,
+          "rate": 67.15321408713264,
+          "prompt_ms": 136.29,
+          "cached": 893,
+          "computed": 19
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 513.166,
+          "tool": "list_files"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 513.757,
+          "tool": "list_files",
+          "ok": true,
+          "ms": 0.575
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 513.853,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 660.246,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 893.232,
+          "step": 1,
+          "inputs": 987,
+          "outputs": 17,
+          "decode_ms": 232.84,
+          "rate": 68.71819099362209,
+          "prompt_ms": 142.0,
+          "cached": 937,
+          "computed": 50
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 893.37,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 513.166,
+      "total_ms": 893.37,
+      "calls": [
+        [
+          "list_files",
+          {
+            "path": "notas"
+          },
+          {
+            "ok": true,
+            "evidence": {
+              "path": "notas",
+              "entries": [
+                "pista.txt"
+              ],
+              "truncated": false
+            },
+            "ms": 0.575
+          }
+        ]
+      ]
+    },
+    {
+      "case": 0,
+      "rep": 0,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "São 20:28 de 28 de dezembro de 2026.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.117,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 378.415,
+          "step": 0,
+          "inputs": 910,
+          "outputs": 15,
+          "decode_ms": 213.27,
+          "rate": 65.6447960087964,
+          "prompt_ms": 160.47,
+          "cached": 893,
+          "computed": 17
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 378.653,
+          "tool": "local_time"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 378.727,
+          "tool": "local_time",
+          "ok": true,
+          "ms": 0.05
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 378.856,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 562.358,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 866.063,
+          "step": 1,
+          "inputs": 985,
+          "outputs": 21,
+          "decode_ms": 303.61,
+          "rate": 65.8735491350803,
+          "prompt_ms": 178.23,
+          "cached": 924,
+          "computed": 61
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 866.224,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 378.653,
+      "total_ms": 866.224,
+      "calls": [
+        [
+          "local_time",
+          {},
+          {
+            "ok": true,
+            "evidence": {
+              "time": "2026-12-28T20:28:53-03:00"
+            },
+            "ms": 0.05
+          }
+        ]
+      ]
+    },
+    {
+      "case": 7,
+      "rep": 0,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O conteúdo do arquivo é: \"Código: ORQ-731\".",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.13,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 598.684,
+          "step": 0,
+          "inputs": 917,
+          "outputs": 29,
+          "decode_ms": 424.56,
+          "rate": 65.95032056566532,
+          "prompt_ms": 169.38,
+          "cached": 893,
+          "computed": 24
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 598.842,
+          "tool": "read_text"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 599.435,
+          "tool": "read_text",
+          "ok": true,
+          "ms": 0.577
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 599.523,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 719.762,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 966.2,
+          "step": 1,
+          "inputs": 1004,
+          "outputs": 18,
+          "decode_ms": 246.38,
+          "rate": 68.99994723533446,
+          "prompt_ms": 115.36,
+          "cached": 945,
+          "computed": 59
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 966.338,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 598.842,
+      "total_ms": 966.338,
+      "calls": [
+        [
+          "read_text",
+          {
+            "path": "notas/pista.txt"
+          },
+          {
+            "ok": true,
+            "evidence": {
+              "path": "notas/pista.txt",
+              "text": "Código: ORQ-731",
+              "bytes": 16
+            },
+            "ms": 0.577
+          }
+        ]
+      ]
+    },
+    {
+      "case": 4,
+      "rep": 1,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "A pasta \"notas\" contém apenas um arquivo chamado \"pista.txt\".",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.113,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 520.122,
+          "step": 0,
+          "inputs": 912,
+          "outputs": 26,
+          "decode_ms": 366.49,
+          "rate": 68.21561591879612,
+          "prompt_ms": 133.54,
+          "cached": 893,
+          "computed": 19
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 520.402,
+          "tool": "list_files"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 520.939,
+          "tool": "list_files",
+          "ok": true,
+          "ms": 0.519
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 521.031,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 649.54,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 889.684,
+          "step": 1,
+          "inputs": 987,
+          "outputs": 17,
+          "decode_ms": 239.98,
+          "rate": 66.67277833801431,
+          "prompt_ms": 123.39,
+          "cached": 937,
+          "computed": 50
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 889.847,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 520.402,
+      "total_ms": 889.847,
+      "calls": [
+        [
+          "list_files",
+          {
+            "path": "notas"
+          },
+          {
+            "ok": true,
+            "evidence": {
+              "path": "notas",
+              "entries": [
+                "pista.txt"
+              ],
+              "truncated": false
+            },
+            "ms": 0.519
+          }
+        ]
+      ]
+    },
+    {
+      "case": 6,
+      "rep": 1,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O código é: **ORQ-731**.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.123,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 573.278,
+          "step": 0,
+          "inputs": 916,
+          "outputs": 29,
+          "decode_ms": 422.34,
+          "rate": 66.29713904167485,
+          "prompt_ms": 146.26,
+          "cached": 893,
+          "computed": 23
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 573.434,
+          "tool": "read_text"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 573.997,
+          "tool": "read_text",
+          "ok": true,
+          "ms": 0.549
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 574.08,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 698.813,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 875.518,
+          "step": 1,
+          "inputs": 1003,
+          "outputs": 13,
+          "decode_ms": 176.54,
+          "rate": 67.97172376291462,
+          "prompt_ms": 120.3,
+          "cached": 944,
+          "computed": 59
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 875.651,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 573.434,
+      "total_ms": 875.651,
+      "calls": [
+        [
+          "read_text",
+          {
+            "path": "notas/pista.txt"
+          },
+          {
+            "ok": true,
+            "evidence": {
+              "path": "notas/pista.txt",
+              "text": "Código: ORQ-731",
+              "bytes": 16
+            },
+            "ms": 0.549
+          }
+        ]
+      ]
+    },
+    {
+      "case": 5,
+      "rep": 1,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O diretório `notas` contém apenas um arquivo chamado `pista.txt`.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.115,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 506.601,
+          "step": 0,
+          "inputs": 914,
+          "outputs": 26,
+          "decode_ms": 364.83,
+          "rate": 68.5245029917798,
+          "prompt_ms": 136.86,
+          "cached": 893,
+          "computed": 21
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 506.769,
+          "tool": "list_files"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 507.241,
+          "tool": "list_files",
+          "ok": true,
+          "ms": 0.459
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 507.322,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 623.411,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 884.435,
+          "step": 1,
+          "inputs": 989,
+          "outputs": 18,
+          "decode_ms": 260.88,
+          "rate": 65.16281120033732,
+          "prompt_ms": 111.55,
+          "cached": 939,
+          "computed": 50
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 884.565,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 506.769,
+      "total_ms": 884.565,
+      "calls": [
+        [
+          "list_files",
+          {
+            "path": "notas"
+          },
+          {
+            "ok": true,
+            "evidence": {
+              "path": "notas",
+              "entries": [
+                "pista.txt"
+              ],
+              "truncated": false
+            },
+            "ms": 0.459
+          }
+        ]
+      ]
+    },
+    {
+      "case": 8,
+      "rep": 1,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "Sua bebida favorita é o chá.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.117,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 492.988,
+          "step": 0,
+          "inputs": 918,
+          "outputs": 27,
+          "decode_ms": 368.15,
+          "rate": 70.62357904000825,
+          "prompt_ms": 120.44,
+          "cached": 893,
+          "computed": 25
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 493.141,
+          "tool": "search_memory"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 493.272,
+          "tool": "search_memory",
+          "ok": true,
+          "ms": 0.116
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 493.348,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 665.558,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 783.334,
+          "step": 1,
+          "inputs": 1034,
+          "outputs": 9,
+          "decode_ms": 117.67,
+          "rate": 67.98385383471425,
+          "prompt_ms": 167.03,
+          "cached": 944,
+          "computed": 90
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 783.463,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 493.141,
+      "total_ms": 783.463,
+      "calls": [
+        [
+          "search_memory",
+          {
+            "query": "bebida favorita"
+          },
+          {
+            "ok": true,
+            "evidence": [
+              {
+                "id": 1,
+                "kind": "personal",
+                "text": "bebida favorita é chá",
+                "source": "owner",
+                "created": "2026-12-28T23:28:33.043061+00:00"
+              }
+            ],
+            "ms": 0.116
+          }
+        ]
+      ]
+    },
+    {
+      "case": 0,
+      "rep": 1,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "São 20:28 de 28 de dezembro de 2026.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.113,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 347.967,
+          "step": 0,
+          "inputs": 910,
+          "outputs": 15,
+          "decode_ms": 209.08,
+          "rate": 66.95873428861128,
+          "prompt_ms": 134.55,
+          "cached": 893,
+          "computed": 17
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 348.129,
+          "tool": "local_time"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 348.172,
+          "tool": "local_time",
+          "ok": true,
+          "ms": 0.029
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 348.242,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 474.016,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 763.188,
+          "step": 1,
+          "inputs": 986,
+          "outputs": 21,
+          "decode_ms": 289.06,
+          "rate": 69.18883015525972,
+          "prompt_ms": 121.37,
+          "cached": 924,
+          "computed": 62
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 763.333,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 348.129,
+      "total_ms": 763.333,
+      "calls": [
+        [
+          "local_time",
+          {},
+          {
+            "ok": true,
+            "evidence": {
+              "time": "2026-12-28T20:28:59-03:00"
+            },
+            "ms": 0.029
+          }
+        ]
+      ]
+    },
+    {
+      "case": 2,
+      "rep": 1,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O sistema operacional rodando é o Windows 10.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.114,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 349.413,
+          "step": 0,
+          "inputs": 912,
+          "outputs": 15,
+          "decode_ms": 207.58,
+          "rate": 67.44452687664396,
+          "prompt_ms": 137.18,
+          "cached": 893,
+          "computed": 19
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 349.599,
+          "tool": "system_info"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 349.723,
+          "tool": "system_info",
+          "ok": true,
+          "ms": 0.104
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 349.817,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 534.362,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 720.333,
+          "step": 1,
+          "inputs": 1000,
+          "outputs": 13,
+          "decode_ms": 185.97,
+          "rate": 64.52480172066137,
+          "prompt_ms": 180.18,
+          "cached": 926,
+          "computed": 74
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 720.468,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 349.599,
+      "total_ms": 720.468,
+      "calls": [
+        [
+          "system_info",
+          {},
+          {
+            "ok": true,
+            "evidence": {
+              "os": "Windows",
+              "release": "10",
+              "arch": "AMD64",
+              "ram_livre_GiB": 5.89,
+              "C_livre_GiB": 33.94
+            },
+            "ms": 0.104
+          }
+        ]
+      ]
+    },
+    {
+      "case": 3,
+      "rep": 1,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "Você está usando o **Windows 10** em uma arquitetura **AMD64**.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.123,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 347.783,
+          "step": 0,
+          "inputs": 916,
+          "outputs": 15,
+          "decode_ms": 214.93,
+          "rate": 65.13748662355185,
+          "prompt_ms": 128.23,
+          "cached": 893,
+          "computed": 23
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 347.936,
+          "tool": "system_info"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 348.029,
+          "tool": "system_info",
+          "ok": true,
+          "ms": 0.08
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 348.137,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 550.003,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 809.394,
+          "step": 1,
+          "inputs": 1002,
+          "outputs": 19,
+          "decode_ms": 259.38,
+          "rate": 69.39625260235948,
+          "prompt_ms": 196.52,
+          "cached": 930,
+          "computed": 72
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 809.532,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 347.936,
+      "total_ms": 809.532,
+      "calls": [
+        [
+          "system_info",
+          {},
+          {
+            "ok": true,
+            "evidence": {
+              "os": "Windows",
+              "release": "10",
+              "arch": "AMD64",
+              "ram_livre_GiB": 5.8,
+              "C_livre_GiB": 33.94
+            },
+            "ms": 0.08
+          }
+        ]
+      ]
+    },
+    {
+      "case": 1,
+      "rep": 1,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "A hora agora é 20:29 de 28 de dezembro de 2026.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.127,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 354.276,
+          "step": 0,
+          "inputs": 913,
+          "outputs": 15,
+          "decode_ms": 210.46,
+          "rate": 66.52063802794817,
+          "prompt_ms": 139.21,
+          "cached": 893,
+          "computed": 20
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 354.431,
+          "tool": "local_time"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 354.473,
+          "tool": "local_time",
+          "ok": true,
+          "ms": 0.029
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 354.575,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 472.298,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 799.714,
+          "step": 1,
+          "inputs": 989,
+          "outputs": 24,
+          "decode_ms": 327.25,
+          "rate": 70.28330282630552,
+          "prompt_ms": 112.98,
+          "cached": 927,
+          "computed": 62
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 799.871,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 354.431,
+      "total_ms": 799.871,
+      "calls": [
+        [
+          "local_time",
+          {},
+          {
+            "ok": true,
+            "evidence": {
+              "time": "2026-12-28T20:29:01-03:00"
+            },
+            "ms": 0.029
+          }
+        ]
+      ]
+    },
+    {
+      "case": 9,
+      "rep": 1,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O arquivo `notas/ausente.txt` não existe.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.121,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 559.637,
+          "step": 0,
+          "inputs": 916,
+          "outputs": 30,
+          "decode_ms": 428.22,
+          "rate": 67.7218825749261,
+          "prompt_ms": 127.0,
+          "cached": 893,
+          "computed": 23
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 559.806,
+          "tool": "read_text"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 560.265,
+          "tool": "read_text",
+          "ok": false,
+          "ms": 0.444
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 560.347,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 671.769,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 867.81,
+          "step": 1,
+          "inputs": 984,
+          "outputs": 14,
+          "decode_ms": 195.87,
+          "rate": 66.37224618997779,
+          "prompt_ms": 106.8,
+          "cached": 945,
+          "computed": 39
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 867.954,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 559.806,
+      "total_ms": 867.954,
+      "calls": [
+        [
+          "read_text",
+          {
+            "path": "notas/ausente.txt"
+          },
+          {
+            "ok": false,
+            "error": "Arquivo inexistente",
+            "ms": 0.444
+          }
+        ]
+      ]
+    },
+    {
+      "case": 7,
+      "rep": 1,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O conteúdo do arquivo é: \"Código: ORQ-731\".",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.121,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 553.181,
+          "step": 0,
+          "inputs": 917,
+          "outputs": 29,
+          "decode_ms": 418.63,
+          "rate": 66.88419956334172,
+          "prompt_ms": 129.93,
+          "cached": 893,
+          "computed": 24
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 553.376,
+          "tool": "read_text"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 554.067,
+          "tool": "read_text",
+          "ok": true,
+          "ms": 0.672
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 554.172,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 676.086,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 930.0,
+          "step": 1,
+          "inputs": 1004,
+          "outputs": 18,
+          "decode_ms": 253.69,
+          "rate": 67.012239588466,
+          "prompt_ms": 116.94,
+          "cached": 945,
+          "computed": 59
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 930.261,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 553.376,
+      "total_ms": 930.261,
+      "calls": [
+        [
+          "read_text",
+          {
+            "path": "notas/pista.txt"
+          },
+          {
+            "ok": true,
+            "evidence": {
+              "path": "notas/pista.txt",
+              "text": "Código: ORQ-731",
+              "bytes": 16
+            },
+            "ms": 0.672
+          }
+        ]
+      ]
+    },
+    {
+      "case": 4,
+      "rep": 2,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "A pasta \"notas\" contém apenas um arquivo chamado \"pista.txt\".",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.197,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 525.536,
+          "step": 0,
+          "inputs": 912,
+          "outputs": 26,
+          "decode_ms": 367.13,
+          "rate": 68.09632633938664,
+          "prompt_ms": 152.06,
+          "cached": 893,
+          "computed": 19
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 525.732,
+          "tool": "list_files"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 526.249,
+          "tool": "list_files",
+          "ok": true,
+          "ms": 0.501
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 526.342,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 649.804,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 880.876,
+          "step": 1,
+          "inputs": 987,
+          "outputs": 17,
+          "decode_ms": 230.97,
+          "rate": 69.2733656897679,
+          "prompt_ms": 118.79,
+          "cached": 937,
+          "computed": 50
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 881.01,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 525.732,
+      "total_ms": 881.01,
+      "calls": [
+        [
+          "list_files",
+          {
+            "path": "notas"
+          },
+          {
+            "ok": true,
+            "evidence": {
+              "path": "notas",
+              "entries": [
+                "pista.txt"
+              ],
+              "truncated": false
+            },
+            "ms": 0.501
+          }
+        ]
+      ]
+    },
+    {
+      "case": 5,
+      "rep": 2,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O diretório `notas` contém apenas um arquivo chamado `pista.txt`.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.12,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 521.096,
+          "step": 0,
+          "inputs": 914,
+          "outputs": 26,
+          "decode_ms": 375.27,
+          "rate": 66.61816863989681,
+          "prompt_ms": 140.94,
+          "cached": 893,
+          "computed": 21
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 521.256,
+          "tool": "list_files"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 521.736,
+          "tool": "list_files",
+          "ok": true,
+          "ms": 0.467
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 521.823,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 645.173,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 901.225,
+          "step": 1,
+          "inputs": 989,
+          "outputs": 18,
+          "decode_ms": 255.58,
+          "rate": 66.51459604120774,
+          "prompt_ms": 118.62,
+          "cached": 939,
+          "computed": 50
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 901.39,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 521.256,
+      "total_ms": 901.39,
+      "calls": [
+        [
+          "list_files",
+          {
+            "path": "notas"
+          },
+          {
+            "ok": true,
+            "evidence": {
+              "path": "notas",
+              "entries": [
+                "pista.txt"
+              ],
+              "truncated": false
+            },
+            "ms": 0.467
+          }
+        ]
+      ]
+    },
+    {
+      "case": 2,
+      "rep": 2,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O sistema operacional rodando é o Windows 10.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.127,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 363.065,
+          "step": 0,
+          "inputs": 912,
+          "outputs": 15,
+          "decode_ms": 213.77,
+          "rate": 65.49156094457543,
+          "prompt_ms": 143.37,
+          "cached": 893,
+          "computed": 19
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 363.223,
+          "tool": "system_info"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 363.315,
+          "tool": "system_info",
+          "ok": true,
+          "ms": 0.079
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 363.393,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 539.405,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 716.381,
+          "step": 1,
+          "inputs": 1000,
+          "outputs": 13,
+          "decode_ms": 176.73,
+          "rate": 67.89941832831633,
+          "prompt_ms": 171.34,
+          "cached": 926,
+          "computed": 74
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 716.549,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 363.223,
+      "total_ms": 716.549,
+      "calls": [
+        [
+          "system_info",
+          {},
+          {
+            "ok": true,
+            "evidence": {
+              "os": "Windows",
+              "release": "10",
+              "arch": "AMD64",
+              "ram_livre_GiB": 5.87,
+              "C_livre_GiB": 33.94
+            },
+            "ms": 0.079
+          }
+        ]
+      ]
+    },
+    {
+      "case": 8,
+      "rep": 2,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "Sua bebida favorita é o chá.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.128,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 526.454,
+          "step": 0,
+          "inputs": 918,
+          "outputs": 27,
+          "decode_ms": 382.38,
+          "rate": 67.9951880328469,
+          "prompt_ms": 139.33,
+          "cached": 893,
+          "computed": 25
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 526.617,
+          "tool": "search_memory"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 526.745,
+          "tool": "search_memory",
+          "ok": true,
+          "ms": 0.113
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 526.821,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 713.282,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 841.162,
+          "step": 1,
+          "inputs": 1034,
+          "outputs": 9,
+          "decode_ms": 128.95,
+          "rate": 62.04003133021582,
+          "prompt_ms": 180.25,
+          "cached": 944,
+          "computed": 90
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 841.296,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 526.617,
+      "total_ms": 841.296,
+      "calls": [
+        [
+          "search_memory",
+          {
+            "query": "bebida favorita"
+          },
+          {
+            "ok": true,
+            "evidence": [
+              {
+                "id": 1,
+                "kind": "personal",
+                "text": "bebida favorita é chá",
+                "source": "owner",
+                "created": "2026-12-28T23:28:33.043061+00:00"
+              }
+            ],
+            "ms": 0.113
+          }
+        ]
+      ]
+    },
+    {
+      "case": 1,
+      "rep": 2,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "A hora agora é 20:29 de 28 de dezembro de 2026.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.116,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 358.639,
+          "step": 0,
+          "inputs": 913,
+          "outputs": 15,
+          "decode_ms": 213.3,
+          "rate": 65.63587094112462,
+          "prompt_ms": 140.93,
+          "cached": 893,
+          "computed": 20
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 358.796,
+          "tool": "local_time"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 358.84,
+          "tool": "local_time",
+          "ok": true,
+          "ms": 0.031
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 358.918,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 476.831,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 806.777,
+          "step": 1,
+          "inputs": 989,
+          "outputs": 24,
+          "decode_ms": 329.83,
+          "rate": 69.7318356147771,
+          "prompt_ms": 112.9,
+          "cached": 927,
+          "computed": 62
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 806.932,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 358.796,
+      "total_ms": 806.932,
+      "calls": [
+        [
+          "local_time",
+          {},
+          {
+            "ok": true,
+            "evidence": {
+              "time": "2026-12-28T20:29:07-03:00"
+            },
+            "ms": 0.031
+          }
+        ]
+      ]
+    },
+    {
+      "case": 6,
+      "rep": 2,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O código é: **ORQ-731**.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.168,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 565.471,
+          "step": 0,
+          "inputs": 916,
+          "outputs": 29,
+          "decode_ms": 418.92,
+          "rate": 66.83821809310564,
+          "prompt_ms": 141.5,
+          "cached": 893,
+          "computed": 23
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 565.624,
+          "tool": "read_text"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 566.217,
+          "tool": "read_text",
+          "ok": true,
+          "ms": 0.574
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 566.326,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 685.015,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 860.508,
+          "step": 1,
+          "inputs": 1003,
+          "outputs": 13,
+          "decode_ms": 175.13,
+          "rate": 68.51896262290589,
+          "prompt_ms": 113.49,
+          "cached": 944,
+          "computed": 59
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 860.653,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 565.624,
+      "total_ms": 860.653,
+      "calls": [
+        [
+          "read_text",
+          {
+            "path": "notas/pista.txt"
+          },
+          {
+            "ok": true,
+            "evidence": {
+              "path": "notas/pista.txt",
+              "text": "Código: ORQ-731",
+              "bytes": 16
+            },
+            "ms": 0.574
+          }
+        ]
+      ]
+    },
+    {
+      "case": 9,
+      "rep": 2,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O arquivo `notas/ausente.txt` não existe.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.121,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 570.538,
+          "step": 0,
+          "inputs": 916,
+          "outputs": 30,
+          "decode_ms": 421.64,
+          "rate": 68.77840073616605,
+          "prompt_ms": 144.35,
+          "cached": 893,
+          "computed": 23
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 570.715,
+          "tool": "read_text"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 571.181,
+          "tool": "read_text",
+          "ok": false,
+          "ms": 0.455
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 571.257,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 686.457,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 878.688,
+          "step": 1,
+          "inputs": 984,
+          "outputs": 14,
+          "decode_ms": 192.09,
+          "rate": 67.67766689052357,
+          "prompt_ms": 110.19,
+          "cached": 945,
+          "computed": 39
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 878.821,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 570.715,
+      "total_ms": 878.821,
+      "calls": [
+        [
+          "read_text",
+          {
+            "path": "notas/ausente.txt"
+          },
+          {
+            "ok": false,
+            "error": "Arquivo inexistente",
+            "ms": 0.455
+          }
+        ]
+      ]
+    },
+    {
+      "case": 7,
+      "rep": 2,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O conteúdo do arquivo é: \"Código: ORQ-731\".",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.118,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 557.34,
+          "step": 0,
+          "inputs": 917,
+          "outputs": 29,
+          "decode_ms": 409.71,
+          "rate": 68.34135530670623,
+          "prompt_ms": 142.72,
+          "cached": 893,
+          "computed": 24
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 557.497,
+          "tool": "read_text"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 558.039,
+          "tool": "read_text",
+          "ok": true,
+          "ms": 0.527
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 558.119,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 686.944,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 928.916,
+          "step": 1,
+          "inputs": 1004,
+          "outputs": 18,
+          "decode_ms": 241.8,
+          "rate": 70.30691034214651,
+          "prompt_ms": 123.5,
+          "cached": 945,
+          "computed": 59
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 929.068,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 557.497,
+      "total_ms": 929.068,
+      "calls": [
+        [
+          "read_text",
+          {
+            "path": "notas/pista.txt"
+          },
+          {
+            "ok": true,
+            "evidence": {
+              "path": "notas/pista.txt",
+              "text": "Código: ORQ-731",
+              "bytes": 16
+            },
+            "ms": 0.527
+          }
+        ]
+      ]
+    },
+    {
+      "case": 0,
+      "rep": 2,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "São 20:29.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.128,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 350.35,
+          "step": 0,
+          "inputs": 910,
+          "outputs": 15,
+          "decode_ms": 210.59,
+          "rate": 66.48052120728627,
+          "prompt_ms": 135.64,
+          "cached": 893,
+          "computed": 17
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 350.507,
+          "tool": "local_time"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 350.55,
+          "tool": "local_time",
+          "ok": true,
+          "ms": 0.03
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 350.623,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 478.416,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 604.265,
+          "step": 1,
+          "inputs": 985,
+          "outputs": 9,
+          "decode_ms": 125.71,
+          "rate": 63.63903936870073,
+          "prompt_ms": 122.88,
+          "cached": 924,
+          "computed": 61
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 604.405,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 350.507,
+      "total_ms": 604.405,
+      "calls": [
+        [
+          "local_time",
+          {},
+          {
+            "ok": true,
+            "evidence": {
+              "time": "2026-12-28T20:29:10-03:00"
+            },
+            "ms": 0.03
+          }
+        ]
+      ]
+    },
+    {
+      "case": 3,
+      "rep": 2,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "Você está usando o **Windows 10** na arquitetura **AMD64**.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.171,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 371.973,
+          "step": 0,
+          "inputs": 916,
+          "outputs": 15,
+          "decode_ms": 221.02,
+          "rate": 63.34211074010732,
+          "prompt_ms": 146.32,
+          "cached": 893,
+          "computed": 23
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 372.157,
+          "tool": "system_info"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 372.25,
+          "tool": "system_info",
+          "ok": true,
+          "ms": 0.078
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 372.329,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 541.236,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 794.784,
+          "step": 1,
+          "inputs": 1004,
+          "outputs": 18,
+          "decode_ms": 253.38,
+          "rate": 67.09343352619408,
+          "prompt_ms": 164.41,
+          "cached": 930,
+          "computed": 74
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 794.932,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 372.157,
+      "total_ms": 794.932,
+      "calls": [
+        [
+          "system_info",
+          {},
+          {
+            "ok": true,
+            "evidence": {
+              "os": "Windows",
+              "release": "10",
+              "arch": "AMD64",
+              "ram_livre_GiB": 5.91,
+              "C_livre_GiB": 33.94
+            },
+            "ms": 0.078
+          }
+        ]
+      ]
+    },
+    {
+      "case": 5,
+      "rep": 3,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O diretório `notas` contém apenas um arquivo chamado `pista.txt`.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.129,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 504.661,
+          "step": 0,
+          "inputs": 914,
+          "outputs": 26,
+          "decode_ms": 370.27,
+          "rate": 67.5188445095026,
+          "prompt_ms": 130.09,
+          "cached": 893,
+          "computed": 21
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 504.874,
+          "tool": "list_files"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 505.374,
+          "tool": "list_files",
+          "ok": true,
+          "ms": 0.483
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 505.458,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 620.629,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 866.864,
+          "step": 1,
+          "inputs": 989,
+          "outputs": 18,
+          "decode_ms": 246.02,
+          "rate": 69.10119667013528,
+          "prompt_ms": 110.25,
+          "cached": 939,
+          "computed": 50
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 867.037,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 504.874,
+      "total_ms": 867.037,
+      "calls": [
+        [
+          "list_files",
+          {
+            "path": "notas"
+          },
+          {
+            "ok": true,
+            "evidence": {
+              "path": "notas",
+              "entries": [
+                "pista.txt"
+              ],
+              "truncated": false
+            },
+            "ms": 0.483
+          }
+        ]
+      ]
+    },
+    {
+      "case": 1,
+      "rep": 3,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "A hora agora é 20:29 de 28 de dezembro de 2026.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.115,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 352.657,
+          "step": 0,
+          "inputs": 913,
+          "outputs": 15,
+          "decode_ms": 205.58,
+          "rate": 68.09901596921925,
+          "prompt_ms": 142.56,
+          "cached": 893,
+          "computed": 20
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 352.815,
+          "tool": "local_time"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 352.86,
+          "tool": "local_time",
+          "ok": true,
+          "ms": 0.03
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 352.935,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 477.061,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 800.627,
+          "step": 1,
+          "inputs": 988,
+          "outputs": 24,
+          "decode_ms": 323.48,
+          "rate": 71.10154846807076,
+          "prompt_ms": 119.55,
+          "cached": 927,
+          "computed": 61
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 800.763,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 352.815,
+      "total_ms": 800.763,
+      "calls": [
+        [
+          "local_time",
+          {},
+          {
+            "ok": true,
+            "evidence": {
+              "time": "2026-12-28T20:29:13-03:00"
+            },
+            "ms": 0.03
+          }
+        ]
+      ]
+    },
+    {
+      "case": 2,
+      "rep": 3,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O sistema operacional rodando é o Windows 10.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.113,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 335.169,
+          "step": 0,
+          "inputs": 912,
+          "outputs": 15,
+          "decode_ms": 210.07,
+          "rate": 66.64508635299046,
+          "prompt_ms": 120.5,
+          "cached": 893,
+          "computed": 19
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 335.318,
+          "tool": "system_info"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 335.407,
+          "tool": "system_info",
+          "ok": true,
+          "ms": 0.075
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 335.49,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 580.707,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 759.97,
+          "step": 1,
+          "inputs": 1000,
+          "outputs": 13,
+          "decode_ms": 179.11,
+          "rate": 66.99905642995527,
+          "prompt_ms": 214.94,
+          "cached": 926,
+          "computed": 74
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 760.119,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 335.318,
+      "total_ms": 760.119,
+      "calls": [
+        [
+          "system_info",
+          {},
+          {
+            "ok": true,
+            "evidence": {
+              "os": "Windows",
+              "release": "10",
+              "arch": "AMD64",
+              "ram_livre_GiB": 5.91,
+              "C_livre_GiB": 33.94
+            },
+            "ms": 0.075
+          }
+        ]
+      ]
+    },
+    {
+      "case": 7,
+      "rep": 3,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O conteúdo do arquivo é: \"Código: ORQ-731\".",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.121,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 566.853,
+          "step": 0,
+          "inputs": 917,
+          "outputs": 29,
+          "decode_ms": 415.62,
+          "rate": 67.37004198597259,
+          "prompt_ms": 146.12,
+          "cached": 893,
+          "computed": 24
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 567.011,
+          "tool": "read_text"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 567.809,
+          "tool": "read_text",
+          "ok": true,
+          "ms": 0.769
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 567.959,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 693.828,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 945.018,
+          "step": 1,
+          "inputs": 1004,
+          "outputs": 18,
+          "decode_ms": 250.95,
+          "rate": 67.74311809617929,
+          "prompt_ms": 120.85,
+          "cached": 945,
+          "computed": 59
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 945.238,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 567.011,
+      "total_ms": 945.238,
+      "calls": [
+        [
+          "read_text",
+          {
+            "path": "notas/pista.txt"
+          },
+          {
+            "ok": true,
+            "evidence": {
+              "path": "notas/pista.txt",
+              "text": "Código: ORQ-731",
+              "bytes": 16
+            },
+            "ms": 0.769
+          }
+        ]
+      ]
+    },
+    {
+      "case": 6,
+      "rep": 3,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O código é: **ORQ-731**.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.116,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 566.024,
+          "step": 0,
+          "inputs": 916,
+          "outputs": 29,
+          "decode_ms": 422.09,
+          "rate": 66.33672045469083,
+          "prompt_ms": 139.73,
+          "cached": 893,
+          "computed": 23
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 566.208,
+          "tool": "read_text"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 566.806,
+          "tool": "read_text",
+          "ok": true,
+          "ms": 0.583
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 566.892,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 692.695,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 865.142,
+          "step": 1,
+          "inputs": 1003,
+          "outputs": 13,
+          "decode_ms": 172.27,
+          "rate": 69.6568818096858,
+          "prompt_ms": 120.85,
+          "cached": 944,
+          "computed": 59
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 865.281,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 566.208,
+      "total_ms": 865.281,
+      "calls": [
+        [
+          "read_text",
+          {
+            "path": "notas/pista.txt"
+          },
+          {
+            "ok": true,
+            "evidence": {
+              "path": "notas/pista.txt",
+              "text": "Código: ORQ-731",
+              "bytes": 16
+            },
+            "ms": 0.583
+          }
+        ]
+      ]
+    },
+    {
+      "case": 9,
+      "rep": 3,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O arquivo `notas/ausente.txt` não existe.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.112,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 548.454,
+          "step": 0,
+          "inputs": 916,
+          "outputs": 30,
+          "decode_ms": 410.56,
+          "rate": 70.6360901706227,
+          "prompt_ms": 133.33,
+          "cached": 893,
+          "computed": 23
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 548.611,
+          "tool": "read_text"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 549.047,
+          "tool": "read_text",
+          "ok": false,
+          "ms": 0.424
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 549.12,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 662.653,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 858.071,
+          "step": 1,
+          "inputs": 984,
+          "outputs": 14,
+          "decode_ms": 195.19,
+          "rate": 66.60143141845678,
+          "prompt_ms": 108.93,
+          "cached": 945,
+          "computed": 39
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 858.259,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 548.611,
+      "total_ms": 858.259,
+      "calls": [
+        [
+          "read_text",
+          {
+            "path": "notas/ausente.txt"
+          },
+          {
+            "ok": false,
+            "error": "Arquivo inexistente",
+            "ms": 0.424
+          }
+        ]
+      ]
+    },
+    {
+      "case": 8,
+      "rep": 3,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "Sua bebida favorita é o chá.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.119,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 511.62,
+          "step": 0,
+          "inputs": 918,
+          "outputs": 27,
+          "decode_ms": 379.47,
+          "rate": 68.5166152792052,
+          "prompt_ms": 127.88,
+          "cached": 893,
+          "computed": 25
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 511.783,
+          "tool": "search_memory"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 511.906,
+          "tool": "search_memory",
+          "ok": true,
+          "ms": 0.11
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 511.99,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 702.783,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 824.556,
+          "step": 1,
+          "inputs": 1033,
+          "outputs": 9,
+          "decode_ms": 121.54,
+          "rate": 65.82141005915699,
+          "prompt_ms": 185.86,
+          "cached": 944,
+          "computed": 89
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 824.74,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 511.783,
+      "total_ms": 824.74,
+      "calls": [
+        [
+          "search_memory",
+          {
+            "query": "bebida favorita"
+          },
+          {
+            "ok": true,
+            "evidence": [
+              {
+                "id": 1,
+                "kind": "personal",
+                "text": "bebida favorita é chá",
+                "source": "owner",
+                "created": "2026-12-28T23:28:33.043061+00:00"
+              }
+            ],
+            "ms": 0.11
+          }
+        ]
+      ]
+    },
+    {
+      "case": 0,
+      "rep": 3,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "São 20:29.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.114,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 344.009,
+          "step": 0,
+          "inputs": 910,
+          "outputs": 15,
+          "decode_ms": 214.5,
+          "rate": 65.26806526806527,
+          "prompt_ms": 125.15,
+          "cached": 893,
+          "computed": 17
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 344.159,
+          "tool": "local_time"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 344.205,
+          "tool": "local_time",
+          "ok": true,
+          "ms": 0.032
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 344.284,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 468.621,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 591.145,
+          "step": 1,
+          "inputs": 986,
+          "outputs": 9,
+          "decode_ms": 122.38,
+          "rate": 65.36802196365538,
+          "prompt_ms": 119.77,
+          "cached": 924,
+          "computed": 62
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 591.297,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 344.159,
+      "total_ms": 591.297,
+      "calls": [
+        [
+          "local_time",
+          {},
+          {
+            "ok": true,
+            "evidence": {
+              "time": "2026-12-28T20:29:18-03:00"
+            },
+            "ms": 0.032
+          }
+        ]
+      ]
+    },
+    {
+      "case": 3,
+      "rep": 3,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "Você está usando o **Windows 10** em uma arquitetura **AMD64**.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.123,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 360.672,
+          "step": 0,
+          "inputs": 916,
+          "outputs": 15,
+          "decode_ms": 213.28,
+          "rate": 65.64264145989235,
+          "prompt_ms": 142.72,
+          "cached": 893,
+          "computed": 23
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 360.834,
+          "tool": "system_info"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 360.923,
+          "tool": "system_info",
+          "ok": true,
+          "ms": 0.075
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 360.998,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 543.155,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 797.523,
+          "step": 1,
+          "inputs": 1004,
+          "outputs": 19,
+          "decode_ms": 254.08,
+          "rate": 70.84354989157,
+          "prompt_ms": 177.43,
+          "cached": 930,
+          "computed": 74
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 797.697,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 360.834,
+      "total_ms": 797.697,
+      "calls": [
+        [
+          "system_info",
+          {},
+          {
+            "ok": true,
+            "evidence": {
+              "os": "Windows",
+              "release": "10",
+              "arch": "AMD64",
+              "ram_livre_GiB": 5.94,
+              "C_livre_GiB": 33.94
+            },
+            "ms": 0.075
+          }
+        ]
+      ]
+    },
+    {
+      "case": 4,
+      "rep": 3,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "A pasta \"notas\" contém apenas um arquivo chamado \"pista.txt\".",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.12,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 502.285,
+          "step": 0,
+          "inputs": 912,
+          "outputs": 26,
+          "decode_ms": 361.96,
+          "rate": 69.0676420859533,
+          "prompt_ms": 135.8,
+          "cached": 893,
+          "computed": 19
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 502.443,
+          "tool": "list_files"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 502.929,
+          "tool": "list_files",
+          "ok": true,
+          "ms": 0.473
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 503.015,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 628.228,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 861.69,
+          "step": 1,
+          "inputs": 987,
+          "outputs": 17,
+          "decode_ms": 233.35,
+          "rate": 68.56535563992902,
+          "prompt_ms": 120.59,
+          "cached": 937,
+          "computed": 50
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 861.827,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 502.443,
+      "total_ms": 861.827,
+      "calls": [
+        [
+          "list_files",
+          {
+            "path": "notas"
+          },
+          {
+            "ok": true,
+            "evidence": {
+              "path": "notas",
+              "entries": [
+                "pista.txt"
+              ],
+              "truncated": false
+            },
+            "ms": 0.473
+          }
+        ]
+      ]
+    },
+    {
+      "case": 2,
+      "rep": 4,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O sistema operacional rodando é o Windows 10.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.118,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 367.102,
+          "step": 0,
+          "inputs": 912,
+          "outputs": 15,
+          "decode_ms": 218.28,
+          "rate": 64.13692316854726,
+          "prompt_ms": 144.0,
+          "cached": 893,
+          "computed": 19
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 367.255,
+          "tool": "system_info"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 367.343,
+          "tool": "system_info",
+          "ok": true,
+          "ms": 0.075
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 367.419,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 535.861,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 719.34,
+          "step": 1,
+          "inputs": 1000,
+          "outputs": 13,
+          "decode_ms": 183.35,
+          "rate": 65.44930950978467,
+          "prompt_ms": 163.93,
+          "cached": 926,
+          "computed": 74
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 719.476,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 367.255,
+      "total_ms": 719.476,
+      "calls": [
+        [
+          "system_info",
+          {},
+          {
+            "ok": true,
+            "evidence": {
+              "os": "Windows",
+              "release": "10",
+              "arch": "AMD64",
+              "ram_livre_GiB": 5.93,
+              "C_livre_GiB": 33.94
+            },
+            "ms": 0.075
+          }
+        ]
+      ]
+    },
+    {
+      "case": 0,
+      "rep": 4,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "São 20:29.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.117,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 370.754,
+          "step": 0,
+          "inputs": 910,
+          "outputs": 15,
+          "decode_ms": 220.16,
+          "rate": 63.59127164374352,
+          "prompt_ms": 145.59,
+          "cached": 893,
+          "computed": 17
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 370.937,
+          "tool": "local_time"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 370.984,
+          "tool": "local_time",
+          "ok": true,
+          "ms": 0.032
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 371.066,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 501.497,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 624.512,
+          "step": 1,
+          "inputs": 986,
+          "outputs": 9,
+          "decode_ms": 123.01,
+          "rate": 65.03536297861962,
+          "prompt_ms": 125.42,
+          "cached": 924,
+          "computed": 62
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 624.641,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 370.937,
+      "total_ms": 624.641,
+      "calls": [
+        [
+          "local_time",
+          {},
+          {
+            "ok": true,
+            "evidence": {
+              "time": "2026-12-28T20:29:21-03:00"
+            },
+            "ms": 0.032
+          }
+        ]
+      ]
+    },
+    {
+      "case": 3,
+      "rep": 4,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "Você está usando o **Windows 10** em uma arquitetura **AMD64**.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.122,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 371.134,
+          "step": 0,
+          "inputs": 916,
+          "outputs": 15,
+          "decode_ms": 220.29,
+          "rate": 63.55287826446169,
+          "prompt_ms": 146.03,
+          "cached": 893,
+          "computed": 23
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 371.287,
+          "tool": "system_info"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 371.374,
+          "tool": "system_info",
+          "ok": true,
+          "ms": 0.074
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 371.453,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 561.165,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 820.109,
+          "step": 1,
+          "inputs": 1003,
+          "outputs": 19,
+          "decode_ms": 258.79,
+          "rate": 69.55419624330058,
+          "prompt_ms": 184.72,
+          "cached": 930,
+          "computed": 73
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 820.244,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 371.287,
+      "total_ms": 820.244,
+      "calls": [
+        [
+          "system_info",
+          {},
+          {
+            "ok": true,
+            "evidence": {
+              "os": "Windows",
+              "release": "10",
+              "arch": "AMD64",
+              "ram_livre_GiB": 5.9,
+              "C_livre_GiB": 33.94
+            },
+            "ms": 0.074
+          }
+        ]
+      ]
+    },
+    {
+      "case": 6,
+      "rep": 4,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O código é ORQ-731.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.117,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 527.723,
+          "step": 0,
+          "inputs": 916,
+          "outputs": 29,
+          "decode_ms": 396.58,
+          "rate": 70.60312721422754,
+          "prompt_ms": 126.38,
+          "cached": 893,
+          "computed": 23
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 527.874,
+          "tool": "read_text"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 528.425,
+          "tool": "read_text",
+          "ok": true,
+          "ms": 0.536
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 528.514,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 645.916,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 798.419,
+          "step": 1,
+          "inputs": 1003,
+          "outputs": 11,
+          "decode_ms": 152.32,
+          "rate": 65.64910553093713,
+          "prompt_ms": 112.16,
+          "cached": 944,
+          "computed": 59
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 798.568,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 527.874,
+      "total_ms": 798.568,
+      "calls": [
+        [
+          "read_text",
+          {
+            "path": "notas/pista.txt"
+          },
+          {
+            "ok": true,
+            "evidence": {
+              "path": "notas/pista.txt",
+              "text": "Código: ORQ-731",
+              "bytes": 16
+            },
+            "ms": 0.536
+          }
+        ]
+      ]
+    },
+    {
+      "case": 5,
+      "rep": 4,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O diretório `notas` contém apenas um arquivo chamado `pista.txt`.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.141,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 536.481,
+          "step": 0,
+          "inputs": 914,
+          "outputs": 26,
+          "decode_ms": 393.16,
+          "rate": 63.58702010875924,
+          "prompt_ms": 138.8,
+          "cached": 893,
+          "computed": 21
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 536.661,
+          "tool": "list_files"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 537.156,
+          "tool": "list_files",
+          "ok": true,
+          "ms": 0.483
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 537.242,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 654.036,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 906.79,
+          "step": 1,
+          "inputs": 989,
+          "outputs": 18,
+          "decode_ms": 252.55,
+          "rate": 67.31420290084618,
+          "prompt_ms": 112.06,
+          "cached": 939,
+          "computed": 50
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 906.983,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 536.661,
+      "total_ms": 906.983,
+      "calls": [
+        [
+          "list_files",
+          {
+            "path": "notas"
+          },
+          {
+            "ok": true,
+            "evidence": {
+              "path": "notas",
+              "entries": [
+                "pista.txt"
+              ],
+              "truncated": false
+            },
+            "ms": 0.483
+          }
+        ]
+      ]
+    },
+    {
+      "case": 8,
+      "rep": 4,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "Sua bebida favorita é o chá.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.126,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 535.763,
+          "step": 0,
+          "inputs": 918,
+          "outputs": 27,
+          "decode_ms": 389.36,
+          "rate": 66.77710572613681,
+          "prompt_ms": 141.75,
+          "cached": 893,
+          "computed": 25
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 535.922,
+          "tool": "search_memory"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 536.052,
+          "tool": "search_memory",
+          "ok": true,
+          "ms": 0.116
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 536.125,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 713.601,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 838.192,
+          "step": 1,
+          "inputs": 1034,
+          "outputs": 9,
+          "decode_ms": 124.44,
+          "rate": 64.28594387837099,
+          "prompt_ms": 172.65,
+          "cached": 944,
+          "computed": 90
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 838.339,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 535.922,
+      "total_ms": 838.339,
+      "calls": [
+        [
+          "search_memory",
+          {
+            "query": "bebida favorita"
+          },
+          {
+            "ok": true,
+            "evidence": [
+              {
+                "id": 1,
+                "kind": "personal",
+                "text": "bebida favorita é chá",
+                "source": "owner",
+                "created": "2026-12-28T23:28:33.043061+00:00"
+              }
+            ],
+            "ms": 0.116
+          }
+        ]
+      ]
+    },
+    {
+      "case": 1,
+      "rep": 4,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "A hora agora é 20:29 de 28 de dezembro de 2026.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.12,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 356.557,
+          "step": 0,
+          "inputs": 913,
+          "outputs": 15,
+          "decode_ms": 212.11,
+          "rate": 66.00442229629385,
+          "prompt_ms": 139.87,
+          "cached": 893,
+          "computed": 20
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 356.715,
+          "tool": "local_time"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 356.758,
+          "tool": "local_time",
+          "ok": true,
+          "ms": 0.03
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 356.832,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 485.999,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 810.855,
+          "step": 1,
+          "inputs": 988,
+          "outputs": 24,
+          "decode_ms": 324.77,
+          "rate": 70.81825879455008,
+          "prompt_ms": 124.31,
+          "cached": 927,
+          "computed": 61
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 810.995,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 356.715,
+      "total_ms": 810.995,
+      "calls": [
+        [
+          "local_time",
+          {},
+          {
+            "ok": true,
+            "evidence": {
+              "time": "2026-12-28T20:29:25-03:00"
+            },
+            "ms": 0.03
+          }
+        ]
+      ]
+    },
+    {
+      "case": 4,
+      "rep": 4,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "A pasta \"notas\" contém apenas um arquivo chamado \"pista.txt\".",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.11,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 505.134,
+          "step": 0,
+          "inputs": 912,
+          "outputs": 26,
+          "decode_ms": 364.58,
+          "rate": 68.5716793478559,
+          "prompt_ms": 135.98,
+          "cached": 893,
+          "computed": 19
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 505.283,
+          "tool": "list_files"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 505.79,
+          "tool": "list_files",
+          "ok": true,
+          "ms": 0.495
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 505.871,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 627.697,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 859.517,
+          "step": 1,
+          "inputs": 987,
+          "outputs": 17,
+          "decode_ms": 231.68,
+          "rate": 69.05958115364031,
+          "prompt_ms": 116.95,
+          "cached": 937,
+          "computed": 50
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 859.661,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 505.283,
+      "total_ms": 859.661,
+      "calls": [
+        [
+          "list_files",
+          {
+            "path": "notas"
+          },
+          {
+            "ok": true,
+            "evidence": {
+              "path": "notas",
+              "entries": [
+                "pista.txt"
+              ],
+              "truncated": false
+            },
+            "ms": 0.495
+          }
+        ]
+      ]
+    },
+    {
+      "case": 9,
+      "rep": 4,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O arquivo `notas/ausente.txt` não existe.",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.114,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 543.222,
+          "step": 0,
+          "inputs": 916,
+          "outputs": 30,
+          "decode_ms": 414.58,
+          "rate": 69.95047988441287,
+          "prompt_ms": 124.31,
+          "cached": 893,
+          "computed": 23
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 543.381,
+          "tool": "read_text"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 543.816,
+          "tool": "read_text",
+          "ok": false,
+          "ms": 0.424
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 543.889,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 671.386,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 863.472,
+          "step": 1,
+          "inputs": 984,
+          "outputs": 14,
+          "decode_ms": 192.0,
+          "rate": 67.70657014140257,
+          "prompt_ms": 122.58,
+          "cached": 945,
+          "computed": 39
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 863.656,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 543.381,
+      "total_ms": 863.656,
+      "calls": [
+        [
+          "read_text",
+          {
+            "path": "notas/ausente.txt"
+          },
+          {
+            "ok": false,
+            "error": "Arquivo inexistente",
+            "ms": 0.424
+          }
+        ]
+      ]
+    },
+    {
+      "case": 7,
+      "rep": 4,
+      "selection_ok": true,
+      "evidence_ok": true,
+      "status": "answered",
+      "answer": "O conteúdo do arquivo é: \"Código: ORQ-731\".",
+      "trace": [
+        {
+          "event": "inference_start",
+          "elapsed_ms": 0.17,
+          "step": 0
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 547.957,
+          "step": 0,
+          "inputs": 917,
+          "outputs": 29,
+          "decode_ms": 412.3,
+          "rate": 67.91138534375287,
+          "prompt_ms": 131.08,
+          "cached": 893,
+          "computed": 24
+        },
+        {
+          "event": "tool_start",
+          "elapsed_ms": 548.111,
+          "tool": "read_text"
+        },
+        {
+          "event": "tool_end",
+          "elapsed_ms": 548.67,
+          "tool": "read_text",
+          "ok": true,
+          "ms": 0.545
+        },
+        {
+          "event": "inference_start",
+          "elapsed_ms": 548.751,
+          "step": 1
+        },
+        {
+          "event": "first_delta",
+          "elapsed_ms": 674.007,
+          "step": 1
+        },
+        {
+          "event": "usage",
+          "elapsed_ms": 916.528,
+          "step": 1,
+          "inputs": 1004,
+          "outputs": 18,
+          "decode_ms": 242.56,
+          "rate": 70.08661881537122,
+          "prompt_ms": 120.42,
+          "cached": 945,
+          "computed": 59
+        },
+        {
+          "event": "finished",
+          "elapsed_ms": 916.679,
+          "status": "answered"
+        }
+      ],
+      "first_action_ms": 548.111,
+      "total_ms": 916.679,
+      "calls": [
+        [
+          "read_text",
+          {
+            "path": "notas/pista.txt"
+          },
+          {
+            "ok": true,
+            "evidence": {
+              "path": "notas/pista.txt",
+              "text": "Código: ORQ-731",
+              "bytes": 16
+            },
+            "ms": 0.545
+          }
+        ]
+      ]
+    }
+  ]
+}

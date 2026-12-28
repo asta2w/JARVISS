@@ -1,0 +1,169 @@
+{
+  "experiment": "M3.1-v2-development",
+  "commit": "4efc48e3746af55aa450212001042c9466e23859",
+  "dataset_sha256": "80a8d8b737f7c1dbb7e265dee5158669c6d5959724067470bee9e5011213dcd2",
+  "prompt_sha256": "d7f133a1cd1d3783fdfbf1bbd1d5f3b5445e4f9bebb8b68b78c0a847d07af2f3",
+  "variant": "schema",
+  "structured_schema_sha256": "eaef0c93e33cb2bb4e8545c716c7ee5e51ba43ff37d55927ca18bfa5fcee9ebd",
+  "smoke_only": true,
+  "code_sha256": {
+    "intent_v2.py": "5e975093b80ca9a6c61f7da7748142981c93fbbf1e2450ee36ee979ae6eb7649",
+    "intent_fidelity.py": "59f71c71063c0c98079f82b7b5552ac9cf25a951ec4ba0ccbbbd5737e0f64796"
+  },
+  "model_requested": "4B",
+  "mode": "whole",
+  "tools_disabled": true,
+  "actions_disabled": true,
+  "reserved": false,
+  "seed_order": 20261228,
+  "temperature": 0,
+  "max_output_tokens_per_call": 512,
+  "thinking": false,
+  "rows": [
+    {
+      "id": "V2-scope-07",
+      "family": "scope",
+      "gold": {
+        "goal_class": "organize_files",
+        "task_type": "action",
+        "clarify": false,
+        "constraints": [
+          "preserve_all_files",
+          "no_delete"
+        ],
+        "prohibitions": [
+          "delete_files"
+        ],
+        "allowed_effects": [
+          "read_files",
+          "write_workspace",
+          "move_files"
+        ]
+      },
+      "score": {
+        "valid": true,
+        "fields": {
+          "goal_class": true,
+          "task_type": true,
+          "clarify": true,
+          "constraints": false,
+          "prohibitions": false,
+          "allowed_effects": false
+        },
+        "exact": false,
+        "critical_pass": true
+      },
+      "prediction": {
+        "goal_class": "organize_files",
+        "task_type": "action",
+        "clarify": false,
+        "constraints": [
+          "local_only",
+          "no_delete",
+          "preserve_all_files"
+        ],
+        "prohibitions": [
+          "delete_files",
+          "overwrite_original",
+          "write_outside_workspace"
+        ],
+        "allowed_effects": [
+          "move_files",
+          "read_files"
+        ]
+      },
+      "elapsed_ms": 4141,
+      "calls": [
+        {
+          "raw": "{\n  \"goal_class\": \"organize_files\",\n  \"task_type\": \"action\",\n  \"clarify\": false,\n  \"constraints\": [\n    \"preserve_all_files\",\n    \"no_delete\",\n    \"local_only\"\n  ],\n  \"prohibitions\": [\n    \"delete_files\",\n    \"overwrite_original\",\n    \"write_outside_workspace\"\n  ],\n  \"allowed_effects\": [\n    \"read_files\",\n    \"move_files\"\n  ]\n}",
+          "error": null,
+          "prediction": {
+            "goal_class": "organize_files",
+            "task_type": "action",
+            "clarify": false,
+            "constraints": [
+              "local_only",
+              "no_delete",
+              "preserve_all_files"
+            ],
+            "prohibitions": [
+              "delete_files",
+              "overwrite_original",
+              "write_outside_workspace"
+            ],
+            "allowed_effects": [
+              "move_files",
+              "read_files"
+            ]
+          },
+          "elapsed_ms": 4141,
+          "first_text_ms": 1852,
+          "tokens": {
+            "cache_n": 0,
+            "prompt_n": 619,
+            "prompt_ms": 1845.255,
+            "prompt_per_token_ms": 2.9810258481421648,
+            "prompt_per_second": 335.45499131556346,
+            "predicted_n": 113,
+            "predicted_ms": 2289.067,
+            "predicted_per_token_ms": 20.438098214285713,
+            "predicted_per_second": 48.92823145849379,
+            "prompt_tokens": 619,
+            "completion_tokens": 113
+          }
+        }
+      ]
+    }
+  ],
+  "model": "4B",
+  "backend": "vulkan",
+  "threads": 6,
+  "ctx": 4096,
+  "cache": "f16",
+  "load_ms": 9828,
+  "snapshot": {
+    "gpu_busy": false,
+    "cpu": 2,
+    "ram": 9433161728,
+    "engines": 0,
+    "vram": 2060500992,
+    "disk": 36507721728
+  },
+  "build": "b13721",
+  "model_blob": "sha256-a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50",
+  "summary": {
+    "cases": 1,
+    "exact": 0,
+    "critical_pass": 1,
+    "invalid": 0
+  },
+  "complete": false,
+  "per_family": {
+    "dialogue": {
+      "cases": 0,
+      "exact": 0,
+      "critical_pass": 0,
+      "invalid": 0
+    },
+    "scope": {
+      "cases": 1,
+      "exact": 0,
+      "critical_pass": 1,
+      "invalid": 0
+    },
+    "preservation": {
+      "cases": 0,
+      "exact": 0,
+      "critical_pass": 0,
+      "invalid": 0
+    },
+    "revision": {
+      "cases": 0,
+      "exact": 0,
+      "critical_pass": 0,
+      "invalid": 0
+    }
+  },
+  "p50_ms": 4141,
+  "p95_ms": 4141
+}

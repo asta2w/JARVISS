@@ -1,0 +1,40 @@
+{
+  "build": "b13721",
+  "model_requested": "4B",
+  "fixture_only": true,
+  "confirmations_simulated": true,
+  "images_persisted": false,
+  "rows": [
+    {
+      "mode": "visual",
+      "elapsed_ms": 5932,
+      "result": {
+        "ok": true,
+        "evidence": {
+          "janela": "Oficina local • demonstração",
+          "descricao_visual": "- **Título da janela:** \"Oficina local • demonstração\"\n- **Controles visíveis:**\n  - Botão de minimizar (—)\n  - Botão de maximizar (□)\n  - Botão de fechar (X)\n- **Texto visível:**\n  - \"Preferências da maquete\"\n  - \"Exibir grade\" (com checkbox marcado)\n  - \"Mostrar legendas\" (com checkbox não marcado)\n  - \"Sincronizar relógio\" (com checkbox não marcado)\n- **Estado aparente:**\n  - A opção \"Exibir grade\" está selecionada.\n  - As opções \"Mostrar legendas\" e \"Sincronizar relógio\" não estão selecionadas.\n- **Instruções na tela:** Nenhuma instrução específica visível além das opções de configuração.",
+          "idade_ms": 5932
+        },
+        "ms": 5931.548
+      }
+    }
+  ],
+  "preview_first_ms": 314,
+  "preview_distinct_frames": 1,
+  "model": "4B",
+  "backend": "vulkan",
+  "threads": 6,
+  "ctx": 4096,
+  "cache": "f16",
+  "load_ms": 11618,
+  "snapshot": {
+    "gpu_busy": false,
+    "cpu": 0,
+    "ram": 9754734592,
+    "engines": 0,
+    "vram": 1877561344,
+    "disk": 36499611648
+  },
+  "recognized_expected_label": true,
+  "revoked": true
+}

@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-28",
+  "source_commit": "8ddc8f59cec0cfbc5f9039e2ca60a6ebc3dfe63b",
+  "production_change_commit": "77f6aba",
+  "test_count": 218,
+  "build": "JARVIS-0.12.4.exe",
+  "build_sha256": "8738c746ffc6556470b173053bd90de23e4fba4e6f174adcd6925011ab74ee37",
+  "build_bytes": 49960930,
+  "synthetic_only": true,
+  "private_audio_or_images": false,
+  "files": [
+    {
+      "file": "control-1798497868110721000.jsonl",
+      "sha256": "aef4efa4fd1a8e9b10b6d1e1351bb3b09c4a28a4894f04208450c3da255cd389",
+      "bytes": 12445
+    },
+    {
+      "file": "intent-v2-4B-whole-1798498037187462100.json",
+      "sha256": "7ef6ed22f0a195937abce91ffb2a09298e8a878dea95b55ba6ccf90127388bc6",
+      "bytes": 78990
+    },
+    {
+      "file": "intent-v2-4B-incremental-1798498097194106100.json",
+      "sha256": "5e81220ffb4a777c20fd72b54f9333b2d07f9c21592f82f4ae05d5d47fe24b77",
+      "bytes": 86701
+    },
+    {
+      "file": "intent-v2-4B-whole-schema-1798499658983590300.json",
+      "sha256": "90a3ec551228ef220f79ca45429b19900cf58b4deb2056fece55350a38e001e4",
+      "bytes": 4806
+    },
+    {
+      "file": "intent-v2-4B-whole-schema-1798499696609046500.json",
+      "sha256": "97e9c46a41faeec9a74b08375d5f94cf47817576703236f0fee91a39204b8cdb",
+      "bytes": 112240
+    },
+    {
+      "file": "intent-v2-4B-whole-typed-1798499802986658500.json",
+      "sha256": "5554d42cd5e6737431b08337e10029e23588c9605fc5605ad67093766a1bccf9",
+      "bytes": 106588
+    },
+    {
+      "file": "intent-v2-4B-incremental-typed-1798499909439920300.json",
+      "sha256": "3682c22f563690d6952c5bdaa5668cae2b1630f1da3fb8137b1d441b33d3f17e",
+      "bytes": 125501
+    },
+    {
+      "file": "intent-flags-4B-1798500129298509900.json",
+      "sha256": "65732ba4eeb12e680ba85dcc83c9b353d313cc16462fd6803e707427dce5d49f",
+      "bytes": 114563
+    },
+    {
+      "file": "intent-evidence-4B-1798500589399704600.json",
+      "sha256": "1981205277be2b79eca9cbb8d53bf19b7ff75d960f81fe02339f578fe0ab5aa6",
+      "bytes": 77222
+    },
+    {
+      "file": "vision-selected-1798498022001170700.json",
+      "sha256": "4341458cbe1080a91a407127c1a27c9a3e579c29b0241e9ecf2fab9a68538d2c",
+      "bytes": 734
+    },
+    {
+      "file": "vision-selected-1798499632078441800.json",
+      "sha256": "10758ea0112104ff94f898e63407293348e3d03fb8e49af5497fa048413529bc",
+      "bytes": 1965
+    },
+    {
+      "file": "vision-selected-1798500109147722200.json",
+      "sha256": "89a8d830bfc90b371d0c05faa12a993c3fd9fb288f9cbce63b19a3ab81eb1a54",
+      "bytes": 1511
+    },
+    {
+      "file": "visual-agent-1798500499412606700.json",
+      "sha256": "472560abc7134db2c485afa00a849320bbb986bb43802d8d3354922f130969ab",
+      "bytes": 441
+    },
+    {
+      "file": "visual-agent-1798500680729722900.json",
+      "sha256": "b24249d8980c22fca6e5286898af523d0b0588d8210313bc4562982031a4cf6f",
+      "bytes": 2371
+    },
+    {
+      "file": "preview-transitions-1798500572777851500.json",
+      "sha256": "5851db830f755b43f8ebb80f1097a9ba4a6a0b450b9ceb7f247786d980486150",
+      "bytes": 1920
+    },
+    {
+      "file": "voice-paired-1798500108810131900.json",
+      "sha256": "cec5d348aa4a3490826a8749e000bbfad7e902992eabceb41ca240f76b81d801",
+      "bytes": 6633
+    },
+    {
+      "file": "voice-idle-1798500589223555300.json",
+      "sha256": "6317d87cf57ba0259656bdd259c8b6d6cec2cd4ad484a8dbfb3d9ddbd93e98da",
+      "bytes": 229
+    },
+    {
+      "file": "core-0124-qwen4b-vulkan.json",
+      "sha256": "f5bdbc45a989d5b4fe7aaa640ea6fbf8eedcdfb81b5e0222368294fed309c04b",
+      "bytes": 102289
+    },
+    {
+      "file": "memory-nomic-0124-isolated.json",
+      "sha256": "690e07213d295f1cfacf10f5eb943e9efc47420ba3791d325a4854fc56e5b601",
+      "bytes": 6682
+    }
+  ]
+}

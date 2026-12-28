@@ -1,0 +1,93 @@
+{
+  "fixture_only": true,
+  "nominal_fps": 1,
+  "screenshots_persisted": false,
+  "confirmations_simulated": true,
+  "rows": [
+    {
+      "step": 1,
+      "desired": "On",
+      "uia_verified": true,
+      "new_frame": true,
+      "same_as_direct_capture": true,
+      "ms": 791
+    },
+    {
+      "step": 2,
+      "desired": "Off",
+      "uia_verified": true,
+      "new_frame": true,
+      "same_as_direct_capture": true,
+      "ms": 664
+    },
+    {
+      "step": 3,
+      "desired": "On",
+      "uia_verified": true,
+      "new_frame": true,
+      "same_as_direct_capture": true,
+      "ms": 806
+    },
+    {
+      "step": 4,
+      "desired": "Off",
+      "uia_verified": true,
+      "new_frame": true,
+      "same_as_direct_capture": true,
+      "ms": 803
+    },
+    {
+      "step": 5,
+      "desired": "On",
+      "uia_verified": true,
+      "new_frame": true,
+      "same_as_direct_capture": true,
+      "ms": 800
+    },
+    {
+      "step": 6,
+      "desired": "Off",
+      "uia_verified": true,
+      "new_frame": true,
+      "same_as_direct_capture": true,
+      "ms": 824
+    },
+    {
+      "step": 7,
+      "desired": "On",
+      "uia_verified": true,
+      "new_frame": true,
+      "same_as_direct_capture": true,
+      "ms": 806
+    },
+    {
+      "step": 8,
+      "desired": "Off",
+      "uia_verified": true,
+      "new_frame": true,
+      "same_as_direct_capture": true,
+      "ms": 801
+    },
+    {
+      "step": 9,
+      "desired": "On",
+      "uia_verified": true,
+      "new_frame": true,
+      "same_as_direct_capture": true,
+      "ms": 819
+    },
+    {
+      "step": 10,
+      "desired": "Off",
+      "uia_verified": true,
+      "new_frame": true,
+      "same_as_direct_capture": true,
+      "ms": 783
+    }
+  ],
+  "revoked": true,
+  "complete": true,
+  "passed": 10,
+  "p50_ms": 802.0,
+  "p95_ms": 824
+}

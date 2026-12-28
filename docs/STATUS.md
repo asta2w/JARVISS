@@ -1,3 +1,7 @@
+# JARVIS Local · 0.12.4 · 28/12/2026
+
+Incremento empacotado e testado: 218 testes automatizados, 50/50 evidências de núcleo, 10/10 transições de prévia, ASR comparativo real e Nomic isolado. [Relatório completo](RELATORIO-0124.md). M3 continua em laboratório; nenhuma variante atingiu o gate de promoção. O build \`JARVIS-0.12.4.exe\` foi verificado com \`--check-ui\` e hash \`8738c746ffc6556470b173053bd90de23e4fba4e6f174adcd6925011ab74ee37\`. Versões anteriores preservadas.
+
 # JARVIS Local · 0.12.2 · 28/12/2026
 
 Correcao funcional e de privacidade: a selecao real de janela agora alimenta a previa; o chat comeca sem leitura visual, a sessao visual e confirmada e limitada a janela escolhida. Quadros repetidos sao ignorados na apresentacao. Revogacao invalida trabalho pendente e limpa a imagem. Freefall/Ollama nao e ferramenta do agente; o motor proprio processa a imagem. Corrigido transporte de controles compactos do Sight. Deteccao de motores concorrentes inclui KoboldCpp e llmster.

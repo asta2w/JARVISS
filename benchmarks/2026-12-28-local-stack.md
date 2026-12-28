@@ -42,3 +42,7 @@ The first 2B Freefall agent-loop observation took 53.6 s. The 0.8B agent-loop te
 2. Run a live microphone test with the user speaking naturally; compare Vosk partials against Whisper final text and latency.
 3. Exercise the JARVIS tool through a complete live Session so the core model chooses freefall_inspect_screen, receives the visual evidence, and answers.
 4. Build and test the native Freefall UI, then connect its MCP session to the JARVIS tool broker with Drive disabled until explicit consent.
+
+
+## Retificação da rodada posterior
+A medição 4B com thinking ativo consumiu os 100 tokens sem resposta visível; não representa geração de resposta útil e não é comparação igualada com 2B/0,8B. O hardware foi novamente conferido: Windows 10 Pro 19045. Os pesos do servidor JARVIS são os blobs do Ollama, não cópias independentes. Freefall de tela inteira deixou o registro de ferramentas do agente em 0.12.2; continua somente experimento manual. A verificação descrita nesta rodada era de tamanho dos arquivos; os resultados novos e isolados estão no [relatório 0.12.4](../docs/RELATORIO-0124.md).

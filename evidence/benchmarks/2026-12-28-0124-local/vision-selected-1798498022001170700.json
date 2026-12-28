@@ -1,0 +1,36 @@
+{
+  "build": "b13721",
+  "model_requested": "4B",
+  "fixture_only": true,
+  "confirmations_simulated": true,
+  "images_persisted": false,
+  "rows": [
+    {
+      "mode": "visual",
+      "elapsed_ms": 0,
+      "result": {
+        "ok": false,
+        "error": "Permissão negada. Pare.",
+        "ms": 0.056
+      }
+    }
+  ],
+  "preview_first_ms": 320,
+  "preview_distinct_frames": 1,
+  "model": "4B",
+  "backend": "vulkan",
+  "threads": 6,
+  "ctx": 4096,
+  "cache": "f16",
+  "load_ms": 12590,
+  "snapshot": {
+    "gpu_busy": false,
+    "cpu": 4,
+    "ram": 10097397760,
+    "engines": 0,
+    "vram": 1803608064,
+    "disk": 12749037568
+  },
+  "recognized_expected_label": false,
+  "revoked": true
+}

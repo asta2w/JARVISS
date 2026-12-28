@@ -1,0 +1,22 @@
+{
+  "fixture_only": true,
+  "model_requested": "4B",
+  "build": "b13721",
+  "actions_disabled": true,
+  "rows": [],
+  "model": "4B",
+  "backend": "vulkan",
+  "ctx": 4096,
+  "load_ms": 12913,
+  "snapshot": {
+    "gpu_busy": false,
+    "cpu": 0,
+    "ram": 9375948800,
+    "engines": 0,
+    "vram": 2041102336,
+    "disk": 36446072832
+  },
+  "error": "RuntimeError: Janela minimizada",
+  "complete": false,
+  "passed": 0
+}

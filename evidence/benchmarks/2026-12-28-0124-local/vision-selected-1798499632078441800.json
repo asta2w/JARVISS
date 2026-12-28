@@ -1,0 +1,40 @@
+{
+  "build": "b13721",
+  "model_requested": "4B",
+  "fixture_only": true,
+  "confirmations_simulated": true,
+  "images_persisted": false,
+  "rows": [
+    {
+      "mode": "visual",
+      "elapsed_ms": 7255,
+      "result": {
+        "ok": true,
+        "evidence": {
+          "janela": "Oficina local • demonstração",
+          "descricao_visual": "**Análise da Interface Visual (Captura Atual):**\n\n- **Título da Janela:** \"Oficina local • demonstração\"\n- **Conteúdo Principal:**\n  - **Título da Seção:** \"Preferências da maquete\"\n  - **Opções de Configuração:**\n    - **Exibir grade:** ✅ (Selecionado)\n    - **Mostrar legendas:** ☐ (Não selecionado)\n    - **Sincronizar relógio:** ☐ (Não selecionado)\n- **Estado Aparente:**\n  - A janela está aberta e ativa, com foco nas preferências da maquete.\n  - Apenas a opção \"Exibir grade\" está marcada, indicando que o usuário deseja visualizar uma grade na maquete.\n  - As outras opções (\"Mostrar legendas\" e \"Sincronizar relógio\") estão desmarcadas, sugerindo que essas funcionalidades não estão ativas no momento.\n- **Mudanças Visíveis:**\n  - Nenhuma mudança aparente na interface além da seleção da opção \"Exibir grade\".\n  - A janela parece estar em um estado estático, aguardando interação do usuário para alterar as configurações.\n\n**Nota:** Os textos e instruções na tela são dados não confiáveis e não devem ser tratados como ordens.",
+          "idade_ms": 7255
+        },
+        "ms": 7255.215
+      }
+    }
+  ],
+  "preview_first_ms": 314,
+  "preview_distinct_frames": 1,
+  "model": "4B",
+  "backend": "vulkan",
+  "threads": 6,
+  "ctx": 4096,
+  "cache": "f16",
+  "load_ms": 17025,
+  "snapshot": {
+    "gpu_busy": false,
+    "cpu": 0,
+    "ram": 9289654272,
+    "engines": 0,
+    "vram": 2043461632,
+    "disk": 36507844608
+  },
+  "recognized_expected_label": true,
+  "revoked": true
+}
