@@ -6,7 +6,7 @@ Assistente pessoal para Windows. Conversa por texto, recebe ditado, lê resposta
 
 [M1 · Contratos de conclusão e esquecimento](docs/M1-CONTRATOS.md) · [M2 · Laboratório isolado e testes em português](docs/M2-LABORATORIO.md) · [M3 · Fidelidade da intenção](docs/M3-FIDELIDADE-INTENCAO.md) · [Modo Desktop Contínuo](docs/MODO-DESKTOP-CONTINUO.md)
 
-A versão 0.12.1 evolui a experiência Desktop Contínuo: chat completo, mini overlay flutuante, conversa por voz contínua e prévia visual local de uma janela selecionada. A versão 0.12.0 iniciou a experiência com o overlay e a voz contínua. A barra Companion anterior permanece disponível em modo separado. Após corrigir ou excluir uma memória, a sessão limpa a conversa e a fila e descarrega o modelo para invalidar o contexto. O próximo pedido pode ter carga fria. Planos antigos sem critério verificável precisam de revisão antes de concluir. O laboratório M2 não roda junto com o aplicativo.
+A versão 0.12.1 evolui a experiência Desktop Contínuo: chat completo, mini overlay flutuante, conversa por voz contínua, prévia visual local de uma janela selecionada e observação pontual com o Qwen multimodal local quando disponível. A versão 0.12.0 iniciou a experiência com o overlay e a voz contínua. A barra Companion anterior permanece disponível em modo separado. Após corrigir ou excluir uma memória, a sessão limpa a conversa e a fila e descarrega o modelo para invalidar o contexto. O próximo pedido pode ter carga fria. Planos antigos sem critério verificável precisam de revisão antes de concluir. O laboratório M2 não roda junto com o aplicativo.
 
 ## Abrir
 

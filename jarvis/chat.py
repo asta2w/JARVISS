@@ -137,6 +137,9 @@ class Chat(Desktop):
         self.task_load=0
         super().__init__(interrupted)
         self.session=Session(auto_vision=True)
+        self.session.perception=True
+        from .perception import foreground
+        self.foreground_pair=foreground()
         self.compact=False
         self.overlay=MiniOverlay(self)
         self.preview_target=None
@@ -329,6 +332,13 @@ class Chat(Desktop):
 
         body.addWidget(rail)
         self.entry.setFocus()
+
+    def toggle_sight(self):
+        self.session.perception=not self.session.perception
+        self.foreground_pair=None
+        self.session.navigation.clear()
+        self.pending=type(self.pending)((item[0],item[1],None) for item in self.pending)
+        self.state("Leitura da janela sob demanda ativada" if self.session.perception else "Leitura da janela desligada")
 
     def toggle_stats(self):
         if self.stats_btn.isChecked() and self.width()<835:
@@ -539,6 +549,10 @@ class Chat(Desktop):
             self.state("Conversa contínua • fale naturalmente • clique para parar")
 
     def tick(self):
+        if self.session.perception and not self.paused and not self.closing:
+            from .perception import foreground
+            pair=foreground()
+            if pair: self.foreground_pair=pair
         playing=self.voice.proc
         super().tick()
         ended=playing is not None and self.voice.proc is None

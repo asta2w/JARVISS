@@ -50,6 +50,26 @@ class Perception(unittest.TestCase):
             read.assert_not_called()
         self.assertEqual(len(reg.specs()),1)
 
+    def test_visual_observation_uses_local_callback(self):
+        reg=Registry()
+        win=Window(11,22,"Editor")
+        vision=Mock(return_value="Editor com um documento aberto")
+        attach_sight(reg,win,Event(),vision=vision)
+        with patch.object(Sight,"check"),patch.object(Window,"png",return_value=b"png"):
+            result=reg.invoke("observe_screen",{"mode":"visual"})
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["evidence"]["descricao_visual"],"Editor com um documento aberto")
+        vision.assert_called_once_with(b"png")
+        self.assertTrue(reg.private)
+
+    def test_visual_observation_refuses_without_local_vlm(self):
+        reg=Registry()
+        attach_sight(reg,Window(11,22,"Editor"),Event())
+        with patch.object(Sight,"check"),patch.object(Window,"png",return_value=b"png"):
+            result=reg.invoke("observe_screen",{"mode":"visual"})
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["error"],"Resultado não confirmado. Não repita.")
+
     def test_no_window_content_in_history(self):
         reg=Registry()
         attach_sight(reg,None,Event())

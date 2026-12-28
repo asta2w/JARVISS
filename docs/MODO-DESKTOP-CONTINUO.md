@@ -36,6 +36,8 @@ A referência é comportamental. Não copiar marca, código privado, identidade 
 - Indicador visível de captura e botão de parada; fecha junto com o aplicativo.
 - Eventos de capturas antigas são descartados por geração, evitando que resultado atrasado reapareça depois de parar.
 - Backend atual reutiliza a captura de janela já existente (Access.exe/Pillow). É uma primeira implementação funcional, não a captura acelerada por GPU do Windows.Graphics.Capture do Freefall; a integração nativa e taxa adaptativa continuam pendentes.
+- A leitura da janela sob demanda fica habilitada por padrão no chat, com alvo limitado à janela externa identificada no momento do pedido; o menu permite revogar e limpar alvos enfileirados. Nenhuma captura ocorre em repouso.
+- O modo `observe_screen(visual)` pode enviar uma captura pontual, da janela explicitamente vinculada, ao Qwen multimodal local e devolver uma descrição textual ao agente. A chamada é isolada, sem ferramentas, com prompt que trata o conteúdo da tela como dado não confiável. Só é habilitada quando o projetor visual já está carregado; caso contrário, recusa.
 
 ### 1. Mini overlay compartilhado
 Novo módulo: **jarvis/overlay.py**.
@@ -113,9 +115,9 @@ Em **jarvis/chat.py**:
 
 - Branch: feature/desktop-companion-20261228.
 - Base: commit 48829e18485c12a5c69864144fc193f973589a37.
-- Arquivos novos/alterados: jarvis/overlay.py, jarvis/chat.py, tests/test_interface.py.
-- Testes da interface: 8/8 aprovados, incluindo consentimento e parada da prévia visual.
-- Suíte completa: 177 testes aprovados.
+- Arquivos novos/alterados: jarvis/overlay.py, jarvis/chat.py, jarvis/perception.py, jarvis/session.py, tests/test_interface.py, tests/test_presence.py.
+- Testes de interface: 9/9 aprovados; percepção visual: 2 testes de callback multimodal e recusa sem VLM.
+- Suíte completa: 180 testes aprovados.
 - Clones locais: OpenJarvis 5e15339 (Apache-2.0) e Freefall 9c899c0 (MIT), em research/. Nenhuma dependência foi instalada.
 - OpenJarvis declara requires-python >=3.11,<3.14; o ambiente JARVIS usa Python 3.14. Não instalar diretamente no ambiente atual. Avaliar processo isolado/port seletivo.
 - Freefall Windows é cliente Rust em preview; Background requer --private APP e Drive segue bloqueado no cliente headless até existir consentimento. Integrar primeiro captura e Background com alvo privado.
@@ -126,6 +128,6 @@ Em **jarvis/chat.py**:
 
 ### Build da prévia 0.12.1
 - `python -m compileall -q jarvis tests`: aprovado.
-- `python -m unittest discover -s tests -v`: 177/177 aprovados.
+- `python -m unittest discover -s tests -q`: 180/180 aprovados.
 - Build 0.12.1 bloqueado pela guarda preventiva: exige 12 GiB livres no C:, havia aproximadamente 11,06 GiB. Não removi caches, versões anteriores nem arquivos do usuário para forçar a compilação; JARVIS-0.12.0.exe permanece intacto.
 - A prévia foi testada por UI mocks, não por captura física. A implementação atual é protótipo de 1 FPS com Access.exe/Pillow, ainda não a captura acelerada Windows.Graphics.Capture do Freefall.

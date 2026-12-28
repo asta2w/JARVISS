@@ -2,9 +2,10 @@
 
 0.12.1 acrescenta prévia visual contínua e local de uma janela explicitamente selecionada: captura em worker, nominalmente 1 FPS, sem enviar imagens automaticamente ao modelo, indicador de captura e parada imediata. Capturas atrasadas são descartadas por geração. Backend inicial reaproveita Access.exe/Pillow; não é ainda Windows.Graphics.Capture acelerado por GPU.
 - `python -m compileall -q jarvis tests`: aprovado.
-- `python -m unittest discover -s tests -v`: 177/177 aprovados.
+- `python -m unittest discover -s tests -q`: 180/180 aprovados.
+- A leitura da janela sob demanda está habilitada por padrão no chat, sem captura em repouso, e pode ser revogada no menu. O agente pode solicitar observação visual pontual via `observe_screen(visual)`, que usa o Qwen multimodal local somente se o projetor já estiver carregado; não há envio contínuo automático de frames ao modelo.
 - Build 0.12.1 bloqueado pelo limite preventivo do script: exige 12 GiB livres no C:, há aproximadamente 11,06 GiB. Não removi caches, versões anteriores nem arquivos do usuário para forçar a compilação. O executável 0.12.0 permanece intacto.
-- `python launcher.py --check-ui`: será repetido após a alteração; suíte e compileall já aprovados.
+- `python launcher.py --check-ui`: aprovado (exit 0), sem microfone ou inferência.
 
 # JARVIS Local · 0.12.0 · 28/12/2026
 
