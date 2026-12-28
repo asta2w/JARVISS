@@ -1,5 +1,6 @@
 """End-to-end model selection of observation modes, only a fictitious Qt window."""
 from threading import Event
+from contextlib import ExitStack
 from time import monotonic,time_ns
 import json
 from jarvis.server import Server,ROOT,BUILD
@@ -21,8 +22,10 @@ def run():
     report={"fixture_only":True,"model_requested":"4B","build":BUILD,"actions_disabled":True,"rows":rows}
     out=ROOT/"results"/f"visual-agent-{time_ns()}.json"
     try:
-        with Server(ctx=4096,model="4B",vision=True) as server, fixture("forward") as win:
+        with ExitStack() as stack:
+            server=stack.enter_context(Server(ctx=4096,model="4B",vision=True))
             engine=server.start(stop)
+            win=stack.enter_context(fixture("forward"))
             report.update(model=server.model,backend=server.backend,ctx=server.ctx,load_ms=server.load_ms,snapshot=server.snapshot)
             ui=Controls(win,lambda _:False,stop)
             initial={r["name"]:r["state"] for r in ui.inspect()["controles"] if r.get("action")=="toggle"}
