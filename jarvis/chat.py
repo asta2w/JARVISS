@@ -376,6 +376,13 @@ class Chat(Desktop):
                 if c.windll.dwmapi.DwmSetWindowAttribute(c.c_void_p(int(self.winId())),attr,c.byref(dark),4)==0: break
         except (AttributeError,OSError): pass
 
+    def changeEvent(self,event):
+        super().changeEvent(event)
+        from PySide6.QtCore import QEvent
+        if (event.type()==QEvent.Type.WindowStateChange and self.isMinimized()
+                and getattr(self,"preview_active",False) and not self.compact):
+            self.stop_live_preview()
+
     def closeEvent(self,e):
         super().closeEvent(e)
         if e.isAccepted():

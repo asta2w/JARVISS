@@ -108,6 +108,15 @@ class WhisperLocal(unittest.TestCase):
                 self.assertIsNone(service.transcribe(pcm))
             start.assert_not_called()
 
+    def test_idle_reaper_does_not_stop_a_newer_session(self):
+        service=WhisperService()
+        service.last_used=2
+        with patch.object(service,"close") as close:
+            service._reap(1)
+            close.assert_not_called()
+            service._reap(2)
+            close.assert_called_once()
+
     def test_close_only_terminates_owned_process(self):
         service=WhisperService()
         proc=Mock()

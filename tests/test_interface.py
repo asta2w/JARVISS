@@ -97,6 +97,19 @@ class Interface(unittest.TestCase):
         ui.handle({"event":"live_error","generation":generation,"text":"janela fechada"})
         self.assertFalse(ui.preview_active)
 
+    def test_overlay_exposes_active_vision_and_revocation(self):
+        ui=self.chat
+        ui.preview_target=Mock(title="Test window")
+        with patch.object(ui,"ask",return_value=True),patch.object(ui,"capture_live"):
+            ui.toggle_live_preview()
+        ui.toggle_compact()
+        ui.overlay.refresh()
+        self.assertTrue(ui.overlay.vision.isVisible())
+        self.assertIn("Test window",ui.overlay.vision.toolTip())
+        ui.overlay.vision.click()
+        self.assertFalse(ui.preview_active)
+        self.assertTrue(ui.overlay.vision.isHidden())
+
     def test_continuous_voice_can_be_stopped_without_canceling_task(self):
         ui=self.chat
         with patch.object(Desktop,"listen",side_effect=lambda:setattr(ui,"listening",True)):

@@ -37,6 +37,12 @@ class MiniOverlay(QWidget):
         self.state.setMinimumWidth(58)
         self.state.setMaximumWidth(104)
         row.addWidget(self.state)
+        self.vision = QPushButton("Vis\u00e3o")
+        self.vision.setObjectName("stop")
+        self.vision.setAccessibleName("Parar captura da janela")
+        self.vision.clicked.connect(self.stop_vision)
+        self.vision.hide()
+        row.addWidget(self.vision)
         self.entry = QLineEdit()
         self.entry.setPlaceholderText("Fale ou escreva…")
         self.entry.setMaxLength(4000)
@@ -73,8 +79,15 @@ class MiniOverlay(QWidget):
         self.owner.submit()
         self.refresh()
 
+    def stop_vision(self):
+        self.owner.stop_live_preview()
+        self.refresh()
+
     def refresh(self):
         self.state.setText(self.owner.status.text()[:28])
+        self.vision.setVisible(bool(self.owner.preview_active))
+        if self.owner.preview_active and self.owner.preview_target:
+            self.vision.setToolTip("Captura local ativa: "+self.owner.preview_target.title[:80]+". Clique para parar.")
         active = bool(self.owner.conversation)
         self.mic.setText("■" if active else "🎙")
         self.mic.setObjectName("stop" if active else "")

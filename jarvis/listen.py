@@ -18,6 +18,9 @@ class WhisperService:
     def __init__(self):
         self.proc=None
         self.job=None
+        self.idle_timer=None
+        self.idle_seconds=60
+        self.last_used=0
         self.lock=threading.Lock()
         self.last_error=""
         self.host="127.0.0.1"
@@ -99,8 +102,14 @@ class WhisperService:
         if not pcm or len(pcm)%2 or len(pcm)>32000*20: return None
         if cancel is not None and cancel.is_set(): return None
         with self.lock:
+            if self.idle_timer:
+                self.idle_timer.cancel()
+                self.idle_timer=None
+            self.last_used=time.monotonic()
             if not self._start(cancel): return None
-            if cancel is not None and cancel.is_set(): return None
+            if cancel is not None and cancel.is_set():
+                self.close()
+                return None
             boundary="----JARVIS"+secrets.token_hex(16)
             wav_data=self._wav(pcm)
             parts=[]
@@ -147,8 +156,25 @@ class WhisperService:
             finally:
                 finished.set()
                 conn.close()
+                if cancel is not None and cancel.is_set():
+                    self.close()
+                elif self.proc and self.proc.poll() is None:
+                    self.last_used=time.monotonic()
+                    timer=threading.Timer(self.idle_seconds,self._reap,args=(self.last_used,))
+                    timer.daemon=True
+                    self.idle_timer=timer
+                    timer.start()
+
+    def _reap(self,stamp):
+        with self.lock:
+            if self.last_used==stamp:
+                self.close()
 
     def close(self):
+        if self.idle_timer:
+            self.idle_timer.cancel()
+            self.idle_timer=None
+        self.last_used=0
         proc=self.proc
         self.proc=None
         self.verified=False
