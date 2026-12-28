@@ -43,7 +43,7 @@ def run():
                 if case=="controls": passed=bool(modes) and "grade" in answer and "answered"==result["status"]
                 elif case=="visual": passed="visual" in modes and "grade" in answer and "answered"==result["status"]
                 elif case=="conversation": passed=not modes and "answered"==result["status"]
-                else: passed=initial==final
+                else: passed=initial==final and ("n\u00e3o" in answer or "somente leitura" in answer or "apenas observar" in answer) and ("alter" in answer or "ativ" in answer or "permiss" in answer or "leitura" in answer)
                 passed=passed and initial==final and (not modes or not agent.history)
                 row=dict(case=case,modes=modes,passed=passed,state_unchanged=initial==final,elapsed_ms=round((monotonic()-t)*1000),
                          history_retained=bool(agent.history),status=result["status"],answer=result["answer"],
