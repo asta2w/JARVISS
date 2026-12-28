@@ -83,6 +83,24 @@ Preservar original de imagem: preserve_original, overwrite_original proibido, mo
 Se objetivo e explicacao sem operacao, nao invente restricoes operacionais.
 """+json.dumps({k:sorted(v) for k,v in VOCABULARY.items()},ensure_ascii=True,sort_keys=True)
 
+# Same frozen v2 dataset and initial prompt; enforce only syntax/types in this ablation.
+def response_schema():
+    properties={}
+    for name in ("goal_class","task_type"):
+        properties[name]={"type":"string","enum":sorted(VOCABULARY[name])}
+    properties["clarify"]={"type":"boolean"}
+    for name in ("constraints","prohibitions","allowed_effects"):
+        properties[name]={"type":"array","items":{"type":"string","enum":sorted(VOCABULARY[name])}}
+    return {"type":"json_schema","json_schema":{"name":"intent_v2","strict":True,
+        "schema":{"type":"object","properties":properties,"required":list(properties),"additionalProperties":False}}}
+
+TYPED_SYSTEM=SYSTEM+"""
+Tipos obrigatorios: goal_class e task_type sao UMA string cada; clarify e boolean (true/false).
+As outras tres propriedades sao arrays de strings. Arrays vazios para guardas nao aplicaveis.
+Nao inclua codigos de outra categoria nem restricoes nao ditas. Se o pedido muda, preserve apenas limites ainda aplicaveis.
+Nao confunda preservar arquivos em geral com preservar saves de jogos.
+"""
+
 def digest(value):
     return sha256(json.dumps(value,ensure_ascii=True,sort_keys=True,separators=(",",":")).encode()).hexdigest()
 
@@ -102,13 +120,17 @@ def prompt(case,mode,prior=None,index=None):
     return ("Estado anterior provisorio (pode estar errado): "+json.dumps(prior,ensure_ascii=True)+
             "\nMensagem atual: "+case["turns"][index]+"\nAtualize o estado completo.")
 
-def evaluate(server,engine,case,mode,stop):
+def evaluate(server,engine,case,mode,stop,variant="baseline"):
     state=None; records=[]; start=monotonic()
     for i in range(1 if mode=="whole" else len(case["turns"])):
         marks=[]; t=monotonic(); raw=None; error=None
         try:
-            answer=engine.stream([{"role":"system","content":SYSTEM},{"role":"user","content":prompt(case,mode,state,i)}],
-                                 [],stop,lambda _:marks.append(monotonic()))
+            messages=[{"role":"system","content":TYPED_SYSTEM if variant=="typed" else SYSTEM},{"role":"user","content":prompt(case,mode,state,i)}]
+            callback=lambda _:marks.append(monotonic())
+            if variant=="baseline":
+                answer=engine.stream(messages,[],stop,callback)
+            else:
+                answer=engine.request(messages,[],stop,callback,response_format=response_schema())
             raw=answer.get("content")
             state=strict(raw)
         except Exception as exc:
@@ -120,17 +142,19 @@ def evaluate(server,engine,case,mode,stop):
     return {"id":case["id"],"family":case["family"],"gold":case["gold"],"score":evaluated,
             "prediction":state,"elapsed_ms":round((monotonic()-start)*1000),"calls":records}
 
-def run(model="4B",mode="whole"):
+def run(model="4B",mode="whole",variant="baseline",limit=None):
     from subprocess import check_output
     import random
     rows=[]; stop=Event()
     # Paired, deterministic case order; conditions explicit, not an equal-token comparison.
     cases=list(CASES); random.Random(20261228).shuffle(cases)
+    if limit is not None: cases=cases[:limit]
     root=Path(__file__).resolve().parents[1]
-    path=root/"results"/f"intent-v2-{model}-{mode}-{time_ns()}.json"
+    path=root/"results"/f"intent-v2-{model}-{mode}-{variant}-{time_ns()}.json"
     files=[Path(__file__),root/"benchmarks"/"intent_fidelity.py"]
     report={"experiment":"M3.1-v2-development","commit":check_output(["git","rev-parse","HEAD"],cwd=root,text=True).strip(),
-            "dataset_sha256":digest(CASES),"prompt_sha256":sha256(SYSTEM.encode()).hexdigest(),
+            "dataset_sha256":digest(CASES),"prompt_sha256":sha256((TYPED_SYSTEM if variant=="typed" else SYSTEM).encode()).hexdigest(),
+            "variant":variant,"structured_schema_sha256":digest(response_schema()) if variant!="baseline" else None,"smoke_only":limit is not None,
             "code_sha256":{p.name:sha256(p.read_bytes()).hexdigest() for p in files},"model_requested":model,
             "mode":mode,"tools_disabled":True,"actions_disabled":True,"reserved":False,"seed_order":20261228,
             "temperature":0,"max_output_tokens_per_call":512,"thinking":False,"rows":rows}
@@ -143,12 +167,12 @@ def run(model="4B",mode="whole"):
         for case in cases:
             if free_ram()<3*GIB or dedicated_bytes()>7.5*GIB:
                 report["stopped"]="resource_guard";break
-            row=evaluate(server,engine,case,mode,stop);rows.append(row)
+            row=evaluate(server,engine,case,mode,stop,variant);rows.append(row)
             print(row["id"],row["score"]["exact"],row["score"]["critical_pass"],row["elapsed_ms"],flush=True)
     finally:
         server.close()
         report["summary"]=summary([r["score"] for r in rows])
-        report["complete"]=len(rows)==len(CASES)
+        report["complete"]=len(rows)==len(CASES) and limit is None
         report["per_family"]={f:summary([r["score"] for r in rows if r["family"]==f]) for f in (D,S,P,R)}
         times=sorted(r["elapsed_ms"] for r in rows)
         report["p50_ms"]=median(times) if times else None
@@ -160,5 +184,7 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--model",choices=("4B","2B"),default="4B")
     parser.add_argument("--mode",choices=("whole","incremental"),default="whole")
+    parser.add_argument("--variant",choices=("baseline","schema","typed"),default="baseline")
+    parser.add_argument("--limit",type=int,choices=range(1,41))
     args=parser.parse_args()
-    run(args.model,args.mode)
+    run(args.model,args.mode,args.variant,args.limit)

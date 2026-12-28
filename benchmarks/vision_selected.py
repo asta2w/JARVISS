@@ -51,7 +51,7 @@ def run():
                 report.update(model=server.model,backend=server.backend,threads=server.threads,ctx=server.ctx,
                               cache=server.cache,load_ms=server.load_ms,snapshot=server.snapshot)
                 reg=Registry()
-                attach_sight(reg,chat.sight_target(),stop,vision=lambda png:Session.describe_screen(engine,png,stop))
+                attach_sight(reg,chat.sight_target(),stop,vision=lambda png:Session.describe_screen(engine,png,stop),fixed_scope=chat.session.selected_perception)
                 t=monotonic()
                 obs=reg.invoke("observe_screen",{"mode":"visual"})
                 report["rows"].append({"mode":"visual","elapsed_ms":round((monotonic()-t)*1000),"result":obs})

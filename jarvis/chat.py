@@ -136,7 +136,7 @@ class Chat(Desktop):
         self.preparing=False
         self.task_load=0
         super().__init__(interrupted)
-        self.session=Session(auto_vision=True)
+        self.session=Session(auto_vision=True,selected_perception=True)
         self.session.perception=False
         self.foreground_pair=None
         self.compact=False

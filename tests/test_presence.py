@@ -27,6 +27,16 @@ class Perception(unittest.TestCase):
             with self.assertRaises(PermissionError): sight.read()
             read.assert_not_called()
 
+    def test_explicit_window_scope_allows_read_only_when_other_window_focused(self):
+        win=Window(11,22,"Editor")
+        sight=Sight(win,Event(),focus=lambda:(99,77),fixed_scope=True)
+        with patch.object(Window,"check"),patch("jarvis.perception.USER") as user:
+            user.IsIconic.return_value=False
+            user.IsWindowVisible.return_value=True
+            sight.check()
+            user.IsIconic.return_value=True
+            with self.assertRaises(PermissionError): sight.check()
+
     def test_stop(self):
         stop=Event()
         stop.set()

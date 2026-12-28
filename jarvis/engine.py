@@ -26,9 +26,12 @@ class LocalEngine:
         # Nenhuma ferramenta é executada nessa chamada.
         return self.request(messages,tools,cancel,None,prime=True)
 
-    def request(self, messages, tools, cancel, callback, prime=False):
+    def request(self, messages, tools, cancel, callback, prime=False, *, response_format=None):
         body = dict(model=self.model, messages=messages, temperature=0, max_tokens=1 if prime else 512,
                     stream=callback is not None, chat_template_kwargs={"enable_thinking":False})
+        if response_format is not None:
+            if tools or prime: raise ValueError("Formato estruturado exige consulta isolada")
+            body["response_format"]=response_format
         if callback is not None:
             body["stream_options"]={"include_usage":True}
         if tools:

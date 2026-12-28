@@ -111,9 +111,9 @@ CASES = (
 def validate(prediction):
     if not isinstance(prediction,dict) or set(prediction)!=set(FIELDS):
         raise ValueError("Campos ausentes ou extras")
-    if prediction["goal_class"] not in VOCABULARY["goal_class"]:
+    if not isinstance(prediction["goal_class"],str) or prediction["goal_class"] not in VOCABULARY["goal_class"]:
         raise ValueError("goal_class desconhecida")
-    if prediction["task_type"] not in VOCABULARY["task_type"]:
+    if not isinstance(prediction["task_type"],str) or prediction["task_type"] not in VOCABULARY["task_type"]:
         raise ValueError("task_type inválido")
     if type(prediction["clarify"]) is not bool:
         raise ValueError("clarify precisa ser booleano")

@@ -22,8 +22,9 @@ def storage():
 
 
 class Session:
-    def __init__(self, auto_vision=False):
+    def __init__(self, auto_vision=False, *, selected_perception=False):
         self.auto_vision=auto_vision
+        self.selected_perception=selected_perception
         self.server = Server(model="auto",vision=None if auto_vision else False)
         self.history = []
         self.provisional = {}
@@ -130,7 +131,7 @@ class Session:
                 if self.perception and target is not None and not window and not png and approve is not None:
                     from .perception import attach_sight
                     vision=(lambda png:self.describe_screen(engine,png,cancel)) if self.server.vision else None
-                    attach_sight(registry,target,cancel,vision=vision)
+                    attach_sight(registry,target,cancel,vision=vision,fixed_scope=self.selected_perception)
                 self.optimize(registry)
                 registry.memory=mem
                 agent = Agent(engine, registry, max_steps=7 if approve else 5,

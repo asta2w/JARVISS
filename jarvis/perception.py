@@ -39,8 +39,9 @@ def ocr(png):
 
 
 class Sight:
-    def __init__(self,win,cancel,focus=foreground):
+    def __init__(self,win,cancel,focus=foreground,*,fixed_scope=False):
         self.win,self.cancel,self.focus=win,cancel,focus
+        self.fixed_scope=fixed_scope
         self.count=0
         self.ui=Controls(win,lambda _:False,cancel)
 
@@ -48,7 +49,7 @@ class Sight:
         if self.cancel.is_set(): raise InterruptedError()
         if not self.win: raise ValueError("Janela ausente")
         self.win.check()
-        active=self.focus()
+        active=None if self.fixed_scope else self.focus()
         h=w.HWND(self.win.hwnd)
         if (active and active!=(self.win.hwnd,self.win.pid)) or USER.IsIconic(h) or not USER.IsWindowVisible(h):
             raise PermissionError("Janela indisponível ou foco alterado")
@@ -78,8 +79,8 @@ class Sight:
         return {"atual":first,"mudanca_detectada":False}
 
 
-def attach_sight(reg,win,cancel,vision=None):
-    sight=Sight(win,cancel)
+def attach_sight(reg,win,cancel,vision=None,*,fixed_scope=False):
+    sight=Sight(win,cancel,fixed_scope=fixed_scope)
     def read(mode):
         reg.private=True
         reg.saw_screen=True
