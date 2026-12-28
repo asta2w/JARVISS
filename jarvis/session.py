@@ -31,20 +31,17 @@ class Session:
         self.perception=False
         self.last = 0
         self.revision = None
-        self.sources = set()
 
     def synchronize(self, mem, emit):
         revision = mem.revision()
         changed = self.revision is not None and self.revision != revision
         if changed:
             self.history.clear()
-            self.sources.clear()
             self.provisional.clear()
             self.navigation.clear()
             self.server.close()  # Remove também o KV do processo local da sessão.
             emit({"event":"context_revoked"})
         self.revision = revision
-        mem.sources = self.sources
 
     def contract(self,mem):
         prefs={axis:value for axis,(_,value) in mem.styles().items()}
@@ -157,7 +154,6 @@ class Session:
     def close(self):
         self.server.close()
         shutdown()
-        self.sources.clear()
         self.revision=None
         self.history.clear()
         self.provisional.clear()

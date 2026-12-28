@@ -42,6 +42,20 @@ def style_pair(text):
 
 
 def plan_step(item):
+    links={}
+    if isinstance(item,dict):
+        item=dict(item)
+        for key in ("sources","depends_on"):
+            if key in item:
+                values=item.pop(key)
+                if (not isinstance(values,list) or len(values)>12
+                        or any(type(i) is not int or i<0 for i in values)):
+                    raise ValueError("Dependências inválidas")
+                links[key]=sorted(set(values))
+    return {**_step(item),**links}
+
+
+def _step(item):
     step={"status":"pending","note":""}
     if isinstance(item,dict) and "criterion" in item:
         from .completion import Contract
@@ -84,7 +98,10 @@ class Memory:
         self.db.execute("""CREATE TABLE IF NOT EXISTS plan_sources(
             plan TEXT, source INTEGER, created TEXT, PRIMARY KEY(plan,source,created))""")
         self.db.execute("CREATE TABLE IF NOT EXISTS consumed_receipts(uid TEXT PRIMARY KEY)")
-        self.sources=set()
+        self.db.execute("""CREATE TABLE IF NOT EXISTS step_sources(
+            plan TEXT, step INTEGER, source INTEGER, created TEXT,
+            PRIMARY KEY(plan,step,source,created))""")
+        self.lookup={}
         self.index_revision=None
         from .consolidation import setup
         setup(self.db)
@@ -97,12 +114,32 @@ class Memory:
 
     def invalidate(self):
         self.db.execute("UPDATE context_revision SET value=value+1 WHERE id=1")
-        self.sources.clear()
+        self.lookup.clear()
         if self.index is not None: self.index.clear()
 
-    def link_plan(self, ident):
-        self.db.executemany("INSERT OR IGNORE INTO plan_sources VALUES(?,?,?)",
-                            ((ident,i,stamp) for i,stamp in self.sources))
+    def bind_steps(self,ident,steps,start=0):
+        # Só os IDs declarados da última busca podem gerar novas dependências.
+        # O prefixo e suas referências sobrevivem a revisões do restante.
+        self.db.execute("DELETE FROM step_sources WHERE plan=? AND step>=?",(ident,start))
+        for index,step in enumerate(steps,start):
+            for source in step.get("sources",[]):
+                stamp=self.lookup.get(source)
+                if not stamp or not self.db.execute(
+                        "SELECT 1 FROM memories WHERE id=? AND created=? AND active=1",
+                        (source,stamp)).fetchone():
+                    raise ValueError("Recupere a fonte ativa antes de usá-la")
+                self.db.execute("INSERT INTO step_sources VALUES(?,?,?,?)",(ident,index,source,stamp))
+            for parent in step.get("depends_on",[]):
+                if parent>=index: raise ValueError("Origem deve ser uma etapa anterior")
+                self.db.execute("""INSERT OR IGNORE INTO step_sources
+                    SELECT plan,?,source,created FROM step_sources WHERE plan=? AND step=?""",
+                    (index,ident,parent))
+        self.lookup.clear()
+
+    def revoked_steps(self,ident):
+        return {row[0] for row in self.db.execute("""SELECT step FROM step_sources s
+            WHERE plan=? AND NOT EXISTS (SELECT 1 FROM memories m WHERE m.id=s.source
+            AND m.created=s.created AND m.active=1)""",(ident,))}
 
     def plan_visible(self, ident):
         return not self.db.execute("""SELECT 1 FROM plan_sources s WHERE plan=? AND NOT EXISTS
@@ -129,7 +166,7 @@ class Memory:
         ident=uuid.uuid4().hex[:16]
         now=datetime.now(timezone.utc).isoformat()
         with self.db:
-            self.link_plan(ident)
+            self.bind_steps(ident,clean)
             self.db.execute("INSERT INTO task_plans VALUES (?,?,?,?,?,?,?)",
                             (ident,goal.strip(),"active",json.dumps(clean,ensure_ascii=False),0,now,now))
         return self.get_plan(ident)
@@ -169,7 +206,8 @@ class Memory:
             if receipt and self.db.execute("INSERT OR IGNORE INTO consumed_receipts VALUES(?)",
                                            (receipt.uid,)).rowcount!=1:
                 raise ValueError("Prova já utilizada")
-            self.link_plan(ident)
+            if not self.plan_visible(ident) or self.revoked_steps(ident):
+                raise ValueError("Revise etapas com fontes revogadas")
             changed=self.db.execute("UPDATE task_plans SET steps=?,current_step=?,status=?,updated=? WHERE id=? AND updated=?",
                             (json.dumps(steps,ensure_ascii=False),current,plan_status,datetime.now(timezone.utc).isoformat(),ident,row[2]))
             if changed.rowcount!=1: raise ValueError("Plano desatualizado")
@@ -191,7 +229,7 @@ class Memory:
         def titles(rows): return [" ".join(r["title"].casefold().split()) for r in rows]
         names=titles(replacement)
         def criteria(rows):
-            return [tuple(item.get(k) for k in ("criterion","resource","expected","tool")) for item in rows]
+            return [tuple(item.get(k) for k in ("criterion","resource","expected","tool","sources","depends_on")) for item in rows]
         if ((names==titles(previous) and criteria(previous)==criteria(replacement))
                 or len(set(names))!=len(names) or set(names)&set(titles(prefix))):
             raise ValueError("Rota repetida ou já concluída")
@@ -201,7 +239,7 @@ class Memory:
             self.db.execute("BEGIN IMMEDIATE")
             if self.get_plan(ident)!=plan: raise ValueError("Plano alterado durante a revisão")
             revision=self.db.execute("SELECT COUNT(*) FROM plan_revisions WHERE plan_id=?",(ident,)).fetchone()[0]+1
-            self.link_plan(ident)
+            self.bind_steps(ident,replacement,start)
             self.db.execute("INSERT INTO plan_revisions VALUES (?,?,?,?,?,?,?)",
                             (ident,revision,start,json.dumps(previous),json.dumps(replacement),reason.strip(),now))
             self.db.execute("UPDATE task_plans SET steps=?,status='active',updated=? WHERE id=?",
@@ -214,11 +252,18 @@ class Memory:
         row=self.db.execute("SELECT id,goal,status,steps,current_step,created,updated FROM task_plans WHERE id=?",(ident,)).fetchone()
         if not row:
             raise ValueError("Plano inexistente")
-        self.sources.update(self.db.execute("SELECT source,created FROM plan_sources WHERE plan=?",(ident,)))
         plan=dict(zip(("id","goal","status","steps","current_step","created","updated"),row))
         plan["steps"]=json.loads(row[3])
         last=self.db.execute("SELECT revision,reason FROM plan_revisions WHERE plan_id=? ORDER BY revision DESC LIMIT 1",(ident,)).fetchone()
         if last: plan.update(revision=last[0],reason=last[1])
+        stale=self.revoked_steps(ident)
+        if stale:
+            if len(stale)==len(plan["steps"]): raise ValueError("Plano sem fontes válidas")
+            plan.pop("reason",None)
+            plan["status"]="blocked"
+            plan["current_step"]=min(plan["current_step"],min(stale))
+            for i in stale:
+                plan["steps"][i]=dict(title="Fonte revogada",status="blocked",note="",revoked=True)
         return plan
 
     def list_plans(self):
@@ -226,8 +271,9 @@ class Memory:
         plans=[]
         for row in rows:
             if self.plan_visible(row[0]):
-                self.sources.update(self.db.execute("SELECT source,created FROM plan_sources WHERE plan=?",(row[0],)))
-                plans.append(dict(zip(("id","goal","status","current_step","updated"),row)))
+                try: plan=self.get_plan(row[0])
+                except ValueError: continue
+                plans.append({key:plan[key] for key in ("id","goal","status","current_step","updated")})
         return plans
 
     def remember(self, kind, text, supersedes=None):
@@ -239,6 +285,7 @@ class Memory:
             raise ValueError("Memória vazia ou longa")
         with self.db:
             if supersedes is not None:
+                self.trace_literals(supersedes)
                 n = self.db.execute("UPDATE memories SET active=0 WHERE id=? AND active=1", (supersedes,)).rowcount
                 if n != 1:
                     raise ValueError("Memória anterior inexistente")
@@ -280,6 +327,7 @@ class Memory:
                 self.index.clear()
                 self.index_revision=revision
             self.index.mode = "lexical"
+        self.lookup.clear()
         query_tokens=[t for t in _tokens(query) if t not in _STOPWORDS]
         words=set(query_tokens)
         if not words:
@@ -317,22 +365,36 @@ class Memory:
         ordered=[row for _,row in ranked]
         if self.index is not None:
             ordered=self.index.rank(query,rows,ordered)
-        self.sources.update((row[0],row[4]) for row in ordered[:5])
+        self.lookup.update((row[0],row[4]) for row in ordered[:5])
         return [dict(zip(("id","kind","text","source","created"),row))
                 for row in ordered[:5]]
+
+    def trace_literals(self, ident):
+        """Proteção para cópias literais em planos anteriores à proveniência explícita."""
+        import json
+        row=self.db.execute("SELECT created,text FROM memories WHERE id=?",(ident,)).fetchone()
+        if not row: return
+        stamp,text=row
+        needle=" ".join(text.casefold().split())
+        def mentions(value):
+            return needle in " ".join(value.casefold().split())
+        for pid,goal,raw in self.db.execute("SELECT id,goal,steps FROM task_plans"):
+            reason=self.db.execute("SELECT reason FROM plan_revisions WHERE plan_id=? ORDER BY revision DESC LIMIT 1",(pid,)).fetchone()
+            if mentions(goal) or (reason and mentions(reason[0])):
+                self.db.execute("INSERT OR IGNORE INTO plan_sources VALUES(?,?,?)",(pid,ident,stamp))
+            stale=set()
+            for i,step in enumerate(json.loads(raw)):
+                if (any(mentions(step.get(key,"")) for key in ("title","note","resource","expected"))
+                        or stale.intersection(step.get("depends_on",[]))):
+                    stale.add(i)
+                    self.db.execute("INSERT OR IGNORE INTO step_sources VALUES(?,?,?,?)",(pid,i,ident,stamp))
 
     def forget(self, ident):
         with self.db:
             row=self.db.execute("SELECT created,text FROM memories WHERE id=?",(ident,)).fetchone()
             if not row: return 0
             self.invalidate()
-            # Cobertura de planos legados que copiam o texto integral.
-            import json
-            for pid,goal,steps in self.db.execute("SELECT id,goal,steps FROM task_plans"):
-                fields=[goal]+[v for s in json.loads(steps) for v in (s["title"],s["note"])]
-                fields.extend(r[0] for r in self.db.execute("SELECT reason FROM plan_revisions WHERE plan_id=?",(pid,)))
-                if any(row[1].casefold() in field.casefold() for field in fields):
-                    self.db.execute("INSERT OR IGNORE INTO plan_sources VALUES(?,?,?)",(pid,ident,row[0]))
+            self.trace_literals(ident)
             # Uma união não pode reaparecer pela desfação de outra união.
             merged=[r[0] for r in self.db.execute("""WITH RECURSIVE derived(id) AS (
                 SELECT ? UNION SELECT merged_id FROM memory_reviews JOIN derived
@@ -340,6 +402,7 @@ class Memory:
                 WHERE merged_id IS NOT NULL AND undone IS NULL)
                 SELECT id FROM derived WHERE id<>?""",(ident,ident))]
             for mid in merged:
+                self.trace_literals(mid)
                 self.db.execute("UPDATE memories SET active=0 WHERE id=?",(mid,))
                 self.db.execute("DELETE FROM memory_reviews WHERE merged_id=?",(mid,))
             self.db.execute("DELETE FROM memory_reviews WHERE left_id=? OR right_id=? OR merged_id=?",(ident,)*3)

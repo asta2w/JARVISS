@@ -79,6 +79,7 @@ def review(mem,pair,text,*,approved=False):
             raise ValueError("Par já revisado")
         merged=None
         if text is not None:
+            for ident in ids: mem.trace_literals(ident)
             mem.invalidate()
             db.execute("UPDATE memories SET active=0 WHERE id IN (?,?)",ids)
             merged=db.execute("""INSERT INTO memories(kind,text,source,created)
@@ -100,5 +101,6 @@ def undo(mem,merged,*,approved=False):
         if db.execute("UPDATE memories SET active=1 WHERE id IN (?,?) AND active=0",ids).rowcount!=2:
             raise ValueError("Uma origem está indisponível")
         mem.invalidate()
+        mem.trace_literals(merged)
         db.execute("UPDATE memory_reviews SET undone=? WHERE merged_id=?",(datetime.now(timezone.utc).isoformat(),merged))
     if mem.index is not None: mem.index.clear()

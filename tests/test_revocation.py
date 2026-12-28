@@ -44,7 +44,7 @@ class Revocation(unittest.TestCase):
         with patch("jarvis.session.STATE",self.root),patch.object(s.server,"start",return_value=engine):
             reply=s.run("Excluir",events.append,Event(),approve=lambda _:True)
             self.assertEqual(reply["answer"],"Memória excluída.")
-            self.assertFalse(s.history or s.provisional or s.navigation or s.sources)
+            self.assertFalse(s.history or s.provisional or s.navigation)
             s.server.close.assert_called_once()
             self.assertIn({"event":"context_revoked"},events)
             s.run("Olá",events.append,Event())
@@ -54,7 +54,7 @@ class Revocation(unittest.TestCase):
     def test_reopen(self):
         independent=self.mem.create_plan("A",["outro"])
         self.mem.search("calcita")
-        linked=self.mem.create_plan("Uma paráfrase",["continuar"])
+        linked=self.mem.create_plan("Uma paráfrase",[dict(title="continuar",tool="read_text",sources=[self.ident])])
         with closing(Memory(self.file)) as other:
             other.forget(self.ident)
             other.remember("personal","Novo dado")
