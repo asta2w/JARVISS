@@ -1,5 +1,7 @@
 # JARVIS Local - 0.12.5 - 28/12/2026
 
+[Registro vivo de falhas e pendências](FALHAS-E-PENDENCIAS.md): triagem por prioridade, evidência de falhas e correções riscadas somente após reteste.
+
 219 testes aprovados; build versionado verificado. Contrato de observacao tipado, OCR separado de metadados e sem novos efeitos. Resultados reais do contrato revisado: 5/6 na variante, 3/4 no original. [Relatorio](RELATORIO-0125.md). M3 e demais gates continuam pendentes.
 
 # JARVIS Local · 0.12.4 · 28/12/2026

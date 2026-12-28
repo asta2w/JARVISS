@@ -1,5 +1,7 @@
 # Ponto de retomada · 26/12/2026
 
+**Ao retomar:** abra [FALHAS-E-PENDENCIAS.md](FALHAS-E-PENDENCIAS.md), priorize os P0 e M3 ativo. Atualize a evidência e risque somente após validar a correção. Veja também [STATUS](STATUS.md).
+
 Pasta C:\Users\Kaua\JARVIS. Leia AGENTS.md e docs/STATUS.md. A revisão 128fbd3 contém as mudanças após 0.4. O Git local não possui remoto configurado. O histórico está em work/resgate/*.bundle. Os ZIPs locais incluem dados privados. Nunca os publique.
 
 ## O que mudou

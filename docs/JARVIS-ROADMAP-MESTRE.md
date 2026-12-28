@@ -1,4 +1,6 @@
 # JARVIS — Roadmap Mestre de Desenvolvimento e Validação
+
+**Triagem operacional:** [Falhas, correções e pendências](FALHAS-E-PENDENCIAS.md). Este registro preserva falhas observadas, evidências e critérios de fechamento; os gates deste roadmap continuam obrigatórios.
 **Versão 2.0 · 28/12/2026 · Plano de trabalho para Kira, Codex e usuário**
 
 Leia primeiro [Documento Mestre](JARVIS-DOCUMENTO-MESTRE.md), [AGENTS.md](../AGENTS.md), [README](../README.md), [STATUS](STATUS.md), [BENCHMARK](BENCHMARK.md), [M1](M1-CONTRATOS.md), [M2](M2-LABORATORIO.md) e [M3](M3-FIDELIDADE-INTENCAO.md). Este roadmap ordena as próximas decisões; os documentos anteriores continuam como histórico e metodologia. Base observada: 0.11.0 / d58b294, main. Data é da consolidação, não promessa de prazo. Os limites e números marcados como metas são propostas novas de engenharia, sujeitos a revisão documentada, não resultados.

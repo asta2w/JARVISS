@@ -1,5 +1,7 @@
 # JARVIS Local · 0.12.5
 
+**Acompanhamento ativo:** [Falhas, correções e pendências](docs/FALHAS-E-PENDENCIAS.md) — checklist vivo com causas, critérios de fechamento e resultados.
+
 [Proposta de arquitetura integrada](docs/ARQUITETURA-COGNITIVA.md) · [Pesquisa técnica](docs/PESQUISA-COGNITIVA.md) · [Experimentos e migração](docs/EXPERIMENTOS-COGNITIVOS.md). Auditoria da versão 0.10.0, sem mudança no aplicativo.
 
 Assistente pessoal para Windows. Conversa por texto, recebe ditado, lê respostas, busca arquivos e memórias, consulta a pesquisa do projeto e interage com controles acessíveis. O Qwen local escolhe ferramentas. Nenhum comando de terminal é fornecido ao modelo.
