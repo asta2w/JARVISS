@@ -29,6 +29,14 @@ A referência é comportamental. Não copiar marca, código privado, identidade 
 
 ## Incremento implementado nesta rodada
 
+### 0.12.1 — prévia visual local da janela
+- O usuário pode selecionar e compartilhar uma janela específica e, separadamente, ativar a prévia contínua.
+- Captura é feita em worker, nunca na thread gráfica, com atualização nominal de 1 quadro por segundo e apenas uma captura simultânea.
+- A prévia permanece local e não é enviada automaticamente ao modelo.
+- Indicador visível de captura e botão de parada; fecha junto com o aplicativo.
+- Eventos de capturas antigas são descartados por geração, evitando que resultado atrasado reapareça depois de parar.
+- Backend atual reutiliza a captura de janela já existente (Access.exe/Pillow). É uma primeira implementação funcional, não a captura acelerada por GPU do Windows.Graphics.Capture do Freefall; a integração nativa e taxa adaptativa continuam pendentes.
+
 ### 1. Mini overlay compartilhado
 Novo módulo: **jarvis/overlay.py**.
 
@@ -106,8 +114,8 @@ Em **jarvis/chat.py**:
 - Branch: feature/desktop-companion-20261228.
 - Base: commit 48829e18485c12a5c69864144fc193f973589a37.
 - Arquivos novos/alterados: jarvis/overlay.py, jarvis/chat.py, tests/test_interface.py.
-- Testes da interface: 7/7 aprovados após correção do ícone e teste de reativação do microfone.
-- Suíte completa: 176 testes aprovados.
+- Testes da interface: 8/8 aprovados, incluindo consentimento e parada da prévia visual.
+- Suíte completa: 177 testes aprovados.
 - Clones locais: OpenJarvis 5e15339 (Apache-2.0) e Freefall 9c899c0 (MIT), em research/. Nenhuma dependência foi instalada.
 - OpenJarvis declara requires-python >=3.11,<3.14; o ambiente JARVIS usa Python 3.14. Não instalar diretamente no ambiente atual. Avaliar processo isolado/port seletivo.
 - Freefall Windows é cliente Rust em preview; Background requer --private APP e Drive segue bloqueado no cliente headless até existir consentimento. Integrar primeiro captura e Background com alvo privado.
@@ -115,3 +123,9 @@ Em **jarvis/chat.py**:
 - Build versionado: JARVIS-0.12.0.exe, 49.932.554 bytes, SHA-256 2dd9f0cf7efbf9718bf6f519bce792fddb969a358615ece0f2e37e806813262f.
 - launcher.py --check-ui e JARVIS-0.12.0.exe --check-ui: aprovados (exit 0), sem microfone ou inferência. Teste visual em desktop real e microfone físico permanecem pendentes.
 - Clones de pesquisa em research/OpenJarvis e research/Freefall; somente código-fonte, sem instalar dependências.
+
+### Build da prévia 0.12.1
+- `python -m compileall -q jarvis tests`: aprovado.
+- `python -m unittest discover -s tests -v`: 177/177 aprovados.
+- Build 0.12.1 bloqueado pela guarda preventiva: exige 12 GiB livres no C:, havia aproximadamente 11,06 GiB. Não removi caches, versões anteriores nem arquivos do usuário para forçar a compilação; JARVIS-0.12.0.exe permanece intacto.
+- A prévia foi testada por UI mocks, não por captura física. A implementação atual é protótipo de 1 FPS com Access.exe/Pillow, ainda não a captura acelerada Windows.Graphics.Capture do Freefall.

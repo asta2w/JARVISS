@@ -1,3 +1,11 @@
+# JARVIS Local · 0.12.1 · 28/12/2026
+
+0.12.1 acrescenta prévia visual contínua e local de uma janela explicitamente selecionada: captura em worker, nominalmente 1 FPS, sem enviar imagens automaticamente ao modelo, indicador de captura e parada imediata. Capturas atrasadas são descartadas por geração. Backend inicial reaproveita Access.exe/Pillow; não é ainda Windows.Graphics.Capture acelerado por GPU.
+- `python -m compileall -q jarvis tests`: aprovado.
+- `python -m unittest discover -s tests -v`: 177/177 aprovados.
+- Build 0.12.1 bloqueado pelo limite preventivo do script: exige 12 GiB livres no C:, há aproximadamente 11,06 GiB. Não removi caches, versões anteriores nem arquivos do usuário para forçar a compilação. O executável 0.12.0 permanece intacto.
+- `python launcher.py --check-ui`: será repetido após a alteração; suíte e compileall já aprovados.
+
 # JARVIS Local · 0.12.0 · 28/12/2026
 
 Modo Desktop Contínuo iniciado em branch isolada: chat completo com mini overlay flutuante compartilhando a mesma sessão e conversa por voz contínua (Vosk local + SAPI), com parada de voz independente do cancelamento da tarefa. O launcher CMD e o launcher Python passam a abrir o chat completo; a barra Companion anterior permanece em `--gui`. Novos testes cobrem alternância chat/overlay, fila/sessão compartilhada, parada de voz e reativação da escuta.

@@ -58,6 +58,23 @@ class Interface(unittest.TestCase):
         self.assertFalse(ui.overlay.isVisible())
         self.assertTrue(ui.isVisible())
 
+    def test_live_preview_is_explicit_and_stoppable(self):
+        ui=self.chat
+        ui.preview_target=Mock(title="Notepad")
+        with patch.object(ui,"ask",return_value=True):
+            ui.toggle_live_preview()
+        self.assertTrue(ui.preview_active)
+        self.assertTrue(ui.live_timer.isActive())
+        self.assertTrue(ui.preview_box.isVisible())
+        self.assertEqual(ui.live_btn.text(),"Desativar prévia")
+        generation=ui.preview_generation
+        ui.stop_live_preview()
+        self.assertFalse(ui.preview_active)
+        self.assertFalse(ui.live_timer.isActive())
+        self.assertTrue(ui.preview_box.isHidden())
+        ui.handle({"event":"live_error","generation":generation,"text":"janela fechada"})
+        self.assertFalse(ui.preview_active)
+
     def test_continuous_voice_can_be_stopped_without_canceling_task(self):
         ui=self.chat
         with patch.object(Desktop,"listen",side_effect=lambda:setattr(ui,"listening",True)):

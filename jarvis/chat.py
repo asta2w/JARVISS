@@ -3,6 +3,7 @@ import json
 import time
 from collections import deque
 from datetime import datetime
+from threading import Thread
 from PySide6.QtCore import Qt, QTimer, QRectF
 from PySide6.QtGui import QColor, QPainter, QIcon, QPixmap, QPen
 from PySide6.QtWidgets import (QWidget,QLabel,QFrame,QPushButton,QVBoxLayout,QHBoxLayout,
@@ -138,6 +139,13 @@ class Chat(Desktop):
         self.session=Session(auto_vision=True)
         self.compact=False
         self.overlay=MiniOverlay(self)
+        self.preview_target=None
+        self.preview_active=False
+        self.preview_busy=False
+        self.preview_generation=0
+        self.live_timer=QTimer(self)
+        self.live_timer.setInterval(1000)
+        self.live_timer.timeout.connect(self.capture_live)
         self.timer=QTimer(self)
         self.timer.timeout.connect(self.sample)
         self.timer.start(250)
@@ -238,6 +246,24 @@ class Chat(Desktop):
         self.attachment.setWordWrap(True)
         self.attachment.hide()
         left.addWidget(self.attachment)
+        self.preview_box=QFrame()
+        self.preview_box.setStyleSheet("QFrame{background:#111722;border:1px solid #303b4e;border-radius:12px;}")
+        preview_layout=QVBoxLayout(self.preview_box)
+        preview_layout.setContentsMargins(10,7,10,9)
+        preview_head=QHBoxLayout()
+        self.preview_status=label("PRÉVIA DESATIVADA","section")
+        preview_head.addWidget(self.preview_status,1)
+        self.preview_stop=button("Parar prévia",self.stop_live_preview,kind="toolbar")
+        preview_head.addWidget(self.preview_stop)
+        preview_layout.addLayout(preview_head)
+        self.preview_image=QLabel("Selecione uma janela e ative a prévia local.")
+        self.preview_image.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.preview_image.setMinimumHeight(100)
+        self.preview_image.setMaximumHeight(230)
+        self.preview_image.setStyleSheet("QLabel{background:#0a0e15;color:#8e9bb0;border:0;border-radius:7px;}")
+        preview_layout.addWidget(self.preview_image)
+        self.preview_box.hide()
+        left.addWidget(self.preview_box)
         composer=QFrame(objectName="composer")
         box=QVBoxLayout(composer)
         box.setContentsMargins(14,9,10,9)
@@ -248,6 +274,9 @@ class Chat(Desktop):
         box.addLayout(controls)
         self.share_btn=action("plus",self.sharing,"Compartilhar uma janela")
         controls.addWidget(self.share_btn)
+        self.live_btn=button("Prévia ao vivo",self.toggle_live_preview,kind="toolbar")
+        self.live_btn.setEnabled(False)
+        controls.addWidget(self.live_btn)
         self.mic=action("mic",self.listen,"Ditar mensagem")
         controls.addWidget(self.mic)
         self.audio=button("Ler em voz alta",self.read,kind="toolbar")
@@ -320,7 +349,54 @@ class Chat(Desktop):
         super().closeEvent(e)
         if e.isAccepted():
             self.timer.stop()
+            self.stop_live_preview()
             self.overlay.hide()
+
+    def toggle_live_preview(self):
+        if self.preview_active:
+            self.stop_live_preview()
+            return
+        if not self.preview_target:
+            self.state("Compartilhe uma janela primeiro")
+            return
+        if not self.ask("Ativar prévia visual contínua? Apenas a janela escolhida será capturada e exibida localmente. As imagens não serão enviadas ao modelo automaticamente. A captura para quando você desativar ou fechar o JARVIS."):
+            return
+        self.preview_active=True
+        self.preview_generation+=1
+        self.preview_box.show()
+        self.preview_status.setText("● CAPTURA LOCAL ATIVA · "+self.preview_target.title[:55])
+        self.live_btn.setText("Desativar prévia")
+        self.preview_image.setText("Capturando janela…")
+        self.live_timer.start()
+        self.capture_live()
+
+    def stop_live_preview(self):
+        self.preview_active=False
+        self.preview_generation+=1
+        self.live_timer.stop()
+        self.preview_busy=False
+        if hasattr(self,"preview_box"):
+            self.preview_box.hide()
+        if hasattr(self,"live_btn"):
+            self.live_btn.setText("Prévia ao vivo")
+        if hasattr(self,"preview_status"):
+            self.preview_status.setText("PRÉVIA DESATIVADA")
+
+    def capture_live(self):
+        if not self.preview_active or self.preview_busy or not self.preview_target:
+            return
+        target=self.preview_target
+        generation=self.preview_generation
+        self.preview_busy=True
+        def work():
+            try:
+                target.check()
+                png=target.png()
+                target.check()
+                self.queue.put({"event":"live_frame","generation":generation,"png":png})
+            except Exception as exc:
+                self.queue.put({"event":"live_error","generation":generation,"text":str(exc)[:180]})
+        Thread(target=work,daemon=True).start()
 
     def toggle_compact(self):
         if self.compact:
@@ -503,6 +579,21 @@ class Chat(Desktop):
 
     def handle(self,e):
         kind=e["event"]
+        if kind in ("live_frame","live_error"):
+            if e.get("generation")!=self.preview_generation or not self.preview_active:
+                return
+            self.preview_busy=False
+            if kind=="live_frame":
+                pix=QPixmap()
+                if pix.loadFromData(e["png"],"PNG"):
+                    self.preview_image.setPixmap(pix.scaled(self.preview_image.size(),Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.SmoothTransformation))
+                    self.preview_status.setText("● AO VIVO · "+self.preview_target.title[:55])
+                else:
+                    self.preview_status.setText("Falha ao decodificar imagem")
+            else:
+                self.preview_status.setText("Captura interrompida · "+e.get("text","erro"))
+                self.stop_live_preview()
+            return
         if kind=="ready":
             self.metrics["load"].setText(f"{e['ms']/1000:.2f} s")
             server=self.session.server
