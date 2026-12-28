@@ -1,3 +1,9 @@
+# JARVIS Local · 0.11.0 · 28/12/2026
+
+Base remota 8419b9d. [M1](M1-CONTRATOS.md) validado em escopo restrito a arquivos e notas. [M2](M2-LABORATORIO.md) em laboratório separado. Aplicativo 65f09a2, build com `python scripts/build.py --versioned`. Executável local JARVIS-0.11.0.exe aprovado em `--check-ui`, sem microfone ou inferência nesse teste. A suíte executou 161 testes, com um ignorado por indisponibilidade de link simbólico. [Manifesto de evidências](../evidence/benchmarks/m1-m2-manifest.json).
+
+A compilação versionada não sobrescreve a anterior. As tabelas novas no SQLite são aditivas. Uma versão antiga pode não respeitar a revogação das referências mais recentes. Usar dados descartáveis para comparar versões.
+
 # JARVIS Local · 0.10
 
 [Proposta de arquitetura integrada](ARQUITETURA-COGNITIVA.md) · [Pesquisa técnica](PESQUISA-COGNITIVA.md) · [Experimentos e migração](EXPERIMENTOS-COGNITIVOS.md). Auditoria da versão 0.10.0, sem mudança no aplicativo.

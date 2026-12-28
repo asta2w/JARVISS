@@ -1,4 +1,10 @@
-# Roadmap cognitivo — 26/12/2026
+# Roadmap cognitivo · revisão de 28/12/2026
+
+1. [M1](M1-CONTRATOS.md) passou no conjunto pareado de arquivos e notas. Próximo limite é a fidelidade entre intenção e contrato e a extensão de verificadores a capacidades com evidência independente.
+2. [M2](M2-LABORATORIO.md) permanece isolado. Comparar extração de dependências em linguagem natural, retenção após correções e calibração da abstenção em famílias novas antes de integrar.
+3. Manter os pilotos PT-BR separados de testes de interface. Incluir avaliação cega de explicações e diálogos longos. Nomic e comparação de frameworks continuam pendentes.
+
+## Histórico de 26/12/2026
 
 [Proposta de arquitetura integrada](ARQUITETURA-COGNITIVA.md) · [Pesquisa técnica](PESQUISA-COGNITIVA.md) · [Experimentos e migração](EXPERIMENTOS-COGNITIVOS.md). Auditoria da versão 0.10.0, sem mudança no aplicativo.
 

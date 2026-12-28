@@ -1,0 +1,15 @@
+{
+  "runtime": "65f09a2",
+  "exe_sha256": "b536e8a1770fb584a45cf718e0cdb39c017b3e756316155112e56d573d67c004",
+  "artifacts": {
+    "m1-shadow.json": "75eb6e641f041009411085016c6d6d3e12356471ae6d1743b4984d76094116a9",
+    "m1-active.json": "165f1dd90d5d2c074d5a327570679f48e71d232a0516f585f2e28f258d2b02eb",
+    "m1-paired.json": "8c8a9e4113c81e4566af00c65ade5b0ff9845fc01d69a896fc37e7138eb32822",
+    "intelecto-0937bbb.json": "3fed9160410c38ad2cb8ac8fd629661a6349a5188697fd966dd1b28e01d9db69",
+    "intelecto-6adb2d8.json": "1a709bc6c7f1e5da54897b5b2f89dd140d03f7d740f2426a956653262e1196b7",
+    "pt-order-324739.json": "a96a046e05ea141ba20be6a541927c2d5d127a23ef5ed96289b35639187560fa",
+    "world-initial.json": "4de8dbee12cd2328a98c1adb4f452250b46bab29939ecb0ad714048ce26924a7",
+    "world-heldout.json": "624bfd386e365c749d7630244fca135a47ac1e3ffec9ee860b119791d44bee50"
+  },
+  "normalization": "LF"
+}
