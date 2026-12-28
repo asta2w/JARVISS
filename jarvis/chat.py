@@ -137,15 +137,16 @@ class Chat(Desktop):
         self.task_load=0
         super().__init__(interrupted)
         self.session=Session(auto_vision=True)
-        self.session.perception=True
-        from .perception import foreground
-        self.foreground_pair=foreground()
+        self.session.perception=False
+        self.foreground_pair=None
         self.compact=False
         self.overlay=MiniOverlay(self)
         self.preview_target=None
         self.preview_active=False
         self.preview_busy=False
         self.preview_generation=0
+        self.preview_hash=None
+        self.preview_changes=0
         self.live_timer=QTimer(self)
         self.live_timer.setInterval(1000)
         self.live_timer.timeout.connect(self.capture_live)
@@ -333,12 +334,32 @@ class Chat(Desktop):
         body.addWidget(rail)
         self.entry.setFocus()
 
+    def sight_target(self):
+        # Only the explicitly confirmed preview window can be observed by the model.
+        if self.session.perception and self.preview_active and not self.share:
+            return self.preview_target
+        return None
+
+    def sharing(self):
+        old_share=self.share
+        super().sharing()
+        if self.share is not old_share:
+            self.stop_live_preview()
+            self.preview_target=self.share[0] if self.share else None
+
     def toggle_sight(self):
-        self.session.perception=not self.session.perception
-        self.foreground_pair=None
-        self.session.navigation.clear()
-        self.pending=type(self.pending)((item[0],item[1],None) for item in self.pending)
-        self.state("Leitura da janela sob demanda ativada" if self.session.perception else "Leitura da janela desligada")
+        self.toggle_live_preview()
+
+    def stop(self):
+        self.stop_live_preview()
+        self.preview_target=None
+        super().stop()
+
+    def pause(self):
+        super().pause()
+        if self.paused:
+            self.stop_live_preview()
+            self.preview_target=None
 
     def toggle_stats(self):
         if self.stats_btn.isChecked() and self.width()<835:
@@ -369,9 +390,12 @@ class Chat(Desktop):
         if not self.preview_target:
             self.state("Compartilhe uma janela primeiro")
             return
-        if not self.ask("Ativar prévia visual contínua? Apenas a janela escolhida será capturada e exibida localmente. As imagens não serão enviadas ao modelo automaticamente. A captura para quando você desativar ou fechar o JARVIS."):
+        if not self.ask("Ativar prévia visual contínua? Apenas a janela escolhida será capturada e exibida localmente. O modelo pode analisar uma captura nova dessa janela quando você perguntar, mas não recebe imagens automaticamente. A captura para quando você desativar ou fechar o JARVIS."):
             return
         self.preview_active=True
+        self.preview_hash=None
+        self.preview_changes=0
+        self.session.perception=True
         self.preview_generation+=1
         self.preview_box.show()
         self.preview_status.setText("● CAPTURA LOCAL ATIVA · "+self.preview_target.title[:55])
@@ -381,12 +405,22 @@ class Chat(Desktop):
         self.capture_live()
 
     def stop_live_preview(self):
+        was_active=self.preview_active
         self.preview_active=False
+        self.preview_hash=None
+        self.preview_changes=0
+        self.session.perception=False
+        if was_active:
+            # Revoke in-flight and queued grants before clearing the image.
+            self.cancel.set()
+            self.pending=type(self.pending)((item[0],item[1],None) for item in self.pending)
+            self.session.navigation.clear()
         self.preview_generation+=1
         self.live_timer.stop()
         self.preview_busy=False
         if hasattr(self,"preview_box"):
             self.preview_box.hide()
+            self.preview_image.clear()
         if hasattr(self,"live_btn"):
             self.live_btn.setText("Prévia ao vivo")
         if hasattr(self,"preview_status"):
@@ -549,10 +583,6 @@ class Chat(Desktop):
             self.state("Conversa contínua • fale naturalmente • clique para parar")
 
     def tick(self):
-        if self.session.perception and not self.paused and not self.closing:
-            from .perception import foreground
-            pair=foreground()
-            if pair: self.foreground_pair=pair
         playing=self.voice.proc
         super().tick()
         ended=playing is not None and self.voice.proc is None
@@ -598,8 +628,14 @@ class Chat(Desktop):
                 return
             self.preview_busy=False
             if kind=="live_frame":
+                from hashlib import sha256
+                frame_hash=sha256(e["png"]).digest()
+                if frame_hash==self.preview_hash:
+                    return
                 pix=QPixmap()
                 if pix.loadFromData(e["png"],"PNG"):
+                    self.preview_hash=frame_hash
+                    self.preview_changes+=1
                     self.preview_image.setPixmap(pix.scaled(self.preview_image.size(),Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.SmoothTransformation))
                     self.preview_status.setText("● AO VIVO · "+self.preview_target.title[:55])
                 else:

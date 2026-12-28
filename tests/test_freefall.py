@@ -8,6 +8,18 @@ from jarvis.tools import freefall_inspect_screen, _ensure_ollama, _stop_owned_ol
 
 
 class FreefallIntegration(unittest.TestCase):
+    def test_experimental_observer_is_never_an_agent_tool(self):
+        from jarvis.tools import build_registry
+        from jarvis.server import STATE
+        from jarvis.memory import Memory
+        mem=Memory(":memory:")
+        try:
+            with patch.object(Path,"is_file",return_value=True):
+                reg=build_registry(STATE/"workspace",mem)
+            self.assertNotIn("freefall_inspect_screen",reg.entries)
+        finally:
+            mem.close()
+
     def test_screen_inspection_uses_local_read_only_observer(self):
         evidence={"mode":"observe-only","injection":False,"provider":"ollama:qwen3.5:0.8b",
                   "capture":{"sent":[960,540]},"timing":{"total_s":12.3},"answer":"Tela de teste visível."}

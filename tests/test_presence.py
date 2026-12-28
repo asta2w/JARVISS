@@ -70,6 +70,23 @@ class Perception(unittest.TestCase):
         self.assertFalse(result["ok"])
         self.assertEqual(result["error"],"Resultado não confirmado. Não repita.")
 
+    def test_ocr_and_compact_control_observation_are_transportable(self):
+        from jarvis.core import observation_json
+        import json
+        evidence={"janela":"Editor","controles":[["Button","Abrir","enabled"]],"parcial":False}
+        packet=json.loads(observation_json({"ok":True,"evidence":evidence}))
+        self.assertEqual(packet["evidence"],evidence)
+
+    def test_visual_observation_checks_after_inference(self):
+        reg=Registry()
+        win=Window(11,22,"Editor")
+        vision=Mock(return_value="outdated")
+        attach_sight(reg,win,Event(),vision=vision)
+        with patch.object(Sight,"check",side_effect=[None,None,PermissionError()]),patch.object(Window,"png",return_value=b"png"):
+            result=reg.invoke("observe_screen",{"mode":"visual"})
+        self.assertFalse(result["ok"])
+        self.assertNotIn("outdated",str(result))
+
     def test_no_window_content_in_history(self):
         reg=Registry()
         attach_sight(reg,None,Event())

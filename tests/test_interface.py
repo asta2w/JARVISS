@@ -60,14 +60,25 @@ class Interface(unittest.TestCase):
 
     def test_chat_perception_is_on_demand_and_revocable(self):
         ui=self.chat
+        self.assertFalse(ui.session.perception)
+        self.assertIsNone(ui.sight_target())
+        target=Mock(title="Editor")
+        def shared():
+            ui.share=(target,None,False)
+        with patch.object(Desktop,"sharing",side_effect=shared):
+            ui.sharing()
+        self.assertIs(ui.preview_target,target)
+        ui.share=None  # one-shot attachment consumed
+        with patch.object(ui,"ask",return_value=True),patch.object(ui,"capture_live"):
+            ui.toggle_sight()
         self.assertTrue(ui.session.perception)
-        target=Mock()
+        self.assertIs(ui.sight_target(),target)
         ui.pending.append(("continue",None,target))
         ui.toggle_sight()
         self.assertFalse(ui.session.perception)
         self.assertIsNone(ui.pending[0][2])
-        ui.toggle_sight()
-        self.assertTrue(ui.session.perception)
+        self.assertIsNone(ui.sight_target())
+        self.assertTrue(ui.cancel.is_set())
 
     def test_live_preview_is_explicit_and_stoppable(self):
         ui=self.chat

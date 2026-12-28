@@ -127,7 +127,7 @@ class Session:
                 if png and not (window and combined):
                     from .tools import Registry
                     registry=Registry()  # Imagem avulsa é uma consulta somente leitura.
-                if self.perception and not window and not png and approve is not None:
+                if self.perception and target is not None and not window and not png and approve is not None:
                     from .perception import attach_sight
                     vision=(lambda png:self.describe_screen(engine,png,cancel)) if self.server.vision else None
                     attach_sight(registry,target,cancel,vision=vision)

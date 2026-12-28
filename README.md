@@ -1,4 +1,4 @@
-# JARVIS Local · 0.12.1
+# JARVIS Local · 0.12.2
 
 [Proposta de arquitetura integrada](docs/ARQUITETURA-COGNITIVA.md) · [Pesquisa técnica](docs/PESQUISA-COGNITIVA.md) · [Experimentos e migração](docs/EXPERIMENTOS-COGNITIVOS.md). Auditoria da versão 0.10.0, sem mudança no aplicativo.
 
@@ -6,7 +6,7 @@ Assistente pessoal para Windows. Conversa por texto, recebe ditado, lê resposta
 
 [M1 · Contratos de conclusão e esquecimento](docs/M1-CONTRATOS.md) · [M2 · Laboratório isolado e testes em português](docs/M2-LABORATORIO.md) · [M3 · Fidelidade da intenção](docs/M3-FIDELIDADE-INTENCAO.md) · [Modo Desktop Contínuo](docs/MODO-DESKTOP-CONTINUO.md)
 
-A versão 0.12.1 evolui a experiência Desktop Contínuo: chat completo, mini overlay flutuante, conversa por voz contínua, prévia visual local de uma janela selecionada e observação pontual com o Qwen multimodal local quando disponível. A versão 0.12.0 iniciou a experiência com o overlay e a voz contínua. A barra Companion anterior permanece disponível em modo separado. Após corrigir ou excluir uma memória, a sessão limpa a conversa e a fila e descarrega o modelo para invalidar o contexto. O próximo pedido pode ter carga fria. Planos antigos sem critério verificável precisam de revisão antes de concluir. O laboratório M2 não roda junto com o aplicativo.
+A versão 0.12.2 evolui a experiência Desktop Contínuo: chat completo, mini overlay flutuante, conversa por voz contínua, prévia visual local de uma janela selecionada e observação pontual com o Qwen multimodal local quando disponível. A versão 0.12.0 iniciou a experiência com o overlay e a voz contínua. A barra Companion anterior permanece disponível em modo separado. Após corrigir ou excluir uma memória, a sessão limpa a conversa e a fila e descarrega o modelo para invalidar o contexto. O próximo pedido pode ter carga fria. Planos antigos sem critério verificável precisam de revisão antes de concluir. O laboratório M2 não roda junto com o aplicativo.
 
 ## Abrir
 
@@ -22,6 +22,8 @@ Abra o executável mais recente na pasta do projeto ou use **Iniciar JARVIS.cmd*
 - Para abrir a barra Companion antiga, use `python -m jarvis --gui`. O chat completo agora é o modo padrão do iniciador.
 
 ## Chat completo
+
+A leitura visual de janela no chat inicia desativada. Use + para escolher a janela, depois Prévia ao vivo e confirme a sessão visual. A janela selecionada pode ser analisada sob demanda pelo mesmo motor multimodal; quadros repetidos não atualizam a prévia. Parar, pausar, remover compartilhamento ou fechar revoga a observação e elimina a imagem da prévia. Não há captura de tela inteira pelo agente nem carregamento de um segundo motor de visão. Freefall permanece experimento manual de pesquisa.
 
 O chat inicia o motor local e, havendo margem, o projetor de visão. **Shift + Enter** quebra a linha. A seleção do modelo é automática. O botão de mini janela recolhe o chat para um overlay flutuante sempre no topo; o overlay compartilha a mesma sessão, fila e motor. Reabrir restaura a conversa completa sem interromper o trabalho.
 

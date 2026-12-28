@@ -50,7 +50,7 @@ def resources():
     $ErrorActionPreference='Stop'
     $used=(Get-CimInstance Win32_PerfFormattedData_GPUPerformanceCounters_GPUAdapterMemory | Measure-Object DedicatedUsage -Sum).Sum
     if ($null -eq $used){throw 'GPU'}
-    $busy=@(Get-Process -Name 'llama-server','llama-bench','ollama','ollama_llama_server' -ErrorAction SilentlyContinue).Count
+    $busy=@(Get-Process -Name 'llama-server','llama-bench','ollama','ollama_llama_server','koboldcpp','koboldcpp-nocuda','llmster' -ErrorAction SilentlyContinue).Count
     $cpu=(Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime
     if ($null -eq $cpu){throw 'CPU'}
     $gpu=(Get-CimInstance Win32_PerfFormattedData_GPUPerformanceCounters_GPUEngine -Filter "Name LIKE '%engtype_3D'" | Measure-Object UtilizationPercentage -Sum).Sum

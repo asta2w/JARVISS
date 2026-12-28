@@ -1,3 +1,11 @@
+# JARVIS Local · 0.12.2 · 28/12/2026
+
+Correcao funcional e de privacidade: a selecao real de janela agora alimenta a previa; o chat comeca sem leitura visual, a sessao visual e confirmada e limitada a janela escolhida. Quadros repetidos sao ignorados na apresentacao. Revogacao invalida trabalho pendente e limpa a imagem. Freefall/Ollama nao e ferramenta do agente; o motor proprio processa a imagem. Corrigido transporte de controles compactos do Sight. Deteccao de motores concorrentes inclui KoboldCpp e llmster.
+
+- 202 testes automatizados aprovados na rodada anterior ao congelamento. Controle real: 6/6 tarefas aprovadas na maquete, duas ordens e verificacao por UIA. Uma tentativa anterior foi bloqueada pela margem da VRAM; KoboldCpp estava utilizando cerca de 5 GiB. Processo encerrado com autorizacao explicita, sem acesso aos arquivos em D:. Qwen 4B/llama.cpp continua usando blobs existentes.
+- M3.1: novo piloto de desenvolvimento com 40 casos sinteticos, quatro familias com 10 casos cada, JSON estrito e hashes. Sem revisao humana independente, sem familias reservadas ampliadas, sem promocao. Resultados reais serao registrados em rodada separada.
+- Testes fisicos de microfone, estabilidade prolongada, integracao geral e gates do roadmap continuam pendentes.
+
 # JARVIS Local · 0.12.1 · 28/12/2026
 
 0.12.1 acrescenta prévia visual contínua e local de uma janela explicitamente selecionada: captura em worker, nominalmente 1 FPS, sem enviar imagens automaticamente ao modelo, indicador de captura e parada imediata. Capturas atrasadas são descartadas por geração. Backend inicial reaproveita Access.exe/Pillow; não é ainda Windows.Graphics.Capture acelerado por GPU.

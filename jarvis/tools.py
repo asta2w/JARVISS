@@ -49,7 +49,7 @@ class Registry:
         if effect:
             self.effects.add(tool.name)
     def specs(self):
-        visible={"observe_screen","freefall_inspect_screen","local_time","system_info","discover_capabilities"} | self.revealed
+        visible={"observe_screen","local_time","system_info","discover_capabilities"} | self.revealed
         return [t.spec() for t in self.entries.values() if self.available(t.name)
                 and (not self.compact or self.observe or t.name in visible)]
     def invoke(self, name, args):
@@ -83,7 +83,7 @@ class Registry:
                 if names & {"list_files","read_text"}: self.revealed.update({"list_files","read_text"})
                 if names & {"list_apps","attach_window","activate_app"}:
                     self.revealed.update({"list_apps","attach_window","activate_app"})
-            if name.startswith("routine_") or name in ("adapt_style","search_research","activate_app","list_apps","remember","revise_memory","save_note","freefall_inspect_screen"):
+            if name.startswith("routine_") or name in ("adapt_style","search_research","activate_app","list_apps","remember","revise_memory","save_note"):
                 self.private=True
             return {"ok":True,"evidence":result,"ms":round((time.perf_counter()-start)*1000,3)}
         except Exception as exc:
@@ -231,9 +231,6 @@ def build_registry(workspace, memory, apps=None):
     r.add(Tool("list_files","Descobre arquivos. Liste a raiz e use read_text para obter o conteúdo.",{"path":"Use . por padrão ou nome da subpasta."},list_dir))
     r.add(Tool("read_text","Lê texto local no workspace autorizado, até 8 KiB.",{"path":"Caminho relativo."},read_text))
     r.add(Tool("search_memory","Recupera memórias explícitas do proprietário.",{"query":"Termos para recuperar."},memory.search))
-    if (Path(__file__).resolve().parents[1]/"research"/"Freefall-Windows-v3.0.0"/"source"/".venv"/"Scripts"/"python.exe").is_file():
-        r.add(Tool("freefall_inspect_screen","Observa a tela inteira com a captura local do Freefall e o Qwen do Ollama. Somente leitura; nunca injeta mouse/teclado.",
-                   {"task":"O que observar ou explicar na tela atual (máximo 800 caracteres).", "model":"qwen3.5:0.8b para rápido; qwen3.5:2b para análise visual mais cuidadosa."},freefall_inspect_screen))
     if apps:
         from .panel import launch
         r.add(Tool("launch_app","Abre apenas o painel de teste do JARVIS e verifica a janela.",

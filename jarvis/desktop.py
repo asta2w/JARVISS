@@ -251,6 +251,12 @@ class Desktop(QWidget):
         else:
             self.submit()
 
+    def sight_target(self):
+        if self.session.perception and not self.share:
+            from .perception import foreground,pin
+            return pin(foreground() or self.foreground_pair)
+        return None
+
     def submit(self):
         text=self.entry.text().strip()
         if not text or self.listening or self.paused:
@@ -260,10 +266,7 @@ class Desktop(QWidget):
             self.state("Fila cheia")
             return
         self.entry.clear()
-        target=None
-        if self.session.perception and not self.share:
-            from .perception import foreground,pin
-            target=pin(foreground() or self.foreground_pair)
+        target=self.sight_target()
         self.pending.append((text,self.share,target))
         self.share=None
         self.share_btn.setText("＋")
