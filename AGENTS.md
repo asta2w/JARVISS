@@ -16,3 +16,5 @@ Projeto novo; não restaurar projetos apagados. Dados antigos são hipóteses, n
 - Após falha, escolha alternativa fundamentada; não repita chamada idêntica com os mesmos argumentos na mesma tarefa.
 - Descoberta de capacidades deve refletir somente ferramentas registradas e nunca executar durante a descoberta.
 - Aprendizagem procedural e autoaperfeiçoamento exigem sandbox, testes, revisão, autorização e rollback; nunca promover automaticamente afirmações do modelo a memória pessoal.
+
+- Antes de retomar o desenvolvimento, leia [Documento Mestre de Visão e Engenharia](docs/JARVIS-DOCUMENTO-MESTRE.md) e [Roadmap Mestre](docs/JARVIS-ROADMAP-MESTRE.md). Siga o marco ativo e os gates de promoção; preserve as restrições permanentes acima e registre qualquer mudança de direção com evidência. Documentação de visão não comprova capacidade implementada.
