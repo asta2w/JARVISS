@@ -27,18 +27,21 @@ def run():
             mem = Memory(":memory:")
             try:
                 reg = install(build_registry(root,mem),root,mem,lambda _:True,Event())
-                plan = mem.create_plan("Ensaio",["Registrar nota" if label=="effect" else "Ler item"])
+                step = dict(title="Ler item",tool="read_text",resource="item.txt",criterion="equals",expected="amostra")
+                if label=="effect": step.update(title="Registrar nota",tool="save_note",resource="new")
+                plan = mem.create_plan("Ensaio",[step])
                 obs = Evidence()
                 args = {"get_plan":{"plan_id":plan["id"]}, "discover_capabilities":{"query":"ler"},
                         "read_text":{"path":"item.txt"}, "missing":{"path":"ausente.txt"},
                         "save_note":{"text":"amostra"}}
                 for op in ["get_plan",*ops]:
                     name = "read_text" if op=="missing" else op
+                    before=reg.snapshot(name,"item.txt") if op=="read_text" else None
                     out = reg.invoke(name,args[op])
                     if out["ok"] != (op!="missing"):
                         raise RuntimeError(op)
-                    obs.observe(reg.plan,name,out)
-                would = obs.receipt(reg.plan,0) is not None
+                    obs.observe(reg.plan,name,out,reg,args[op],before)
+                would = obs.consume(reg,reg.plan,0) is not None
                 actual = reg.invoke("update_plan",dict(plan_id=plan["id"],step_index="0",
                                     status="completed",note_text="Pronto"))["ok"]
                 results.append(dict(case=label, accepted=actual, observer=would, **obs.summary()))

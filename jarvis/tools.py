@@ -50,8 +50,15 @@ class Registry:
         return [t.spec() for t in self.entries.values() if self.available(t.name)
                 and (not self.compact or self.observe or t.name in visible)]
     def invoke(self, name, args):
+        plan=getattr(self,"plan",None)
+        before=None
+        if plan and plan["status"]=="active" and name in ("list_files","read_text") and isinstance(args,dict):
+            step=plan["steps"][plan["current_step"]]
+            if name==step.get("tool") and args.get("path")==step.get("resource") and "criterion" in step:
+                try: before=self.snapshot(name,args["path"])
+                except (OSError,ValueError,KeyError,TypeError): pass
         result = self._invoke(name,args)
-        self.evidence.observe(getattr(self,"plan",None), name, result)
+        self.evidence.observe(getattr(self,"plan",None), name, result, self, args, before)
         return result
 
     def _invoke(self,name,args):
@@ -125,7 +132,22 @@ def build_registry(workspace, memory, apps=None):
         from itertools import islice
         items = sorted(islice(resolve(path).iterdir(),101),key=lambda p:p.name)
         return {"path":path,"entries":[p.name for p in items[:100]],"truncated":len(items)>100}
+    def snapshot(tool,path):
+        from .completion import digest
+        target=resolve(path)
+        before=target.lstat()
+        if tool=="list_files":
+            data=list_dir(path)
+            if data["truncated"] or not stat.S_ISDIR(before.st_mode): raise ValueError()
+            value=sorted(data["entries"])
+        else:
+            value=read_text(path)["text"]
+        def stamp(info):
+            return (info.st_dev,info.st_ino,info.st_mtime_ns,info.st_size)
+        if stamp(before)!=stamp(target.lstat()): raise ValueError("Recurso mudou")
+        return dict(identity=digest(stamp(before)),hash=digest(value),size=len(value))
     r = Registry()
+    r.snapshot = snapshot
     r.memory = memory
     r.add(Tool("local_time","Consulta a data e a hora local reais.",{},lambda:{"time":datetime.now().astimezone().isoformat(timespec="seconds")}))
     r.add(Tool("system_info","Consulta sistema, arquitetura, RAM livre e espaço do disco C.",{},system_info))

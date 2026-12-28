@@ -33,12 +33,12 @@ class Replan(unittest.TestCase):
         self.file=self.root/"plan.db"
         self.m=Memory(self.file)
         self.addCleanup(self.m.close)
-        self.plan=self.m.create_plan("Avaliar opções",["Ler índice","Ler fonte"])
+        self.plan=self.m.create_plan("Avaliar opções",[dict(title="Ler índice",tool="list_files",resource=".",criterion="member",expected="plan.db"),"Ler fonte"])
         self.id=self.plan["id"]
         self.stop=Event()
         self.reg=install(build_registry(self.root,self.m),self.root,self.m,lambda text:True,self.stop)
         self.get=("get_plan",{"plan_id":self.id})
-        self.revise=("revise_plan",dict(plan_id=self.id,remaining_json='["Listar alternativas"]',reason="Fonte ausente"))
+        self.revise=("revise_plan",dict(plan_id=self.id,remaining_json=json.dumps([dict(title="Listar alternativas",tool="list_files",resource=".",criterion="member",expected="plan.db")]),reason="Fonte ausente"))
         self.fail=("read_text",{"path":"ausente.txt"})
 
     def mark(self,index):
@@ -76,7 +76,9 @@ class Replan(unittest.TestCase):
         self.assertEqual(len(list(self.root.glob("nota-*"))),1)
 
     def test_stale_and_completed(self):
-        current=self.m.update_plan(self.id,0,"completed","pronto")
+        self.reg.invoke(*self.get)
+        self.reg.invoke("list_files",{"path":"."})
+        current=self.reg.invoke(*self.mark(0))["evidence"]
         with self.assertRaises(ValueError): self.m.revise_plan(self.plan,["Novo"],"alterado",approved=True)
         with self.assertRaises(ValueError): self.m.update_plan(self.id,0,"pending")
         with self.assertRaises(PermissionError): self.m.revise_plan(current,["Novo"],"teste")

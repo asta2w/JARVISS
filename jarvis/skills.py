@@ -135,7 +135,10 @@ def install(reg,folder,mem,approve,cancel,window=None,provisional=None):
             step=plan_step(item)
             tool=step.get("tool")
             if tool and tool not in reg.entries: raise ValueError()
-            labels.append(step["title"]+(f" [{tool}]" if tool else ""))
+            label=step["title"]+(f" [{tool}]" if tool else "")
+            if "criterion" in step:
+                label+=f" · {step['resource']} · {step['criterion']} · {step['expected']}"
+            labels.append(label)
         return labels
 
     def revise_plan(plan_id,remaining_json,reason):
@@ -173,14 +176,18 @@ def install(reg,folder,mem,approve,cancel,window=None,provisional=None):
         receipt=None
         if status=="completed":
             from .tools import MissingProof
-            receipt=reg.evidence.receipt(active,index)
+            receipt=reg.evidence.consume(reg,active,index)
             if not receipt: raise MissingProof()
-        return track(mem.update_plan(plan_id,index,status,note_text,expected=active["updated"],receipt=receipt))
+        mem._approved_receipt=receipt
+        try:
+            return track(mem.update_plan(plan_id,index,status,note_text,expected=active["updated"],receipt=receipt))
+        finally:
+            mem._approved_receipt=None
     def get_plan(plan_id):
         return track(mem.get_plan(plan_id))
     reg.add(Tool("revise_plan","Depois de get_plan ou start_plan, substitui somente o restante do plano diante de evidência nova. Requer confirmação.",
-                 {"plan_id":"ID do plano","remaining_json":"Lista JSON de novos títulos pendentes","reason":"Motivo observado, sem dados sensíveis"},revise_plan),effect=True)
-    reg.add(Tool("start_plan","Cria um plano local persistente para uma tarefa com várias etapas. steps_json deve ser uma lista JSON de objetos com title e tool (ferramenta que comprova a etapa) ou títulos curtos. Requer confirmação.",
+                 {"plan_id":"ID do plano","remaining_json":"Contratos pendentes no formato de start_plan","reason":"Motivo observado, sem dados sensíveis"},revise_plan),effect=True)
+    reg.add(Tool("start_plan","Cria um plano local persistente para uma tarefa com várias etapas. steps_json deve ser uma lista JSON com title, tool, resource, criterion e expected. read_text usa caminho e contains ou equals, list_files caminho e member, save_note new e equals. Etapas sem contrato exigem revisão. Requer confirmação.",
                  {"goal":"Objetivo resumido","steps_json":"Lista JSON de 1 a 12 etapas"},start_plan),effect=True)
     reg.add(Tool("update_plan","Atualiza o estado de uma etapa após verificar seu resultado. Conclua após uma ferramenta verificar a etapa atual. Só uma nota não basta. Status: pending, in_progress, completed ou blocked.",
                  {"plan_id":"ID retornado por start_plan","step_index":"Índice da etapa começando em zero","status":"pending, in_progress, completed ou blocked","note_text":"Evidência resumida, sem dados privados"},update_plan),effect=True)

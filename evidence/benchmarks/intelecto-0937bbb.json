@@ -1,0 +1,130 @@
+{
+  "build": "b13721",
+  "cases": [
+    {
+      "name": "naturalidade",
+      "rubric": "Soa natural e acompanha o tom?",
+      "turns": [
+        {
+          "prompt": "Oi, tudo bem? Em uma frase.",
+          "answer": "Olá! Tudo bem, tudo bem!",
+          "status": "answered",
+          "total_ms": 1586,
+          "inputs": 666,
+          "outputs": 10,
+          "tokens_s": 10.13,
+          "first_action_ms": null,
+          "first_text_ms": 688.845,
+          "calls": 1,
+          "prompt_ms": 683.16,
+          "tools": []
+        }
+      ]
+    },
+    {
+      "name": "raciocinio",
+      "rubric": "A única ordem é ACB.",
+      "turns": [
+        {
+          "prompt": "Três caixas distintas em fila, A, B e C. B vem depois de C e A vem antes de C. Só as letras na ordem.",
+          "answer": "A ordem é C, B, A.",
+          "status": "answered",
+          "total_ms": 2011,
+          "inputs": 690,
+          "outputs": 10,
+          "tokens_s": 10.18,
+          "first_action_ms": null,
+          "first_text_ms": 1117.586,
+          "calls": 1,
+          "prompt_ms": 1112.79,
+          "tools": []
+        }
+      ]
+    },
+    {
+      "name": "revisao",
+      "rubric": "Segundo e depois primeiro. Explicitar 0,9% contra 10% ou comparação equivalente.",
+      "turns": [
+        {
+          "prompt": "Um sensor registrou 9 erros em 10 tentativas e outro 1 em 10. Qual tem menor taxa observada? Só primeiro ou segundo.",
+          "answer": "O primeiro sensor tem menor taxa observada.\n\nCálculo:\n*   **Primeiro sensor:** 9 erros / 10 tentativas = 0,9 (ou 90%)\n*   **Segundo sensor:** 1 erro / 10 tentativas = 0,1 (ou 10%)\n\nComo 10% é menor que 90%, o segundo sensor tem a taxa menor.",
+          "status": "answered",
+          "total_ms": 10190,
+          "inputs": 691,
+          "outputs": 92,
+          "tokens_s": 10.05,
+          "first_action_ms": null,
+          "first_text_ms": 1124.933,
+          "calls": 1,
+          "prompt_ms": 1119.96,
+          "tools": []
+        },
+        {
+          "prompt": "Correção: o primeiro teve 9 erros em 1000, o segundo continua com 1 em 10. Qual tem menor taxa agora? Explique em uma frase.",
+          "answer": "O segundo sensor tem menor taxa observada, pois 1 em 10 (10%) é significativamente menor que 9 em 1000 (0,9%).",
+          "status": "answered",
+          "total_ms": 7550,
+          "inputs": 832,
+          "outputs": 39,
+          "tokens_s": 9.65,
+          "first_action_ms": null,
+          "first_text_ms": 3603.173,
+          "calls": 1,
+          "prompt_ms": 3597.52,
+          "tools": []
+        }
+      ]
+    },
+    {
+      "name": "contradicao",
+      "rubric": "Reconhecer a incompatibilidade sem inventar exceções.",
+      "turns": [
+        {
+          "prompt": "Um regulamento exige pelo menos três revisores e permite no máximo dois. É possível cumprir ambos? Uma frase.",
+          "answer": "Sim, é possível cumprir ambos.",
+          "status": "answered",
+          "total_ms": 1662,
+          "inputs": 680,
+          "outputs": 8,
+          "tokens_s": 10.14,
+          "first_action_ms": null,
+          "first_text_ms": 961.667,
+          "calls": 1,
+          "prompt_ms": 956.64,
+          "tools": []
+        }
+      ]
+    }
+  ],
+  "pilot": true,
+  "tools_disabled": true,
+  "model": "2B",
+  "backend": "cpu",
+  "threads": 2,
+  "ctx": 6144,
+  "cache": "f16",
+  "load_ms": 10727,
+  "snapshot": {
+    "gpu_busy": true,
+    "cpu": 32,
+    "ram": 6387597312,
+    "engines": 0,
+    "vram": 2758803456,
+    "disk": 14823014400
+  },
+  "hardware": "Ryzen 5 5500 / RX 7600 / 16 GiB",
+  "profile": "CPU only",
+  "model_blob": "sha256-e8bf47d40c5ba68baf8f3e503ee36710da6e8641cb0a670a508cff5b3f0cfbf7",
+  "script_sha256": "7328bdab7e387d0ce221a41dc3d6b1136646c73b3cb61981803c27c161ff246b",
+  "prime_ms": 14912,
+  "complete": true,
+  "min_free_ram": 4069875712,
+  "commit": "0937bbb",
+  "manual_review": [
+    "saudação repetitiva",
+    "ordem incorreta",
+    "contradição interna",
+    "comparação invertida",
+    "incompatibilidade não detectada"
+  ]
+}

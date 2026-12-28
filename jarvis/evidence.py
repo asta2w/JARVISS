@@ -25,7 +25,7 @@ class Evidence:
         self.ticket = None
         self.reads = self.effects = self.failures = 0
 
-    def observe(self, plan, name, result):
+    def observe(self, plan, name, result, reg=None, args=None, before=None):
         if not result.get("ok"):
             self.ticket = None
             self.failures += 1
@@ -35,18 +35,27 @@ class Evidence:
             return
         kind = proof(name, result["evidence"])
         if not kind:
+            self.ticket=None
             return
         self.reads += kind == "read"
         self.effects += kind == "effect"
-        if plan and plan["status"] == "active":
-            self.ticket = (plan["id"], plan["updated"], plan["current_step"], name, kind)
+        self.ticket = None
+        if reg and plan and plan["status"] == "active":
+            from .completion import Receipt
+            try:
+                self.ticket=Receipt.issue(reg,plan,name,kind,args,result["evidence"])
+                if self.ticket and kind=="read" and before!=self.ticket.observation:
+                    self.ticket=None
+            except (OSError,ValueError,KeyError,TypeError):
+                pass
 
-    def receipt(self, plan, index):
-        if self.ticket and self.ticket[:3] == (plan["id"], plan["updated"], index):
-            expected = plan["steps"][index].get("tool")
-            if expected and expected != self.ticket[3]:
-                return None
-            return {"tool": self.ticket[3], "kind": self.ticket[4]}
+    def consume(self, reg, plan, index):
+        ticket,self.ticket=self.ticket,None
+        try:
+            if ticket and ticket.matches(reg,plan,index):
+                return ticket
+        except (OSError,ValueError,KeyError,IndexError):
+            pass
         return None
 
     def summary(self):

@@ -23,14 +23,15 @@ class Proof(unittest.TestCase):
             root=Path(folder)
             r=install(build_registry(root,m),root,m,lambda _:True,Event())
             start=r.invoke("start_plan", dict(goal="Teste",steps_json=json.dumps([
-                {"title":"Gravar","tool":"save_note"},"Validar"])))
+                {"title":"Gravar","tool":"save_note","resource":"new","criterion":"equals","expected":"sintético"},"Validar"])))
             ident=start["evidence"]["id"]
             args=dict(plan_id=ident,step_index="0",status="completed",note_text="Fiz")
             r.invoke("list_files",{"path":"."})
             self.assertFalse(r.invoke("update_plan",args)["ok"])
             r.invoke("save_note",{"text":"sintético"})
             step=r.invoke("update_plan",args)["evidence"]["steps"][0]
-            self.assertEqual(step["receipt"],dict(kind="effect",tool="save_note"))
+            self.assertEqual(step["receipt"]["kind"],"effect")
+            self.assertEqual(step["receipt"]["tool"],"save_note")
             self.assertFalse(r.invoke("update_plan",dict(args,step_index="1"))["ok"])
 
     def test_chat(self):

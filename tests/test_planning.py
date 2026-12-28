@@ -23,7 +23,7 @@ class PlanningTests(unittest.TestCase):
         self.approved = True
         result = self.registry.invoke("start_plan", {
             "goal": "Preparar ambiente de desenvolvimento",
-            "steps_json": json.dumps(["Inventariar", "Validar dependências", "Executar testes"])
+            "steps_json": json.dumps([dict(title=t,tool="list_files",resource=".",criterion="member",expected="memory.db") for t in ("Inventariar", "Validar dependências", "Executar testes")])
         })
         self.assertTrue(result["ok"])
         plan_id = result["evidence"]["id"]

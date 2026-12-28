@@ -43,6 +43,9 @@ def style_pair(text):
 
 def plan_step(item):
     step={"status":"pending","note":""}
+    if isinstance(item,dict) and "criterion" in item:
+        from .completion import Contract
+        return Contract.parse(item).step()
     if isinstance(item,dict):
         if set(item)!={"title","tool"} or not isinstance(item["tool"],str) or not item["tool"].isidentifier():
             raise ValueError("Contrato inválido")
@@ -80,6 +83,7 @@ class Memory:
         self.db.execute("INSERT OR IGNORE INTO context_revision VALUES(1,0)")
         self.db.execute("""CREATE TABLE IF NOT EXISTS plan_sources(
             plan TEXT, source INTEGER, created TEXT, PRIMARY KEY(plan,source,created))""")
+        self.db.execute("CREATE TABLE IF NOT EXISTS consumed_receipts(uid TEXT PRIMARY KEY)")
         self.sources=set()
         self.index_revision=None
         from .consolidation import setup
@@ -149,11 +153,22 @@ class Memory:
         if any(s["status"]!="completed" for s in steps[:step_index]):
             raise ValueError("Conclua as etapas anteriores primeiro")
         steps[step_index].update(status=status,note=note)
-        if receipt is not None:
-            steps[step_index]["receipt"]=receipt
+        if status=="completed":
+            from .completion import Receipt, binding
+            if (not isinstance(receipt,Receipt) or receipt.step!=step_index
+                or receipt.scope!=binding(self.get_plan(ident))
+                or getattr(self,"_approved_receipt",None) is not receipt):
+                raise ValueError("Prova ausente ou inválida")
+            self._approved_receipt=None
+            steps[step_index]["receipt"]=receipt.record()
+        elif receipt is not None:
+            raise ValueError("Prova fora de conclusão")
         current=next((i for i,s in enumerate(steps) if s["status"] in ("pending","in_progress","blocked")),len(steps))
         plan_status="completed" if all(s["status"]=="completed" for s in steps) else "blocked" if any(s["status"]=="blocked" for s in steps) else "active"
         with self.db:
+            if receipt and self.db.execute("INSERT OR IGNORE INTO consumed_receipts VALUES(?)",
+                                           (receipt.uid,)).rowcount!=1:
+                raise ValueError("Prova já utilizada")
             self.link_plan(ident)
             changed=self.db.execute("UPDATE task_plans SET steps=?,current_step=?,status=?,updated=? WHERE id=? AND updated=?",
                             (json.dumps(steps,ensure_ascii=False),current,plan_status,datetime.now(timezone.utc).isoformat(),ident,row[2]))
@@ -175,7 +190,10 @@ class Memory:
         replacement=[plan_step(item) for item in remaining]
         def titles(rows): return [" ".join(r["title"].casefold().split()) for r in rows]
         names=titles(replacement)
-        if names==titles(previous) or len(set(names))!=len(names) or set(names)&set(titles(prefix)):
+        def criteria(rows):
+            return [tuple(item.get(k) for k in ("criterion","resource","expected","tool")) for item in rows]
+        if ((names==titles(previous) and criteria(previous)==criteria(replacement))
+                or len(set(names))!=len(names) or set(names)&set(titles(prefix))):
             raise ValueError("Rota repetida ou já concluída")
         ident=plan["id"]
         now=datetime.now(timezone.utc).isoformat()
