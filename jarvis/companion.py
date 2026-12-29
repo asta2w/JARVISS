@@ -1,5 +1,6 @@
 """Barra local com ativação por voz e percepção sob demanda."""
 from PySide6.QtCore import Qt,QTimer,QSize
+from PySide6.QtWidgets import QLabel
 import time
 from .desktop import Desktop,STYLE
 from .visual import icon
@@ -42,6 +43,13 @@ class Companion(Desktop):
         self.mic.setAccessibleName("Conversa por voz")
         self.entry.textChanged.connect(self.controls)
         self.controls()
+        self.caption=QLabel()
+        self.caption.setTextFormat(Qt.TextFormat.PlainText)
+        self.caption.setFixedHeight(30)
+        self.caption.setMinimumWidth(0)
+        self.caption.setStyleSheet("background:#191c26;color:#bdeee4;border-radius:12px;padding:0 12px")
+        self.layout().insertWidget(1,self.caption)
+        self.caption.hide()
         self.setMinimumWidth(420)
         self.resize(458,60 if not interrupted else 418)
         self.position()
@@ -98,6 +106,7 @@ class Companion(Desktop):
     def user_line(self,text):
         self.task_load=0
         super().user_line(text)
+        self.preview(text)
 
     def save_stats(self,data):
         try: diagnostic(dict(data,interface="barra"))
@@ -117,7 +126,21 @@ class Companion(Desktop):
         else:
             self.entry.setPlaceholderText("Ouvindo…  Esc para parar" if self.listening else "Converse com o JARVIS")
 
+    def reveal_request(self):
+        # Only the orb or menu opens the transcript.
+        pass
+
+    def preview(self,text):
+        if self.panel.isVisible(): return
+        text=" ".join(text.split())
+        self.caption.setText(self.caption.fontMetrics().elidedText(
+            text,Qt.TextElideMode.ElideRight,max(80,self.width()-40)))
+        self.caption.setVisible(bool(text))
+        self.layout().activate()
+        self.resize(self.width(),97 if text else 60)
+
     def expand(self,show=True):
+        if hasattr(self,"caption"): self.caption.hide()
         if self.warming and show: return
         super().expand(show)
         if not show: self.resize(self.width(),60)
@@ -212,8 +235,6 @@ class Companion(Desktop):
             self.state("Pronto" if e["ok"] else "Preparação interrompida")
             if self.pending and not self.paused: self.expand()
             return
-        if e["event"]=="tool_start" and e["tool"]=="observe_screen":
-            self.expand()
         if e["event"]=="result" and e["status"]!="answered":
             self.conversation=False
         if kind=="transcript" and getattr(self,"typed_after_audio",False):
@@ -227,6 +248,12 @@ class Companion(Desktop):
             self.state("Texto preservado. Conversa por voz encerrada.")
             return
         super().handle(e)
+        if kind in ("context_revoked","world_scope_changed"):
+            self.preview("")
+        elif kind=="result":
+            self.preview(e.get("answer") or self.status.text())
+        elif kind in ("inference_start","tool_start","loading","approval"):
+            self.preview(self.status.text())
 
     def closeEvent(self,event):
         self.disarm()

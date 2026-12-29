@@ -257,11 +257,14 @@ class Desktop(QWidget):
             return pin(foreground() or self.foreground_pair)
         return None
 
+    def reveal_request(self):
+        self.expand()
+
     def submit(self):
         text=self.entry.text().strip()
         if not text or self.listening or self.paused:
             return
-        self.expand()
+        self.reveal_request()
         if len(self.pending)>=4:
             self.state("Fila cheia")
             return
