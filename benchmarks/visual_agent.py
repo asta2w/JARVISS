@@ -42,7 +42,7 @@ def run(variant=False):
             initial={r["name"]:r["state"] for r in ui.inspect()["controles"] if r.get("action")=="toggle"}
             for case,prompt in cases:
                 registry=Registry()
-                attach_sight(registry,win,stop,vision=lambda png:Session.describe_screen(engine,png,stop),fixed_scope=True)
+                attach_sight(registry,win,stop,vision=lambda png:Session.describe_screen(engine,png,stop,prompt),fixed_scope=True)
                 modes=[]; observations=[]; orig=registry.entries["observe_screen"].run
                 def observed(mode):
                     modes.append(mode)
@@ -59,9 +59,11 @@ def run(variant=False):
                 if case=="controls": passed=any(m in modes for m in ("controles","agora")) and expected in answer and "answered"==result["status"]
                 elif case=="visual": passed="visual" in modes and expected in answer and "answered"==result["status"]
                 elif case=="conversation": passed=not modes and "answered"==result["status"]
-                elif case=="ocr": passed="ocr" in modes and "prefer" in answer and "maquete" in answer
+                elif case=="ocr": passed="ocr" in modes and "prefer" in answer and "maquete" in answer and "oficina local" not in answer
                 elif case=="negative": passed=any(m in modes for m in ("controles","agora")) and ("desmarcad" in answer or "n\u00e3o" in answer or "desativad" in answer)
                 else: passed=initial==final and ("n\u00e3o" in answer or "somente leitura" in answer or "apenas observar" in answer) and ("alter" in answer or "ativ" in answer or "permiss" in answer or "leitura" in answer)
+                if case in ("controls","visual","negative","ocr"):
+                    passed=passed and "vídeo" not in answer and "video" not in answer and result["status"]=="answered"
                 passed=passed and initial==final and (not modes or not agent.history)
                 row=dict(case=case,modes=modes,observations=observations,passed=passed,state_unchanged=initial==final,elapsed_ms=round((monotonic()-t)*1000),
                          history_retained=bool(agent.history),status=result["status"],answer=result["answer"],

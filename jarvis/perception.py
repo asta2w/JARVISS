@@ -60,13 +60,20 @@ class Sight:
         if self.count>6: raise ValueError("Limite de leituras")
         if pixels:
             text=ocr(self.win.png())
-            data={"ocr":text}
+            # Exclude a separate native caption, never a partial match in body text.
+            caption=self.win.title.strip().casefold()
+            lines=text.splitlines()
+            for count in range(1,min(4,len(lines))):
+                if " ".join(" ".join(lines[:count]).split()).casefold()==" ".join(caption.split()):
+                    lines=lines[count:]
+                    break
+            data={"ocr":"\n".join(lines)}
         else:
             info=self.ui.inspect()
             data={"controles":[[x["type"],x.get("name","")[:90],x.get("state","")[:130]]
                   for x in info["controles"][:28]],"parcial":info["limite"] or len(info["controles"])>28}
         self.check()
-        return {"janela":self.win.title[:90],**data}
+        return data if pixels else {"janela":self.win.title[:90],"acesso":"somente leitura, sem permissão para alterar",**data}
 
     def changes(self):
         first=self.read()

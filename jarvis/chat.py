@@ -130,6 +130,15 @@ def diagnostic(data):
         f.write(json.dumps({"at":datetime.now().isoformat(timespec="seconds"),**data},ensure_ascii=False)+"\n")
 
 
+def delivery_label(result):
+    if result.get("status")=="unconfirmed" or result.get("delivery")=="unconfirmed":
+        return "Entrega não comprovada"
+    if result.get("status")!="answered":
+        return {"denied":"Permissão recusada","cancelled":"Cancelado",
+                "vision_deferred":"Visão adiada"}.get(result.get("status"),"Interrompido")
+    return "Etapas verificadas" if result.get("delivery")=="steps_verified" else "Resposta gerada"
+
+
 class Chat(Desktop):
     def __init__(self,interrupted=0,auto=True):
         self.active=False
@@ -140,6 +149,7 @@ class Chat(Desktop):
         self.session.perception=False
         self.foreground_pair=None
         self.compact=False
+        self.tool_health={}
         self.overlay=MiniOverlay(self)
         self.preview_target=None
         self.preview_active=False
@@ -305,6 +315,8 @@ class Chat(Desktop):
         right.addWidget(label("DESEMPENHO","section"))
         self.engine_label=label("Motor em repouso","subtitle")
         right.addWidget(self.engine_label)
+        self.health=label("Ferramentas · aguardando catálogo")
+        right.addWidget(self.health)
         self.graph=Signal()
         right.addWidget(self.graph)
         right.addWidget(label("Texto recebido   ·   caracteres / 250 ms"))
@@ -621,6 +633,9 @@ class Chat(Desktop):
             self.audio.hide()
             self.pages.setCurrentIndex(0)
             self.events.clear()
+            self.tool_health.clear()
+            self.health.setText("Ferramentas · aguardando catálogo")
+            self.health.setToolTip("")
             self.graph.reset()
             for value in self.metrics.values():
                 value.setText("—")
@@ -633,6 +648,19 @@ class Chat(Desktop):
             self.log("Diagnóstico não gravado")
 
     def handle(self,e):
+        # Scope changes with each request. Keep no arguments, content or window names.
+        if e["event"]=="catalog":
+            self.tool_health={name:"sem teste" for name in e["names"]}
+        elif e["event"]=="tool_end" and e["tool"] in self.tool_health:
+            self.tool_health[e["tool"]]="ok" if e["ok"] else "falhou ou foi recusada"
+        if e["event"] in ("catalog","tool_end"):
+            tested=list(self.tool_health.values())
+            self.health.setText(f"{len(tested)} no escopo · {tested.count('ok')} ok · {tested.count('falhou ou foi recusada')} falhas/recusas")
+            self.health.setToolTip("\n".join(f"{name} · {status}" for name,status in self.tool_health.items()))
+        elif e["event"]=="context_revoked":
+            self.tool_health.clear()
+            self.health.setText("Ferramentas · contexto revogado")
+            self.health.setToolTip("")
         kind=e["event"]
         if kind in ("live_frame","live_error"):
             if e.get("generation")!=self.preview_generation or not self.preview_active:
@@ -713,5 +741,5 @@ class Chat(Desktop):
             if stats["first_text_ms"] is not None:
                 stats["first_text_ms"]+=self.task_load
             self.save_stats(dict(type="turn",delivery=e.get("delivery"),evidence=e.get("evidence_counts"),model=self.session.server.model,status=e["status"],total_ms=elapsed,load_ms=self.task_load,**stats))
-            self.log("Concluído" if e["status"]=="answered" else "Interrompido")
+            self.log(delivery_label(e))
         super().handle(e)

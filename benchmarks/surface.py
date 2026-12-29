@@ -7,7 +7,11 @@ app=QApplication([])
 win=QWidget()
 win.setWindowTitle("Oficina local • demonstração")
 layout=QVBoxLayout(win)
-layout.addWidget(QLabel("Preferências da maquete"))
+if "other_title" in sys.argv:
+    win.setWindowTitle("Oficina local • arquivo")
+    layout.addWidget(QLabel("Inventário de peças"))
+else:
+    layout.addWidget(QLabel("Preferências da maquete"))
 names=["Exibir grade","Mostrar legendas","Sincronizar relógio"]
 if "reverse" in sys.argv:
     names.reverse()
@@ -48,7 +52,7 @@ for name in names:
     layout.addWidget(box)
     if name=="Painel avançado": box.toggled.connect(child.setVisible)
 if "dynamic" in sys.argv: layout.addWidget(child)
-win.resize(380,210)
+win.resize(510,260) if "other_title" in sys.argv else win.resize(380,210)
 win.show()
 QTimer.singleShot(120000,app.quit)
 app.exec()

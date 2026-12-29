@@ -50,7 +50,7 @@ class MiniOverlay(QWidget):
         row.addWidget(self.entry, 1)
         self.mic = QPushButton("🎙")
         self.mic.setToolTip("Iniciar ou parar conversa contínua")
-        self.mic.clicked.connect(lambda: self.owner.toggle_conversation())
+        self.mic.clicked.connect(lambda: self.owner.listen())
         row.addWidget(self.mic)
         self.submit_button = QPushButton("↑")
         self.submit_button.setObjectName("accent")

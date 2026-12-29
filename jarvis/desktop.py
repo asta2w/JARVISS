@@ -291,7 +291,7 @@ class Desktop(QWidget):
                     self.queue.put({"event":"priming"})
                     start=time.monotonic()
                     try:
-                        self.session.prime(self.cancel)
+                        self.session.prime(self.cancel,self.queue.put)
                         self.queue.put({"event":"primed","ms":round(1000*(time.monotonic()-start))})
                     except Exception:
                         if self.cancel.is_set():

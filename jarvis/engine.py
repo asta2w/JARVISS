@@ -61,7 +61,9 @@ class LocalEngine:
             if callback is not None:
                 self.timings = {}
                 return parse_stream(response, callback, self.timings)
-            choice = json.loads(response.read(4_000_000))["choices"][0]
+            payload=json.loads(response.read(4_000_000))
+            choice=payload["choices"][0]
+            self.last_usage={**(payload.get("timings") or {}),**(payload.get("usage") or {})}
             if prime:
                 return None
             msg = choice["message"]
