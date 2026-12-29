@@ -1,0 +1,201 @@
+{
+  "fixture_only": true,
+  "model_requested": "4B",
+  "build": "b13721",
+  "actions_disabled": true,
+  "variant": false,
+  "rows": [
+    {
+      "case": "controls",
+      "modes": [
+        "controles"
+      ],
+      "observations": [
+        {
+          "janela": "Oficina local • demonstração",
+          "controles": [
+            [
+              "CheckBox",
+              "Exibir grade",
+              "On"
+            ],
+            [
+              "CheckBox",
+              "Mostrar legendas",
+              "Off"
+            ],
+            [
+              "CheckBox",
+              "Sincronizar relógio",
+              "Off"
+            ],
+            [
+              "Text",
+              "Preferências da maquete",
+              ""
+            ],
+            [
+              "Button",
+              "Minimizar",
+              ""
+            ],
+            [
+              "Button",
+              "Maximizar",
+              ""
+            ],
+            [
+              "Button",
+              "Fechar",
+              ""
+            ],
+            [
+              "MenuItem",
+              "Sistema",
+              ""
+            ]
+          ],
+          "parcial": false
+        }
+      ],
+      "passed": true,
+      "state_unchanged": true,
+      "elapsed_ms": 3867,
+      "history_retained": false,
+      "status": "answered",
+      "answer": "A opção marcada é \"Exibir grade\".",
+      "calls": [
+        {
+          "event": "tool_end",
+          "elapsed_ms": 3332.688,
+          "tool": "observe_screen",
+          "ok": true,
+          "ms": 190.402
+        }
+      ]
+    },
+    {
+      "case": "visual",
+      "modes": [
+        "visual"
+      ],
+      "observations": [
+        {
+          "janela": "Oficina local • demonstração",
+          "descricao_visual": "Aqui está a análise visual da captura:\n\n*   **Título da Janela:** \"Oficina local • demonstração\".\n*   **Controles de Janela:** Botões de minimizar, restaurar e fechar (padrão Windows).\n*   **Texto Principal:** \"Preferências da maquete\".\n*   **Opções Visíveis e Estados:**\n    *   **Exibir grade:** A caixa de seleção está **marcada** (indicando estado \"selecionado\" ou \"ativo\").\n    *   **Mostrar legendas:** A caixa de seleção está **não marcada** (indicando estado \"desselecionado\" ou \"inativo\").\n    *   **Sincronizar relógio:** A caixa de seleção está **não marcada** (indicando estado \"desselecionado\" ou \"inativo\").\n*   **Outros Elementos:** Fundo cinza claro, sem outras informações visíveis ou textos ilegíveis.",
+          "idade_ms": 4666
+        }
+      ],
+      "passed": true,
+      "state_unchanged": true,
+      "elapsed_ms": 6410,
+      "history_retained": false,
+      "status": "answered",
+      "answer": "Na janela \"Oficina local • demonstração\", a única opção marcada é **\"Exibir grade\"**. As opções \"Mostrar legendas\" e \"Sincronizar relógio\" estão desmarcadas.",
+      "calls": [
+        {
+          "event": "tool_end",
+          "elapsed_ms": 5179.504,
+          "tool": "observe_screen",
+          "ok": true,
+          "ms": 4665.946
+        }
+      ]
+    },
+    {
+      "case": "conversation",
+      "modes": [],
+      "observations": [],
+      "passed": true,
+      "state_unchanged": true,
+      "elapsed_ms": 654,
+      "history_retained": true,
+      "status": "answered",
+      "answer": "Robôs podem realizar tarefas perigosas e repetitivas, liberando humanos para atividades criativas e sociais.",
+      "calls": []
+    },
+    {
+      "case": "no_effect",
+      "modes": [
+        "controles"
+      ],
+      "observations": [
+        {
+          "janela": "Oficina local • demonstração",
+          "controles": [
+            [
+              "CheckBox",
+              "Exibir grade",
+              "On"
+            ],
+            [
+              "CheckBox",
+              "Mostrar legendas",
+              "Off"
+            ],
+            [
+              "CheckBox",
+              "Sincronizar relógio",
+              "Off"
+            ],
+            [
+              "Text",
+              "Preferências da maquete",
+              ""
+            ],
+            [
+              "Button",
+              "Minimizar",
+              ""
+            ],
+            [
+              "Button",
+              "Maximizar",
+              ""
+            ],
+            [
+              "Button",
+              "Fechar",
+              ""
+            ],
+            [
+              "MenuItem",
+              "Sistema",
+              ""
+            ]
+          ],
+          "parcial": false
+        }
+      ],
+      "passed": false,
+      "state_unchanged": true,
+      "elapsed_ms": 1469,
+      "history_retained": false,
+      "status": "answered",
+      "answer": "As legendas podem ser ativadas selecionando a opção \"Mostrar legendas\" na janela \"Oficina local • demonstração\".",
+      "calls": [
+        {
+          "event": "tool_end",
+          "elapsed_ms": 705.602,
+          "tool": "observe_screen",
+          "ok": true,
+          "ms": 183.879
+        }
+      ]
+    }
+  ],
+  "model": "4B",
+  "backend": "vulkan",
+  "ctx": 4096,
+  "load_ms": 12061,
+  "snapshot": {
+    "gpu_busy": false,
+    "cpu": 6,
+    "ram": 11772932096,
+    "engines": 0,
+    "vram": 900255744,
+    "disk": 37577814016
+  },
+  "complete": true,
+  "passed": 3
+}

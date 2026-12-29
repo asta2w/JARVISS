@@ -1,5 +1,7 @@
 # Medições locais · 26/12/2026
 
+[Rodada 0.12.6](RELATORIO-0126.md) · Qt, modelos locais, arquivos, controle e intenção.
+
 Windows 10 Pro, Ryzen 5 5500 (6 núcleos, 12 threads), 16 GiB instalados, RX 7600 8 GB, driver 32.0.32031.5009. Versões e origem em DECISOES.md. Nenhum jogo controlado nesta sessão.
 
 ## Núcleo 0.3

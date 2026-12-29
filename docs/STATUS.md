@@ -1,4 +1,10 @@
-# JARVIS Local - 0.12.5 - 28/12/2026
+# JARVIS Local · 0.12.6
+
+## 0.12.6 em desenvolvimento
+
+[Relatório integrado](RELATORIO-0126.md) · 225 testes, build local verificado, 16/19 verificações automáticas no percurso de referência. M3 continua aberto.
+
+## Histórico 0.12.5
 
 [Registro vivo de falhas e pendências](FALHAS-E-PENDENCIAS.md): triagem por prioridade, evidência de falhas e correções riscadas somente após reteste.
 

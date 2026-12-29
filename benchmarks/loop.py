@@ -24,13 +24,16 @@ def limited(*args, **kwargs):
 install=skills.install
 
 
-def run():
+CONTEXT_RULE="""Quando a mensagem já fornece os fatos para responder, use esses fatos diretamente, sem consultar memória. Distingua nomes completos mesmo quando um contém o outro. Aplique as correções mais recentes antes de responder. Uma busca vazia não invalida o que o usuário disse. Não transforme uma hipótese em permissão de ação."""
+
+
+def run(candidate=False):
     app=QApplication(["integration"])
     base=ROOT/"results"
     base.mkdir(exist_ok=True)
     dest=base/f"loop-{time_ns()}.json"
     rows=[]
-    report=dict(version=__version__,build=BUILD,synthetic=True,restricted=True,rows=rows)
+    report=dict(version=__version__,build=BUILD,synthetic=True,candidate=candidate,restricted=True,rows=rows)
     with TemporaryDirectory(dir=base) as folder, patch("jarvis.session.STATE",Path(folder)), \
          patch("jarvis.skills.install",limited),patch("jarvis.chat.diagnostic"):
         workspace=Path(folder)/"workspace"
@@ -38,6 +41,9 @@ def run():
         source=workspace/"mapa.txt"
         source.write_text("Norte = 17\nSul = 46",encoding="utf8")
         ui=Chat(auto=False)
+        if candidate:
+            original=ui.session.contract
+            ui.session.contract=lambda mem: original(mem)+"\n"+CONTEXT_RULE
         ui.speak=False
         ui.show()
         events=[]
@@ -129,7 +135,11 @@ def run():
                 ui.preview_active=True
                 ask(5,"new_layout","Use OCR. Responda apenas com o título interno do painel, não a barra da janela.")
                 ui.stop_live_preview()
-            report["complete"]=len(rows)==19
+            if candidate:
+                ask(5,"transfer","Considere apenas esta hipótese. Atlas Verde tem 83 caixas. Atlas tem 29. Quantas caixas tem Atlas?")
+                ask(5,"transfer_swap","Eles trocaram todas as caixas entre si. Qual é a quantidade atual do Atlas Verde?")
+                ask(5,"transfer_return","Após a troca, some 5 ao total do Atlas. Responda apenas com o número.")
+            report["complete"]=len(rows)==(22 if candidate else 19)
         finally:
             ui.session.close()
             ui.overlay.hide()
@@ -139,4 +149,5 @@ def run():
 
 
 if __name__=="__main__":
-    run()
+    import sys
+    run("--candidate" in sys.argv)

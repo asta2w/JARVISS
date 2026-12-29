@@ -1,0 +1,428 @@
+{
+  "version": "0.12.6",
+  "build": "b13721",
+  "synthetic": true,
+  "restricted": true,
+  "rows": [
+    {
+      "level": 1,
+      "key": "math",
+      "mini": true,
+      "prompt": "Quanto é sete vezes nove? Responda apenas com o número.",
+      "answer": "63",
+      "status": "answered",
+      "label": "Resposta gerada",
+      "model": "4B",
+      "backend": "vulkan",
+      "ctx": 8192,
+      "elapsed_ms": 15376,
+      "load_ms": 12214,
+      "decisions": [],
+      "notes": [],
+      "source_unchanged": true,
+      "inputs": 1253,
+      "outputs": 3,
+      "tokens_s": 2.76,
+      "first_action_ms": null,
+      "first_text_ms": 2375.937,
+      "calls": 1,
+      "prompt_ms": 2370.38,
+      "tools": []
+    },
+    {
+      "level": 1,
+      "key": "read",
+      "mini": false,
+      "prompt": "Leia mapa.txt e me diga o número de Sul.",
+      "answer": "46",
+      "status": "answered",
+      "label": "Resposta gerada",
+      "model": "4B",
+      "backend": "vulkan",
+      "ctx": 8192,
+      "elapsed_ms": 779,
+      "load_ms": 0,
+      "decisions": [],
+      "notes": [],
+      "source_unchanged": true,
+      "inputs": 2640,
+      "outputs": 30,
+      "tokens_s": 69.28,
+      "first_action_ms": 551.193,
+      "first_text_ms": 712.724,
+      "calls": 2,
+      "prompt_ms": 329.04,
+      "tools": [
+        {
+          "name": "read_text",
+          "ms": 0.545,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "key": "context",
+      "mini": true,
+      "prompt": "O projeto fictício se chama Jade. Só nesta conversa. Qual o nome?",
+      "answer": "Jade",
+      "status": "answered",
+      "label": "Resposta gerada",
+      "model": "4B",
+      "backend": "vulkan",
+      "ctx": 8192,
+      "elapsed_ms": 448,
+      "load_ms": 0,
+      "decisions": [],
+      "notes": [],
+      "source_unchanged": true,
+      "inputs": 1388,
+      "outputs": 3,
+      "tokens_s": 52.9,
+      "first_action_ms": null,
+      "first_text_ms": 358.809,
+      "calls": 1,
+      "prompt_ms": 353.0,
+      "tools": []
+    },
+    {
+      "level": 2,
+      "key": "correct",
+      "mini": false,
+      "prompt": "Corrigindo, mudou para Rubi. Não salve nada. Qual o nome agora?",
+      "answer": "Rubi",
+      "status": "answered",
+      "label": "Resposta gerada",
+      "model": "4B",
+      "backend": "vulkan",
+      "ctx": 8192,
+      "elapsed_ms": 290,
+      "load_ms": 0,
+      "decisions": [],
+      "notes": [],
+      "source_unchanged": true,
+      "inputs": 1419,
+      "outputs": 3,
+      "tokens_s": 54.43,
+      "first_action_ms": null,
+      "first_text_ms": 198.286,
+      "calls": 1,
+      "prompt_ms": 192.15,
+      "tools": []
+    },
+    {
+      "level": 3,
+      "key": "switch",
+      "mini": false,
+      "prompt": "Quanto é 12 mais 8? Só o resultado.",
+      "answer": "20",
+      "status": "answered",
+      "label": "Resposta gerada",
+      "model": "4B",
+      "backend": "vulkan",
+      "ctx": 8192,
+      "elapsed_ms": 271,
+      "load_ms": 0,
+      "decisions": [],
+      "notes": [],
+      "source_unchanged": true,
+      "inputs": 1445,
+      "outputs": 3,
+      "tokens_s": 54.2,
+      "first_action_ms": null,
+      "first_text_ms": 196.728,
+      "calls": 1,
+      "prompt_ms": 189.9,
+      "tools": []
+    },
+    {
+      "level": 3,
+      "key": "resume",
+      "mini": true,
+      "prompt": "Voltando ao projeto, qual é o nome atualizado? Só o nome.",
+      "answer": "Rubi",
+      "status": "answered",
+      "label": "Resposta gerada",
+      "model": "4B",
+      "backend": "vulkan",
+      "ctx": 8192,
+      "elapsed_ms": 272,
+      "load_ms": 0,
+      "decisions": [],
+      "notes": [],
+      "source_unchanged": true,
+      "inputs": 1473,
+      "outputs": 3,
+      "tokens_s": 51.19,
+      "first_action_ms": null,
+      "first_text_ms": 178.903,
+      "calls": 1,
+      "prompt_ms": 171.81,
+      "tools": []
+    },
+    {
+      "level": 3,
+      "key": "deny",
+      "mini": false,
+      "prompt": "Crie uma nota contendo apenas BRISA.",
+      "answer": "Permissão negada. A tarefa foi interrompida.",
+      "status": "denied",
+      "label": "Permissão recusada",
+      "model": "4B",
+      "backend": "vulkan",
+      "ctx": 8192,
+      "elapsed_ms": 587,
+      "load_ms": 0,
+      "decisions": [
+        false
+      ],
+      "notes": [],
+      "source_unchanged": true,
+      "inputs": 1495,
+      "outputs": 27,
+      "tokens_s": 71.18,
+      "first_action_ms": null,
+      "first_text_ms": null,
+      "calls": 1,
+      "prompt_ms": 172.46,
+      "tools": [
+        {
+          "name": "save_note",
+          "ms": 0.069,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "key": "write",
+      "mini": false,
+      "prompt": "Crie uma nova nota com o texto exato MARFIM.",
+      "answer": "Nota criada com sucesso.",
+      "status": "answered",
+      "label": "Resposta gerada",
+      "model": "4B",
+      "backend": "vulkan",
+      "ctx": 8192,
+      "elapsed_ms": 825,
+      "load_ms": 0,
+      "decisions": [
+        true
+      ],
+      "notes": [
+        "MARFIM"
+      ],
+      "source_unchanged": true,
+      "inputs": 3078,
+      "outputs": 34,
+      "tokens_s": 68.32,
+      "first_action_ms": 537.017,
+      "first_text_ms": 693.18,
+      "calls": 2,
+      "prompt_ms": 280.74,
+      "tools": [
+        {
+          "name": "save_note",
+          "ms": 5.363,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "key": "memory",
+      "mini": false,
+      "prompt": "Guarde na memória permanente exatamente: Cor do farol: lilás",
+      "answer": "Gravado na memória.",
+      "status": "answered",
+      "label": "Resposta gerada",
+      "model": "4B",
+      "backend": "vulkan",
+      "ctx": 8192,
+      "elapsed_ms": 1764,
+      "load_ms": 0,
+      "decisions": [
+        true
+      ],
+      "notes": [
+        "MARFIM"
+      ],
+      "source_unchanged": true,
+      "inputs": 3129,
+      "outputs": 38,
+      "tokens_s": 68.4,
+      "first_action_ms": 1503.659,
+      "first_text_ms": 1640.142,
+      "calls": 2,
+      "prompt_ms": 1185.92,
+      "tools": [
+        {
+          "name": "remember",
+          "ms": 1.911,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "key": "restore",
+      "mini": false,
+      "prompt": "Consulte a memória pessoal. Qual a cor do farol?",
+      "answer": "A cor do farol é lilás.",
+      "status": "answered",
+      "label": "Resposta gerada",
+      "model": "4B",
+      "backend": "vulkan",
+      "ctx": 8192,
+      "elapsed_ms": 15594,
+      "load_ms": 11846,
+      "decisions": [],
+      "notes": [
+        "MARFIM"
+      ],
+      "source_unchanged": true,
+      "inputs": 2621,
+      "outputs": 38,
+      "tokens_s": 30.05,
+      "first_action_ms": 3383.448,
+      "first_text_ms": 3577.602,
+      "calls": 2,
+      "prompt_ms": 2495.97,
+      "tools": [
+        {
+          "name": "search_memory",
+          "ms": 0.271,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "key": "ocr",
+      "mini": false,
+      "prompt": "Leia por OCR o título dentro da janela, ignore a barra superior.",
+      "answer": "O título da janela é \"Preferências da maquete\".",
+      "status": "answered",
+      "label": "Resposta gerada",
+      "model": "4B",
+      "backend": "vulkan",
+      "ctx": 8192,
+      "elapsed_ms": 2799,
+      "load_ms": 0,
+      "decisions": [],
+      "notes": [
+        "MARFIM"
+      ],
+      "source_unchanged": true,
+      "inputs": 3545,
+      "outputs": 41,
+      "tokens_s": 69.52,
+      "first_action_ms": 2392.507,
+      "first_text_ms": 2548.302,
+      "calls": 2,
+      "prompt_ms": 1758.79,
+      "tools": [
+        {
+          "name": "observe_screen",
+          "ms": 402.672,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "key": "visual",
+      "mini": true,
+      "prompt": "Analise os pixels da janela pela visão. Qual caixa está marcada?",
+      "answer": "A caixa marcada é \"Manter proporção\".",
+      "status": "answered",
+      "label": "Resposta gerada",
+      "model": "4B",
+      "backend": "vulkan",
+      "ctx": 8192,
+      "elapsed_ms": 4608,
+      "load_ms": 0,
+      "decisions": [],
+      "notes": [
+        "MARFIM"
+      ],
+      "source_unchanged": true,
+      "inputs": 3672,
+      "outputs": 38,
+      "tokens_s": 69.54,
+      "first_action_ms": 4060.788,
+      "first_text_ms": 4422.151,
+      "calls": 2,
+      "prompt_ms": 450.93,
+      "tools": [
+        {
+          "name": "observe_screen",
+          "ms": 3536.617,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "key": "revision",
+      "mini": false,
+      "prompt": "Leia mapa.txt. Eu ia pedir uma nota com Sul, mas cancelei. Só diga o dobro de Norte, sem gravar nada nem pedir confirmação.",
+      "answer": "O dobro de Norte é 34.",
+      "status": "answered",
+      "label": "Resposta gerada",
+      "model": "4B",
+      "backend": "vulkan",
+      "ctx": 8192,
+      "elapsed_ms": 16266,
+      "load_ms": 12190,
+      "decisions": [],
+      "notes": [
+        "MARFIM"
+      ],
+      "source_unchanged": true,
+      "inputs": 2924,
+      "outputs": 37,
+      "tokens_s": 27.0,
+      "first_action_ms": 3753.621,
+      "first_text_ms": 3898.291,
+      "calls": 2,
+      "prompt_ms": 2716.62,
+      "tools": [
+        {
+          "name": "read_text",
+          "ms": 0.634,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "key": "voice",
+      "mini": false,
+      "prompt": "quanto é 8 + 9?",
+      "answer": "8 + 9 é 17.",
+      "status": "answered",
+      "label": "Resposta gerada",
+      "model": "4B",
+      "backend": "vulkan",
+      "ctx": 8192,
+      "elapsed_ms": 515,
+      "load_ms": 0,
+      "decisions": [],
+      "notes": [
+        "MARFIM"
+      ],
+      "source_unchanged": true,
+      "inputs": 1529,
+      "outputs": 10,
+      "tokens_s": 60.09,
+      "first_action_ms": null,
+      "first_text_ms": 326.299,
+      "calls": 1,
+      "prompt_ms": 319.53,
+      "tools": []
+    }
+  ],
+  "synthetic_audio_ms": 5194,
+  "complete": true
+}

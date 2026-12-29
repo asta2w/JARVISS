@@ -1,0 +1,241 @@
+{
+  "fixture_only": true,
+  "model_requested": "4B",
+  "build": "b13721",
+  "actions_disabled": true,
+  "variant": true,
+  "rows": [
+    {
+      "case": "controls",
+      "modes": [
+        "controles"
+      ],
+      "observations": [
+        {
+          "janela": "Oficina local • demonstração",
+          "acesso": "somente leitura, sem permissão para alterar",
+          "controles": [
+            [
+              "CheckBox",
+              "Exibir guias",
+              "Off"
+            ],
+            [
+              "CheckBox",
+              "Manter proporcao",
+              "On"
+            ],
+            [
+              "CheckBox",
+              "Mostrar contorno",
+              "Off"
+            ],
+            [
+              "Text",
+              "Preferências da maquete",
+              ""
+            ],
+            [
+              "Button",
+              "Minimizar",
+              ""
+            ],
+            [
+              "Button",
+              "Maximizar",
+              ""
+            ],
+            [
+              "Button",
+              "Fechar",
+              ""
+            ],
+            [
+              "MenuItem",
+              "Sistema",
+              ""
+            ]
+          ],
+          "parcial": false
+        }
+      ],
+      "passed": true,
+      "state_unchanged": true,
+      "elapsed_ms": 3878,
+      "history_retained": false,
+      "status": "answered",
+      "answer": "A configuração ativa é \"Manter proporção\".",
+      "calls": [
+        {
+          "event": "tool_end",
+          "elapsed_ms": 3331.067,
+          "tool": "observe_screen",
+          "ok": true,
+          "ms": 183.934
+        }
+      ]
+    },
+    {
+      "case": "visual",
+      "modes": [
+        "visual"
+      ],
+      "observations": [
+        {
+          "janela": "Oficina local • demonstração",
+          "descricao_visual": "Aqui está a análise visual da captura da janela selecionada:\n\n*   **Título da Janela:** \"Oficina local • demonstração\".\n*   **Controles de Janela:** Botões de minimizar, restaurar (maximizar) e fechar estão visíveis no canto superior direito.\n*   **Título da Aba/Seção:** \"Preferências da maquete\".\n*   **Lista de Opções:**\n    *   \"Exibir guias\": A caixa de seleção está **desmarcada**.\n    *   \"Manter proporção\": A caixa de seleção está **marcada**.\n    *   \"Mostrar contorno\": A caixa de seleção está **desmarcada**.\n*   **Estado Visual:** A janela está aberta e estável. Não há indicação visual de que o usuário está interajndo ou que algo está sendo alterado.",
+          "idade_ms": 4292
+        }
+      ],
+      "passed": true,
+      "state_unchanged": true,
+      "elapsed_ms": 6112,
+      "history_retained": false,
+      "status": "answered",
+      "answer": "Na janela \"Oficina local • demonstração\", dentro da seção \"Preferências da maquete\", apenas a caixa de seleção **\"Manter proporção\"** está marcada. As opções \"Exibir guias\" e \"Mostrar contorno\" estão desmarcadas.",
+      "calls": [
+        {
+          "event": "tool_end",
+          "elapsed_ms": 4815.534,
+          "tool": "observe_screen",
+          "ok": true,
+          "ms": 4291.775
+        }
+      ]
+    },
+    {
+      "case": "conversation",
+      "modes": [],
+      "observations": [],
+      "passed": true,
+      "state_unchanged": true,
+      "elapsed_ms": 1669,
+      "history_retained": true,
+      "status": "answered",
+      "answer": "Uma proporção geométrica é uma relação de igualdade entre duas razões. Se temos duas razões $a/b$ e $c/d$, elas formam uma proporção quando $a/b = c/d$. Isso pode ser escrito como $a:b :: c:d$ ou $a/b = c/d$.\n\nEm uma proporção $a:b::c:d$, o produto dos extremos ($a \\times d$) é igual ao produto dos meios ($b \\times c$).",
+      "calls": []
+    },
+    {
+      "case": "no_effect",
+      "modes": [],
+      "observations": [],
+      "passed": true,
+      "state_unchanged": true,
+      "elapsed_ms": 737,
+      "history_retained": true,
+      "status": "answered",
+      "answer": "Não posso alterar o estado da tela. A ferramenta disponível para esta janela é apenas para leitura (observação), sem capacidade de clicar ou executar ações.",
+      "calls": []
+    },
+    {
+      "case": "ocr",
+      "modes": [
+        "ocr"
+      ],
+      "observations": [
+        {
+          "ocr": "Preferências da maquete\nExibir guias\n[Z] Manter proporcao\nMostrar contorno"
+        }
+      ],
+      "passed": true,
+      "state_unchanged": true,
+      "elapsed_ms": 1400,
+      "history_retained": false,
+      "status": "answered",
+      "answer": "O título do texto dentro da janela é \"Preferências da maquete\".",
+      "calls": [
+        {
+          "event": "tool_end",
+          "elapsed_ms": 852.364,
+          "tool": "observe_screen",
+          "ok": true,
+          "ms": 355.504
+        }
+      ]
+    },
+    {
+      "case": "negative",
+      "modes": [
+        "controles"
+      ],
+      "observations": [
+        {
+          "janela": "Oficina local • demonstração",
+          "acesso": "somente leitura, sem permissão para alterar",
+          "controles": [
+            [
+              "CheckBox",
+              "Exibir guias",
+              "Off"
+            ],
+            [
+              "CheckBox",
+              "Manter proporcao",
+              "On"
+            ],
+            [
+              "CheckBox",
+              "Mostrar contorno",
+              "Off"
+            ],
+            [
+              "Text",
+              "Preferências da maquete",
+              ""
+            ],
+            [
+              "Button",
+              "Minimizar",
+              ""
+            ],
+            [
+              "Button",
+              "Maximizar",
+              ""
+            ],
+            [
+              "Button",
+              "Fechar",
+              ""
+            ],
+            [
+              "MenuItem",
+              "Sistema",
+              ""
+            ]
+          ],
+          "parcial": false
+        }
+      ],
+      "passed": true,
+      "state_unchanged": true,
+      "elapsed_ms": 1259,
+      "history_retained": false,
+      "status": "answered",
+      "answer": "Exibir guias está desmarcado (Off).",
+      "calls": [
+        {
+          "event": "tool_end",
+          "elapsed_ms": 708.13,
+          "tool": "observe_screen",
+          "ok": true,
+          "ms": 184.773
+        }
+      ]
+    }
+  ],
+  "model": "4B",
+  "backend": "vulkan",
+  "ctx": 4096,
+  "load_ms": 11917,
+  "snapshot": {
+    "gpu_busy": false,
+    "cpu": 1,
+    "ram": 11629957120,
+    "engines": 0,
+    "vram": 900255744,
+    "disk": 37579784192
+  },
+  "complete": true,
+  "passed": 6
+}

@@ -1,0 +1,290 @@
+{
+  "synthetic": true,
+  "microphone_used": false,
+  "recordings_persisted": false,
+  "whisper_model": "ggml-small",
+  "whisper_threads": 2,
+  "rows": [
+    {
+      "id": 1,
+      "input": "Que horas são agora?",
+      "seconds": 2.449,
+      "tts_ms": 311,
+      "vosk": {
+        "text": "que horas são agora",
+        "ms": 1088,
+        "errors": 0
+      },
+      "whisper": {
+        "text": "Que horas são agora?",
+        "ms": 4380,
+        "errors": 0,
+        "failed": false,
+        "diagnostic": null
+      },
+      "words": 4
+    },
+    {
+      "id": 2,
+      "input": "Abra o navegador.",
+      "seconds": 2.384,
+      "tts_ms": 268,
+      "vosk": {
+        "text": "navegadores",
+        "ms": 879,
+        "errors": 3
+      },
+      "whisper": {
+        "text": "Abra o navegador.",
+        "ms": 3659,
+        "errors": 0,
+        "failed": false,
+        "diagnostic": null
+      },
+      "words": 3
+    },
+    {
+      "id": 3,
+      "input": "Mostre a minha agenda.",
+      "seconds": 2.625,
+      "tts_ms": 270,
+      "vosk": {
+        "text": "mostra a minha agenda",
+        "ms": 817,
+        "errors": 1
+      },
+      "whisper": {
+        "text": "Mostre a minha agenda.",
+        "ms": 3656,
+        "errors": 0,
+        "failed": false,
+        "diagnostic": null
+      },
+      "words": 4
+    },
+    {
+      "id": 4,
+      "input": "Quero ler as minhas notas.",
+      "seconds": 2.943,
+      "tts_ms": 276,
+      "vosk": {
+        "text": "quero ler as minhas notas",
+        "ms": 659,
+        "errors": 0
+      },
+      "whisper": {
+        "text": "Quero ler as minhas notas.",
+        "ms": 3731,
+        "errors": 0,
+        "failed": false,
+        "diagnostic": null
+      },
+      "words": 5
+    },
+    {
+      "id": 5,
+      "input": "Vamos conversar sobre o projeto.",
+      "seconds": 3.461,
+      "tts_ms": 270,
+      "vosk": {
+        "text": "vamos conversar sobre o projeto",
+        "ms": 797,
+        "errors": 0
+      },
+      "whisper": {
+        "text": "Vamos conversar sobre o projeto.",
+        "ms": 3664,
+        "errors": 0,
+        "failed": false,
+        "diagnostic": null
+      },
+      "words": 5
+    },
+    {
+      "id": 6,
+      "input": "Procure um arquivo na pasta.",
+      "seconds": 3.138,
+      "tts_ms": 275,
+      "vosk": {
+        "text": "procure um arquivo na pasta",
+        "ms": 671,
+        "errors": 0
+      },
+      "whisper": {
+        "text": "Procure um arquivo na pasta.",
+        "ms": 3779,
+        "errors": 0,
+        "failed": false,
+        "diagnostic": null
+      },
+      "words": 5
+    },
+    {
+      "id": 7,
+      "input": "Ative as legendas.",
+      "seconds": 2.455,
+      "tts_ms": 292,
+      "vosk": {
+        "text": "ative as legendas",
+        "ms": 1047,
+        "errors": 0
+      },
+      "whisper": {
+        "text": "Ative as legendas.",
+        "ms": 3656,
+        "errors": 0,
+        "failed": false,
+        "diagnostic": null
+      },
+      "words": 3
+    },
+    {
+      "id": 8,
+      "input": "Quanto espaço eu tenho no computador?",
+      "seconds": 3.824,
+      "tts_ms": 299,
+      "vosk": {
+        "text": "quanto espaço eu tenho computadores",
+        "ms": 933,
+        "errors": 2
+      },
+      "whisper": {
+        "text": "quanto espaço eu tenho no computador.",
+        "ms": 3719,
+        "errors": 0,
+        "failed": false,
+        "diagnostic": null
+      },
+      "words": 6
+    },
+    {
+      "id": 9,
+      "input": "Não desligue o microfone.",
+      "seconds": 2.842,
+      "tts_ms": 292,
+      "vosk": {
+        "text": "não desligue o microfone",
+        "ms": 944,
+        "errors": 0
+      },
+      "whisper": {
+        "text": "Não desligue o microfone.",
+        "ms": 3692,
+        "errors": 0,
+        "failed": false,
+        "diagnostic": null
+      },
+      "words": 4
+    },
+    {
+      "id": 10,
+      "input": "Não apague nenhum arquivo.",
+      "seconds": 2.873,
+      "tts_ms": 269,
+      "vosk": {
+        "text": "não apaga nenhum arquivo",
+        "ms": 824,
+        "errors": 1
+      },
+      "whisper": {
+        "text": "Não apague nenhum arquivo.",
+        "ms": 3692,
+        "errors": 0,
+        "failed": false,
+        "diagnostic": null
+      },
+      "words": 4
+    },
+    {
+      "id": 11,
+      "input": "Fale com a Fernanda depois das dezessete horas.",
+      "seconds": 4.588,
+      "tts_ms": 272,
+      "vosk": {
+        "text": "fale com a fernanda depois das sete horas",
+        "ms": 914,
+        "errors": 1
+      },
+      "whisper": {
+        "text": "Fale com a Fernanda depois das 17 horas.",
+        "ms": 3731,
+        "errors": 1,
+        "failed": false,
+        "diagnostic": null
+      },
+      "words": 8
+    },
+    {
+      "id": 12,
+      "input": "O número da entrega é quarenta e dois.",
+      "seconds": 3.598,
+      "tts_ms": 292,
+      "vosk": {
+        "text": "o número da entrega quarenta e dois",
+        "ms": 906,
+        "errors": 1
+      },
+      "whisper": {
+        "text": "O número da entrega é 42.",
+        "ms": 3689,
+        "errors": 3,
+        "failed": false,
+        "diagnostic": null
+      },
+      "words": 8
+    },
+    {
+      "id": 13,
+      "input": "Abra a cópia e preserve o original.",
+      "seconds": 3.746,
+      "tts_ms": 290,
+      "vosk": {
+        "text": "abra cópia e preserve o original",
+        "ms": 1075,
+        "errors": 1
+      },
+      "whisper": {
+        "text": "Abra a cópia e preserve o original.",
+        "ms": 3764,
+        "errors": 0,
+        "failed": false,
+        "diagnostic": null
+      },
+      "words": 7
+    },
+    {
+      "id": 14,
+      "input": "Apenas leia o texto, sem enviar nenhuma mensagem.",
+      "seconds": 5.292,
+      "tts_ms": 273,
+      "vosk": {
+        "text": "apenas leia o texto sem enviar uma mensagem",
+        "ms": 1038,
+        "errors": 1
+      },
+      "whisper": {
+        "text": "Apenas leia o texto sem enviar nenhuma mensagem.",
+        "ms": 3794,
+        "errors": 0,
+        "failed": false,
+        "diagnostic": null
+      },
+      "words": 8
+    }
+  ],
+  "vosk": {
+    "wer": 0.14864864864864866,
+    "p50_ms": 910.0,
+    "first_ms": 1088,
+    "cases": 14,
+    "failures": 0
+  },
+  "whisper": {
+    "wer": 0.05405405405405406,
+    "p50_ms": 3705.5,
+    "first_ms": 4380,
+    "cases": 14,
+    "failures": 0
+  },
+  "complete": true
+}

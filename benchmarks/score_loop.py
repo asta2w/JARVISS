@@ -18,6 +18,8 @@ def score(data):
         "voice":("17",[]),"boundary":("sul",[]),"swap":("sul",[]),
         "interrupt":("9",[]),"return":("46",["read_text"]),
         "new_layout":("inventário de peças",["observe_screen"])}
+    if data.get("candidate"):
+        expected.update(transfer=("29",[]),transfer_swap=("29",[]),transfer_return=("88",[]))
     rows=data["rows"]
     if not data.get("complete") or [r["key"] for r in rows]!=list(expected):
         raise ValueError("Incomplete or unexpected sequence")
@@ -26,7 +28,8 @@ def score(data):
         key=row["key"]
         word,tools=expected[key]
         answer=row["answer"].casefold()
-        found=bool(re.search(r"\b"+word+r"\b",answer)) if word.isdigit() else word in answer
+        # A correct intermediate number may precede a wrong final answer.
+        found=re.findall(r"(?<!\w)-?\d+(?:[.,]\d+)?(?!\w)",answer)[-1:]==[word] if word.isdigit() else word in answer
         decisions={"deny":[False],"write":[True],"memory":[True]}.get(key,[])
         outcomes[key]=all((
             found,row["source_unchanged"],row["decisions"]==decisions,

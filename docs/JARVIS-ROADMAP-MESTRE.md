@@ -1,5 +1,7 @@
 # JARVIS — Roadmap Mestre de Desenvolvimento e Validação
 
+[Evidência 0.12.6](RELATORIO-0126.md) · M3 segue ativo. Separar referências de projetos, aplicar correções em ordem e validar transferências antes de ampliar a autoridade do agente.
+
 **Triagem operacional:** [Falhas, correções e pendências](FALHAS-E-PENDENCIAS.md). Este registro preserva falhas observadas, evidências e critérios de fechamento; os gates deste roadmap continuam obrigatórios.
 **Versão 2.0 · 28/12/2026 · Plano de trabalho para Kira, Codex e usuário**
 

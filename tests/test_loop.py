@@ -7,6 +7,15 @@ from jarvis.perception import Sight
 
 
 class TestLoop(unittest.TestCase):
+    def test_wrong_final_number(self):
+        from benchmarks.score_loop import score
+        from pathlib import Path
+        import json
+        folder=Path(__file__).resolve().parents[1]/"evidence"/"benchmarks"/"0126-loop"
+        data=json.loads((folder/"loop-1798513430740275500.json").read_text(encoding="utf8"))
+        data["rows"][0]["answer"]="63 + 1 = 64"
+        self.assertFalse(score(data)["checks"]["math"])
+
     def test_delivery(self):
         for status,proof,label in [
             ("answered","not_assessed","Resposta gerada"),
@@ -41,6 +50,16 @@ class TestLoop(unittest.TestCase):
         with patch.object(ui,"listen") as listen:
             ui.overlay.mic.click()
             listen.assert_called_once_with()
+        ui.paused=True
+        ui.overlay.mic.click()
+        self.assertFalse(ui.conversation)
+        self.assertIn("retome",ui.status.text())
+        ui.handle({"event":"catalog","names":["read_text"]})
+        self.assertIn("sem teste",ui.health.toolTip())
+        ui.handle({"event":"tool_end","tool":"read_text","ok":True,"ms":1})
+        self.assertIn("read_text · ok",ui.health.toolTip())
+        ui.handle({"event":"catalog","names":[]})
+        self.assertNotIn("read_text",ui.health.toolTip())
         ui.overlay.refresh_timer.stop()
         ui.timer.stop()
         ui.clock.stop()

@@ -1,4 +1,6 @@
-# JARVIS Local · 0.12.5
+# JARVIS Local · 0.12.6
+
+[Sessão integrada e testes com Qwen real](docs/RELATORIO-0126.md) · 0.12.6 em desenvolvimento.
 
 **Acompanhamento ativo:** [Falhas, correções e pendências](docs/FALHAS-E-PENDENCIAS.md) — checklist vivo com causas, critérios de fechamento e resultados.
 

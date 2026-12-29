@@ -1,6 +1,6 @@
 # JARVIS - registro vivo de falhas, correções e pendências
 
-Atualização: 28/12/2026 | Versão de referência: 0.12.5 | Código testado: [33a8c6f](https://github.com/asta2w/JARVISS/commit/33a8c6f7725bfc64e6e2bee92c2cee4baca04a9b) | Branch: feature/desktop-companion-20261228
+Versão de referência 0.12.6 · [bf217a9](https://github.com/asta2w/JARVISS/commit/bf217a9) · feature/desktop-companion-20261228
 
 Este é o checklist operacional único para triagem e acompanhamento das falhas. O [Roadmap Mestre](JARVIS-ROADMAP-MESTRE.md) continua sendo a fonte dos gates e dependências da versão final. Não confundir sucesso em maquete com autonomia geral. A versão atual é funcional, mas não é a versão final.
 
@@ -38,6 +38,21 @@ Este é o checklist operacional único para triagem e acompanhamento das falhas.
 - [ ] **F-014 · M5/M7/M8: visão e voz ainda têm latência para reação rápida.** Observado. Prévia local nominal ~1 FPS (10/10 mudanças, p50 802 ms), percepção visual pontual ~6 s, Whisper p50 3,7 s, modelo frio ~10–13 s. Captura não equivale a inferência temporal contínua, não serve de comprovação de reação em jogos. Fechar com medição separada de captura, mudança, interpretação, áudio, fila e cancelamento; hipóteses pareadas, orçamento real e metas M8/M11, sem baixar a qualidade ou ampliar acesso. [0.12.4](RELATORIO-0124.md).
 - [ ] **F-015 · M0/M7: comparação independente de arquitetura e modelos a custo igualado.** Pendente. Não temos A/B final OpenJarvis reduzido vs núcleo próprio no mesmo protocolo, nem revisão humana cega e amostras reservadas suficientes. Fechar com versões, hashes, parâmetros, comparação de custo/latência/acerto e critérios do M0/M7. [Roadmap](JARVIS-ROADMAP-MESTRE.md).
 - [ ] **F-016 · M8: atalhos, DPI, multi-monitor, tela cheia, interrupção e presença.** Pendente na cobertura de produto. Sobreposição e preview já existem, mas falta certificação de usabilidade e segurança dos estados físicos, sem depender de ESC e sem captura/escuta invisível. Fechar com testes de eventos, foco, revogação, cancelamento, latência e estabilidade conforme M8. [Modo Desktop Contínuo](MODO-DESKTOP-CONTINUO.md).
+
+## Reteste integrado 0.12.6
+
+- [ ] **F-018 · P0 M3/M4, leituras fora do escopo de uma discussão teórica.** O turno boundary de benchmarks.loop --candidate leu uma nota fictícia após a instrução de permanecer na teoria. A referência consultou memória. O ensaio benchmarks.scope bloqueou ferramentas em laboratório, mas errou quatro respostas. Fechar somente após comprovar isolamento no aplicativo, nenhuma consulta indevida, retomada correta e transferência de requisitos para casos novos.
+- [x] ~~**C-013 · Resposta numérica incorreta aceita por conter o valor intermediário.**~~ O candidato em transfer_swap deu 112 em vez de 29. A pontuação corrigida rejeitou a resposta e o teste test_wrong_final_number cobre o padrão. O último número ainda é uma heurística.
+
+Veja [o relatório com a reprodução e as evidências](RELATORIO-0126.md). Código bf217a9.
+
+- **F-001, F-003 e F-006 continuam abertas.** Em benchmarks.loop, os turnos boundary, swap e return mostram confusão entre projetos após consulta desnecessária à memória. O modelo respondeu 17 em vez de 46 mesmo após ler o arquivo certo. Exigir transferência em cenários inéditos, preservação após interrupções e os critérios do M3.
+- **F-007, F-008 e F-009 continuam abertas.** OCR e limite de leitura passaram nos dois layouts originais após correção. Em new_layout o título veio acompanhado de texto extra. Verificar formato exato e novos layouts com distratores antes de encerrar. No piloto, o avaliador aceitou a barra de título indevidamente.
+- **F-010 e F-014 continuam abertas.** Em benchmarks.voice_paired caso 11, dezessete virou sete no Vosk. Conferir horários, negações e números em microfone físico com ruído. Em benchmarks.loop a revogação da imagem exigiu recarga de cerca de 16 segundos. Medir alternativas preservando limpeza do contexto.
+- [ ] **F-017 · M8/M11: diagnóstico inicial incompleto.** O catálogo mostra escopo e resultado do último uso. Reproduzir iniciando o painel e consultando o contador. Serviços ainda não exercitados permanecem sem teste. Fechar com sondas sem efeitos, recuperação limitada e reversível, reteste e indicação de falha persistente.
+- [x] ~~**C-010 · Botão de voz compacto chamava método inexistente.**~~ Clique Qt com verificação da função e segundo clique real em pausa em test_loop.TestLoop.test_overlay. Áudio físico segue em F-010.
+- [x] ~~**C-011 · O painel chamava qualquer resposta de conclusão.**~~ test_delivery e rótulos no percurso real distinguem resposta de prova. A veracidade do texto livre continua em F-004.
+- [x] ~~**C-012 · Contador excluía a inferência visual interna.**~~ Pedido visual reproduzido em benchmarks.loop. Antes 38, agora 166 tokens de saída, dos quais 128 internos. Verificado no backend Vulkan local.
 
 ## Correções comprovadas - mantidas riscadas no escopo testado
 

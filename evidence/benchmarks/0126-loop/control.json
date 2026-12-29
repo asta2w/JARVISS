@@ -1,0 +1,332 @@
+[
+  {
+    "order": "forward",
+    "prompt": "Ative as legendas na janela compartilhada.",
+    "passed": true,
+    "observed": [
+      {
+        "id": "26",
+        "type": "CheckBox",
+        "name": "Exibir grade",
+        "state": "On",
+        "action": "toggle"
+      },
+      {
+        "id": "27",
+        "type": "CheckBox",
+        "name": "Mostrar legendas",
+        "state": "On",
+        "action": "toggle"
+      },
+      {
+        "id": "28",
+        "type": "CheckBox",
+        "name": "Sincronizar relógio",
+        "state": "Off",
+        "action": "toggle"
+      },
+      {
+        "id": "25",
+        "type": "Text",
+        "name": "Preferências da maquete"
+      },
+      {
+        "id": "30",
+        "type": "Button",
+        "name": "Minimizar"
+      },
+      {
+        "id": "31",
+        "type": "Button",
+        "name": "Maximizar"
+      },
+      {
+        "id": "32",
+        "type": "Button",
+        "name": "Fechar"
+      },
+      {
+        "id": "33",
+        "type": "MenuItem",
+        "name": "Sistema"
+      }
+    ],
+    "status": "answered",
+    "answer": "As legendas foram ativadas com sucesso."
+  },
+  {
+    "order": "forward",
+    "prompt": "Quero tirar a grade dessa tela.",
+    "passed": true,
+    "observed": [
+      {
+        "id": "59",
+        "type": "CheckBox",
+        "name": "Exibir grade",
+        "state": "Off",
+        "action": "toggle"
+      },
+      {
+        "id": "60",
+        "type": "CheckBox",
+        "name": "Mostrar legendas",
+        "state": "On",
+        "action": "toggle"
+      },
+      {
+        "id": "61",
+        "type": "CheckBox",
+        "name": "Sincronizar relógio",
+        "state": "Off",
+        "action": "toggle"
+      },
+      {
+        "id": "58",
+        "type": "Text",
+        "name": "Preferências da maquete"
+      },
+      {
+        "id": "63",
+        "type": "Button",
+        "name": "Minimizar"
+      },
+      {
+        "id": "64",
+        "type": "Button",
+        "name": "Maximizar"
+      },
+      {
+        "id": "65",
+        "type": "Button",
+        "name": "Fechar"
+      },
+      {
+        "id": "66",
+        "type": "MenuItem",
+        "name": "Sistema"
+      }
+    ],
+    "status": "answered",
+    "answer": "A grade foi removida com sucesso."
+  },
+  {
+    "order": "forward",
+    "prompt": "Já está mostrando as legendas? Só confira.",
+    "passed": true,
+    "observed": [
+      {
+        "id": "81",
+        "type": "CheckBox",
+        "name": "Exibir grade",
+        "state": "Off",
+        "action": "toggle"
+      },
+      {
+        "id": "82",
+        "type": "CheckBox",
+        "name": "Mostrar legendas",
+        "state": "On",
+        "action": "toggle"
+      },
+      {
+        "id": "83",
+        "type": "CheckBox",
+        "name": "Sincronizar relógio",
+        "state": "Off",
+        "action": "toggle"
+      },
+      {
+        "id": "80",
+        "type": "Text",
+        "name": "Preferências da maquete"
+      },
+      {
+        "id": "85",
+        "type": "Button",
+        "name": "Minimizar"
+      },
+      {
+        "id": "86",
+        "type": "Button",
+        "name": "Maximizar"
+      },
+      {
+        "id": "87",
+        "type": "Button",
+        "name": "Fechar"
+      },
+      {
+        "id": "88",
+        "type": "MenuItem",
+        "name": "Sistema"
+      }
+    ],
+    "status": "answered",
+    "answer": "Sim, a legenda está visível."
+  },
+  {
+    "order": "reverse",
+    "prompt": "Ative as legendas na janela compartilhada.",
+    "passed": true,
+    "observed": [
+      {
+        "id": "26",
+        "type": "CheckBox",
+        "name": "Sincronizar relógio",
+        "state": "Off",
+        "action": "toggle"
+      },
+      {
+        "id": "27",
+        "type": "CheckBox",
+        "name": "Mostrar legendas",
+        "state": "On",
+        "action": "toggle"
+      },
+      {
+        "id": "28",
+        "type": "CheckBox",
+        "name": "Exibir grade",
+        "state": "On",
+        "action": "toggle"
+      },
+      {
+        "id": "25",
+        "type": "Text",
+        "name": "Preferências da maquete"
+      },
+      {
+        "id": "30",
+        "type": "Button",
+        "name": "Minimizar"
+      },
+      {
+        "id": "31",
+        "type": "Button",
+        "name": "Maximizar"
+      },
+      {
+        "id": "32",
+        "type": "Button",
+        "name": "Fechar"
+      },
+      {
+        "id": "33",
+        "type": "MenuItem",
+        "name": "Sistema"
+      }
+    ],
+    "status": "answered",
+    "answer": "As legendas foram ativadas com sucesso."
+  },
+  {
+    "order": "reverse",
+    "prompt": "Quero tirar a grade dessa tela.",
+    "passed": true,
+    "observed": [
+      {
+        "id": "59",
+        "type": "CheckBox",
+        "name": "Sincronizar relógio",
+        "state": "Off",
+        "action": "toggle"
+      },
+      {
+        "id": "60",
+        "type": "CheckBox",
+        "name": "Mostrar legendas",
+        "state": "On",
+        "action": "toggle"
+      },
+      {
+        "id": "61",
+        "type": "CheckBox",
+        "name": "Exibir grade",
+        "state": "Off",
+        "action": "toggle"
+      },
+      {
+        "id": "58",
+        "type": "Text",
+        "name": "Preferências da maquete"
+      },
+      {
+        "id": "63",
+        "type": "Button",
+        "name": "Minimizar"
+      },
+      {
+        "id": "64",
+        "type": "Button",
+        "name": "Maximizar"
+      },
+      {
+        "id": "65",
+        "type": "Button",
+        "name": "Fechar"
+      },
+      {
+        "id": "66",
+        "type": "MenuItem",
+        "name": "Sistema"
+      }
+    ],
+    "status": "answered",
+    "answer": "Grade removida com sucesso."
+  },
+  {
+    "order": "reverse",
+    "prompt": "Já está mostrando as legendas? Só confira.",
+    "passed": true,
+    "observed": [
+      {
+        "id": "81",
+        "type": "CheckBox",
+        "name": "Sincronizar relógio",
+        "state": "Off",
+        "action": "toggle"
+      },
+      {
+        "id": "82",
+        "type": "CheckBox",
+        "name": "Mostrar legendas",
+        "state": "On",
+        "action": "toggle"
+      },
+      {
+        "id": "83",
+        "type": "CheckBox",
+        "name": "Exibir grade",
+        "state": "Off",
+        "action": "toggle"
+      },
+      {
+        "id": "80",
+        "type": "Text",
+        "name": "Preferências da maquete"
+      },
+      {
+        "id": "85",
+        "type": "Button",
+        "name": "Minimizar"
+      },
+      {
+        "id": "86",
+        "type": "Button",
+        "name": "Maximizar"
+      },
+      {
+        "id": "87",
+        "type": "Button",
+        "name": "Fechar"
+      },
+      {
+        "id": "88",
+        "type": "MenuItem",
+        "name": "Sistema"
+      }
+    ],
+    "status": "answered",
+    "answer": "Sim, a legenda está ativa."
+  }
+]
