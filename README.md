@@ -1,4 +1,9 @@
-# JARVIS Local · 0.12.6
+# JARVIS Local - 0.12.7
+
+[Estado cognitivo persistente e testes com Qwen real](docs/RELATORIO-0127.md) - 0.12.7 em desenvolvimento.
+
+O estado compartilhado registra fatos versionados por entidade, preserva cenarios nomeados entre sessoes e bloqueia ferramentas no modo teorico. Primeiro percurso Qwen real: 8/8. Veja limites e gates restantes no relatorio.
+
 
 [Sessão integrada e testes com Qwen real](docs/RELATORIO-0126.md) · 0.12.6 em desenvolvimento.
 

@@ -32,6 +32,7 @@ class Session:
         self.perception=False
         self.last = 0
         self.revision = None
+        self.cognitive_scope = None
 
     def synchronize(self, mem, emit):
         revision = mem.revision()
@@ -77,19 +78,32 @@ class Session:
                 "Descubra e habilite ferramentas para arquivos, aplicativos, planos, notas, pesquisa, memória ou preferências antes de usá-las.")
 
     def prime(self,cancel,emit=None):
-        from .skills import install
         folder=checked(STATE/"workspace")
         folder.mkdir(exist_ok=True)
         with storage() as mem:
             if self.revision is None: self.revision=mem.revision()
-            reg=install(build_registry(folder,mem),folder,mem,lambda _:False,cancel,provisional=self.provisional)
-            if self.perception:
-                from .perception import attach_sight
-                attach_sight(reg,None,cancel)
+            from .world_state import WorldState
+            world=WorldState(mem.db)
+            reg=build_registry(folder,mem)
+            reg.cognitive_scope=world.scope
+            if world.scope!="scenario":
+                from .skills import install
+                reg=install(reg,folder,mem,lambda _:False,cancel,provisional=self.provisional)
+                if self.perception:
+                    from .perception import attach_sight
+                    attach_sight(reg,None,cancel)
+                contract=self.contract(mem)
+            else:
+                # A resumed hypothetical scope must not prefill personal memory,
+                # screen capture or any external tool into the model context.
+                contract=ECONOMY_CONTRACT if self.server.backend=="cpu" else CONTRACT
+            self.cognitive_scope=world.scope
+            world_context=world.context()
+            if world_context: contract+="\n\n"+world_context
             self.optimize(reg)
             if emit:
-                emit({"event":"catalog","names":sorted(k for k in reg.entries if reg.available(k))})
-            self.server.engine.prime([{"role":"system","content":self.contract(mem)},{"role":"user","content":"Olá"}],reg.specs(),cancel)
+                emit({"event":"catalog","names":sorted(spec["function"]["name"] for spec in reg.specs())})
+            self.server.engine.prime([{"role":"system","content":contract},{"role":"user","content":"Ola"}],reg.specs(),cancel)
 
     def run(self, text, emit, cancel, panel=False, *, model="auto", window=None, png=None, combined=False, approve=None, target=None):
         ident = uuid.uuid4().hex
@@ -100,6 +114,24 @@ class Session:
             try:
                 folder = checked(STATE/"workspace")
                 folder.mkdir(exist_ok=True)
+                from .world_state import WorldState
+                world=WorldState(mem.db)
+                world_update=world.ingest(text,source=ident)
+                if self.cognitive_scope is not None and self.cognitive_scope!=world.scope:
+                    self.history.clear()
+                    self.navigation.clear()
+                    self.server.close()
+                    emit({"event":"world_scope_changed","scope":world.scope})
+                self.cognitive_scope=world.scope
+                emit({"event":"world_state","scope":world_update["scope"],
+                      "updates":world_update["updates"],"facts":world_update["facts"]})
+                world_context=world.context()
+                if world.scope=="scenario":
+                    # A theoretical branch has no access to the desktop, files,
+                    # memory search, network or effects. It remains resumable.
+                    window=None
+                    png=None
+                    target=None
                 if self.server.monitor and self.server.monitor.state!="ok":
                     self.server.close()
                 if png and self.server.proc and self.server.backend=="cpu" and self.server.proc.poll() is None:
@@ -124,7 +156,8 @@ class Session:
                     from .tools import Registry
                     registry=Registry()
                 registry.navigation=self.navigation
-                if approve is not None:
+                registry.cognitive_scope=world.scope
+                if approve is not None and world.scope!="scenario":
                     from .skills import install
                     install(registry,folder,mem,approve,cancel,window,provisional=self.provisional)
                 if png and not (window and combined):
@@ -149,11 +182,11 @@ class Session:
                     attach_sight(registry,target,cancel,vision=vision,fixed_scope=self.selected_perception)
                 self.optimize(registry)
                 registry.memory=mem
-                emit({"event":"catalog","names":sorted(name for name in registry.entries
-                                                       if registry.available(name))})
+                emit({"event":"catalog","names":sorted(spec["function"]["name"] for spec in registry.specs())})
                 agent = Agent(engine, registry, max_steps=7 if approve else 5,
                               max_history_chars=4500 if self.server.ctx<8192 else 12000)
-                agent.contract = self.contract(mem)
+                agent.contract = (ECONOMY_CONTRACT if self.server.backend=="cpu" else CONTRACT) if world.scope=="scenario" else self.contract(mem)
+                agent.world_context = world_context
                 agent.history = self.history
                 observed=[]
                 last_tool=None
@@ -194,3 +227,4 @@ class Session:
         self.history.clear()
         self.provisional.clear()
         self.navigation.clear()
+        self.cognitive_scope=None

@@ -57,7 +57,8 @@ class LocalEngine:
             conn.request("POST", "/v1/chat/completions", json.dumps(body).encode(), headers)
             response = conn.getresponse()
             if response.status != 200:
-                raise RuntimeError(f"HTTP local {response.status}")
+                detail=response.read(2048).decode("utf-8","replace").replace("\n"," ")[:500]
+                raise RuntimeError(f"HTTP local {response.status}: {detail}")
             if callback is not None:
                 self.timings = {}
                 return parse_stream(response, callback, self.timings)

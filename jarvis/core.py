@@ -54,6 +54,7 @@ class Agent:
         self.max_steps,self.max_history_chars=max_steps,max_history_chars
         self.history=[]
         self.contract=CONTRACT
+        self.world_context=""
     def run(self, text, on_event=lambda event:None, cancel=None, image=None):
         cancel=cancel or Event()
         if not isinstance(text,str) or not 0<len(text)<=8000: raise ValueError("Entrada inválida")
@@ -111,7 +112,11 @@ class Agent:
             if mem and mem.revision()!=revision:
                 self.history.clear()
                 return finish("unconfirmed","A memória mudou durante o pedido. Interrompi para evitar usar dados antigos.")
-            messages=[{"role":"system","content":WINDOW_CONTRACT if observe else self.contract}]+[m for t in self.history for m in t]+turn
+            system_content=WINDOW_CONTRACT if observe else self.contract
+            if self.world_context:
+                system_content+="\n\n"+self.world_context
+            messages=[{"role":"system","content":system_content}]
+            messages += [m for t in self.history for m in t]+turn
             emit("inference_start",step=step)
             try:
                 if hasattr(self.engine, "stream"):

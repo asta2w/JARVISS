@@ -53,6 +53,8 @@ class Registry:
         if effect:
             self.effects.add(tool.name)
     def specs(self):
+        if getattr(self,"cognitive_scope",None)=="scenario":
+            return []
         visible={"observe_screen","local_time","system_info","discover_capabilities"} | self.revealed
         return [t.spec() for t in self.entries.values() if self.available(t.name)
                 and (not self.compact or self.observe or t.name in visible)]
@@ -71,6 +73,8 @@ class Registry:
     def _invoke(self,name,args):
         start = time.perf_counter()
         try:
+            if getattr(self,"cognitive_scope",None)=="scenario":
+                raise PermissionError("O estado cognitivo esta em modo teorico; ferramentas e efeitos estao bloqueados")
             if self.blocked:
                 raise PermissionError("Permissão revogada")
             tool = self.entries[name]

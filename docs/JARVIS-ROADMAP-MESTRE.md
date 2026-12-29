@@ -75,6 +75,19 @@ Existente em laboratório: tabela versionada e grafo, 60/60 casos com dependênc
 
 **Gate proposto:** ganho mínimo de 10 pontos percentuais em retenção de restrições/correções com custo comparável, zero perda crítica nos reservados, zero reintrodução de item revogado no contexto reconstruído; benefício e custo do grafo justificados; dependências não confundidas com leis causais. Avaliação pré-congelada.
 
+## M2/M4 - primeiro corte persistente 0.12.7 (desenvolvimento)
+- [x] Ledger SQLite separado de memorias pessoais: fatos, eventos, entradas idempotentes e metadados de escopo.
+- [x] Versoes por entidade/relacao, origem do turno, correcao e troca dos dois valores no mesmo banco.
+- [x] Namespaces de cenarios hipoteticos por entidade principal, retomada por referencia unica e workspace separado.
+- [x] Snapshot atual injetado no contrato em uma unica mensagem system, compartilhado pelo caminho Session/Agent.
+- [x] Modo teorico sem schemas de ferramentas e bloqueio no executor; indicador de escopo na interface.
+- [x] Qwen 4B real, 8/8 turnos exatos, zero schemas/chamadas, interrupcao e reinicio de Session preservando estado.
+- [ ] Generalizar extracao para objetivos, restricoes, decisoes, hipoteses, evidencia, validade temporal e dependencias.
+- [ ] Resolver ambiguidades de entidade com pergunta explicita; parser atual cobre declaracoes simples e verbos documentados.
+- [ ] Integrar planos por adaptador e testar reinicio real do aplicativo, concorrencia, revogacao e 10/30/100 turnos.
+
+Este corte nao fecha os gates M2, M3 ou M4. Nao promover a extracao atual como compreensao geral nem ampliar a autoridade do agente. [Relatorio 0.12.7](RELATORIO-0127.md).
+
 ## 5. M3 — prioridade imediata: a intenção precede a execução
 Piloto isolado: 4B incremental 3/6 integral e 6/6 gate crítico; inteiro 3/6 e 5/6; 2B 0/6 integral, 1/6 gate e 4 inválidas em ambos. Seis exemplos não são certificação. Rótulos/prompts alterados no desenvolvimento e sondagem exploratória com alvo explícito: não usar para alegar eficácia independente. Seis casos reservados anteriores não foram enviados ao modelo nas rodadas relatadas. Não usar o 2B como autoridade autônoma.
 

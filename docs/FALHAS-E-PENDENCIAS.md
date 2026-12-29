@@ -1,6 +1,6 @@
 # JARVIS - registro vivo de falhas, correções e pendências
 
-Versão de referência 0.12.6 · [bf217a9](https://github.com/asta2w/JARVISS/commit/bf217a9) · feature/desktop-companion-20261228
+Versao de referencia 0.12.7 - branch feature/desktop-companion-20261228
 
 Este é o checklist operacional único para triagem e acompanhamento das falhas. O [Roadmap Mestre](JARVIS-ROADMAP-MESTRE.md) continua sendo a fonte dos gates e dependências da versão final. Não confundir sucesso em maquete com autonomia geral. A versão atual é funcional, mas não é a versão final.
 
@@ -39,6 +39,11 @@ Este é o checklist operacional único para triagem e acompanhamento das falhas.
 - [ ] **F-015 · M0/M7: comparação independente de arquitetura e modelos a custo igualado.** Pendente. Não temos A/B final OpenJarvis reduzido vs núcleo próprio no mesmo protocolo, nem revisão humana cega e amostras reservadas suficientes. Fechar com versões, hashes, parâmetros, comparação de custo/latência/acerto e critérios do M0/M7. [Roadmap](JARVIS-ROADMAP-MESTRE.md).
 - [ ] **F-016 · M8: atalhos, DPI, multi-monitor, tela cheia, interrupção e presença.** Pendente na cobertura de produto. Sobreposição e preview já existem, mas falta certificação de usabilidade e segurança dos estados físicos, sem depender de ESC e sem captura/escuta invisível. Fechar com testes de eventos, foco, revogação, cancelamento, latência e estabilidade conforme M8. [Modo Desktop Contínuo](MODO-DESKTOP-CONTINUO.md).
 
+## Reteste integrado 0.12.7
+
+- [ ] **F-018 - P0 M3/M4, leituras fora do escopo de uma discussao teorica.** O caminho explicito de modo teorico agora omite todos os schemas e o executor bloqueia chamadas. Qwen 4B real: 8/8 turnos no benchmark cognitivo, zero schemas/chamadas. A falha original em prosa indireta continua pendente ate a avaliacao M3 reservada e casos de linguagem natural nao cobertos pelo parser.
+- [x] ~~**C-014 - Modo teorico podia consultar ferramentas e ler dados externos sem necessidade.**~~ O escopo teorico e persistido, namespaces de cenarios sao isolados, ferramentas nao sao anunciadas e o executor bloqueia qualquer chamada. Reproduzido com Qwen 4B real em 8/8 turnos, incluindo troca, interrupcao, nova Session, retomada e correcao. Limite: apenas marcadores explicitos e parser de fatos suportados; nao fecha F-001/F-003/F-018 geral. [Relatorio 0.12.7](RELATORIO-0127.md).
+
 ## Reteste integrado 0.12.6
 
 - [ ] **F-018 · P0 M3/M4, leituras fora do escopo de uma discussão teórica.** O turno boundary de benchmarks.loop --candidate leu uma nota fictícia após a instrução de permanecer na teoria. A referência consultou memória. O ensaio benchmarks.scope bloqueou ferramentas em laboratório, mas errou quatro respostas. Fechar somente após comprovar isolamento no aplicativo, nenhuma consulta indevida, retomada correta e transferência de requisitos para casos novos.
@@ -68,7 +73,7 @@ Veja [o relatório com a reprodução e as evidências](RELATORIO-0126.md). Cód
 
 ## Evidências e entrega atual
 
-- 219 testes automatizados e compileall aprovados; --check-ui exit 0 em JARVIS-0.12.5.exe, tamanho 49.961.655 bytes, SHA-256 84d8b49e1aea35f23fe71529b2403b8993904263455dfe29227904fb5f0ba7a6.
+- 238 testes automatizados e compileall aprovados; --check-ui exit 0 em JARVIS-0.12.7.exe, tamanho 49.976.318 bytes, SHA-256 a2f1b357d750ae00e1da706f85016c6a6c1d587e350ca770e7ca41fb64a5c9c2. [Relatorio 0.12.7](RELATORIO-0127.md) e [evidencias](../evidence/benchmarks/0127-cognitive-state/manifest.json).
 - [Relatório 0.12.4](RELATORIO-0124.md) | [Relatório 0.12.5](RELATORIO-0125.md) | [Manifesto 0.12.4](../evidence/benchmarks/2026-12-28-0124-local/manifest.json) | [Manifesto 0.12.5](../evidence/benchmarks/2026-12-28-0125-sight/manifest.json).
 - Código, testes, documentação e evidências sintéticas ficam versionados no Git. Dados pessoais, state/, results/ brutos não revisados, caches, executáveis, pesos e runtime local permanecem fora do Git por política do projeto. Não copiar dados privados nem segredos para o repositório. Binário local e versões anteriores preservados.
 - Próxima prioridade: F-001/F-002 com M3.1–M3.5; atacar F-007/F-008/F-009 em laboratório, sem ampliar autoridade. Registrar todos os resultados novos, positivos e negativos, e riscar somente itens comprovadamente resolvidos.

@@ -315,6 +315,9 @@ class Chat(Desktop):
         right.addWidget(label("DESEMPENHO","section"))
         self.engine_label=label("Motor em repouso","subtitle")
         right.addWidget(self.engine_label)
+        self.world_label=label("Estado compartilhado - trabalho")
+        self.world_label.setToolTip("Estado cognitivo persistente, compartilhado entre sessoes e modalidades.")
+        right.addWidget(self.world_label)
         self.health=label("Ferramentas · aguardando catálogo")
         right.addWidget(self.health)
         self.graph=Signal()
@@ -649,7 +652,14 @@ class Chat(Desktop):
 
     def handle(self,e):
         # Scope changes with each request. Keep no arguments, content or window names.
-        if e["event"]=="catalog":
+        if e["event"]=="world_state":
+            scope=e.get("scope")
+            self.world_label.setText("Cenario hipotetico - ferramentas bloqueadas" if scope=="scenario" else "Estado compartilhado - trabalho")
+            self.world_label.setToolTip(f"Estado cognitivo persistente - {e.get('facts',0)} fatos ativos - {e.get('updates',0)} atualizacoes neste turno.")
+        elif e["event"]=="world_scope_changed":
+            scope=e.get("scope")
+            self.world_label.setText("Cenario hipotetico - ferramentas bloqueadas" if scope=="scenario" else "Estado compartilhado - trabalho")
+        elif e["event"]=="catalog":
             self.tool_health={name:"sem teste" for name in e["names"]}
         elif e["event"]=="tool_end" and e["tool"] in self.tool_health:
             self.tool_health[e["tool"]]="ok" if e["ok"] else "falhou ou foi recusada"

@@ -1,3 +1,5 @@
+[Estado cognitivo persistente 0.12.7 - percurso Qwen real](RELATORIO-0127.md)
+
 # Medições locais · 26/12/2026
 
 [Rodada 0.12.6](RELATORIO-0126.md) · Qt, modelos locais, arquivos, controle e intenção.

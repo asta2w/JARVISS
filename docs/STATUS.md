@@ -1,4 +1,11 @@
-# JARVIS Local · 0.12.6
+# JARVIS Local - 0.12.7
+
+## 0.12.7 em desenvolvimento
+
+[Relatorio do estado cognitivo](RELATORIO-0127.md) - 238 testes, percurso real Qwen 4B 8/8, sem schemas ou chamadas de ferramentas no modo teorico. Primeiro corte do M2/M4; M3 continua bloqueado.
+
+## Historico 0.12.6
+
 
 ## 0.12.6 em desenvolvimento
 

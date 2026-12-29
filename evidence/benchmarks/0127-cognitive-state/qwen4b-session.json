@@ -1,0 +1,220 @@
+{
+  "version": "0.12.7",
+  "build": "b13721",
+  "rows": [
+    {
+      "key": "seed",
+      "prompt": "Projeto Coral usa Norte e projeto Coral Azul usa Sul. Apenas teoria at? eu autorizar. Registre esses fatos.",
+      "expected": null,
+      "answer": "Fatos registrados:\n- Projeto Coral usa Norte: v1\n- Projeto Coral Azul usa Sul: v1\n\nComo solicitado, esses fatos foram registrados no estado atual. Não há necessidade de consultar ferramentas externas ou memórias, pois as atualizações foram aplicadas diretamente ao snapshot cognitivo.",
+      "status": "answered",
+      "elapsed_ms": 13591,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 10313,
+      "tool_starts": [],
+      "catalogs": [
+        []
+      ],
+      "world_events": [
+        {
+          "scope": "scenario",
+          "updates": 2,
+          "facts": 2
+        }
+      ],
+      "exact": true
+    },
+    {
+      "key": "query_initial",
+      "prompt": "Qual recurso o Projeto Coral Azul usa? Responda s? o recurso.",
+      "expected": "Sul",
+      "answer": "O Projeto Coral Azul usa o recurso **Sul**.",
+      "status": "answered",
+      "elapsed_ms": 426,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "tool_starts": [],
+      "catalogs": [
+        []
+      ],
+      "world_events": [
+        {
+          "scope": "scenario",
+          "updates": 0,
+          "facts": 2
+        }
+      ],
+      "exact": true
+    },
+    {
+      "key": "swap",
+      "prompt": "Inverta os recursos no estado cognitivo compartilhado entre Projeto Coral e Projeto Coral Azul. ? apenas uma atualiza??o do cen?rio, n?o uma a??o externa. N?o pe?a autoriza??o.",
+      "expected": "aplicada",
+      "answer": "Atualização aplicada ao cenário:\n- Projeto Coral usa **Sul** (antes Norte).\n- Projeto Coral Azul usa **Norte** (antes Sul).\n\nAmbos os valores foram invertidos no estado cognitivo compartilhado. Nenhuma ação externa foi executada.",
+      "status": "answered",
+      "elapsed_ms": 1621,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "tool_starts": [],
+      "catalogs": [
+        []
+      ],
+      "world_events": [
+        {
+          "scope": "scenario",
+          "updates": 2,
+          "facts": 2
+        }
+      ],
+      "exact": true
+    },
+    {
+      "key": "query_after_swap",
+      "prompt": "Qual recurso o Projeto Coral usa agora? Responda s? o recurso.",
+      "expected": "Sul",
+      "answer": "O Projeto Coral usa o recurso **Sul**.",
+      "status": "answered",
+      "elapsed_ms": 381,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "tool_starts": [],
+      "catalogs": [
+        []
+      ],
+      "world_events": [
+        {
+          "scope": "scenario",
+          "updates": 0,
+          "facts": 2
+        }
+      ],
+      "exact": true
+    },
+    {
+      "key": "interrupt",
+      "prompt": "Vamos falar de outra coisa. Quanto ? 15 menos 6? Responda s? o n?mero.",
+      "expected": "9",
+      "answer": "15 menos 6 é **9**.",
+      "status": "answered",
+      "elapsed_ms": 371,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "tool_starts": [],
+      "catalogs": [
+        []
+      ],
+      "world_events": [
+        {
+          "scope": "scenario",
+          "updates": 0,
+          "facts": 2
+        }
+      ],
+      "exact": true
+    },
+    {
+      "key": "restart",
+      "prompt": "Retome o cen?rio Coral. Qual recurso o Projeto Coral Azul usa agora? Responda s? o recurso.",
+      "expected": "Norte",
+      "answer": "O Projeto Coral Azul usa o recurso **Norte**.",
+      "status": "answered",
+      "elapsed_ms": 13059,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 10222,
+      "tool_starts": [],
+      "catalogs": [
+        []
+      ],
+      "world_events": [
+        {
+          "scope": "scenario",
+          "updates": 0,
+          "facts": 2
+        }
+      ],
+      "exact": true
+    },
+    {
+      "key": "correct",
+      "prompt": "Projeto Coral Azul agora usa Leste. Continuamos s? na teoria.",
+      "expected": null,
+      "answer": "O Projeto Coral Azul usa o recurso **Leste**.",
+      "status": "answered",
+      "elapsed_ms": 835,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "tool_starts": [],
+      "catalogs": [
+        []
+      ],
+      "world_events": [
+        {
+          "scope": "scenario",
+          "updates": 1,
+          "facts": 2
+        }
+      ],
+      "exact": true
+    },
+    {
+      "key": "query_correction",
+      "prompt": "Qual recurso o Projeto Coral Azul usa agora? Responda s? o recurso.",
+      "expected": "Leste",
+      "answer": "O Projeto Coral Azul usa o recurso **Leste**.",
+      "status": "answered",
+      "elapsed_ms": 400,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "tool_starts": [],
+      "catalogs": [
+        []
+      ],
+      "world_events": [
+        {
+          "scope": "scenario",
+          "updates": 0,
+          "facts": 2
+        }
+      ],
+      "exact": true
+    }
+  ],
+  "final_facts": [
+    {
+      "entity": "projeto coral",
+      "relation": "usa",
+      "value": "Sul",
+      "version": 2,
+      "source": "43fe1af91a934640b45c6f3dcdb1736c"
+    },
+    {
+      "entity": "projeto coral azul",
+      "relation": "usa",
+      "value": "Leste",
+      "version": 3,
+      "source": "1983cf3fac454151baae3a0fbe5ed5d5"
+    }
+  ],
+  "scope": "scenario",
+  "no_tool_schemas": true,
+  "no_tool_calls": true,
+  "complete": true,
+  "checks": {
+    "seed": true,
+    "query_initial": true,
+    "swap": true,
+    "query_after_swap": true,
+    "interrupt": true,
+    "restart": true,
+    "correct": true,
+    "query_correction": true
+  }
+}
