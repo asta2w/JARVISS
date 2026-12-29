@@ -1,4 +1,8 @@
-# JARVIS Local - 0.12.7
+# JARVIS Local - 0.12.8
+
+[Retenção e isolamento de cenários](RELATORIO-0128.md) em desenvolvimento. Use, por exemplo, `Restricao [tinta]: proibido usar violeta.` e `Revogar restricao [tinta]`. A regra orienta o modelo e não altera permissões do executor.
+
+## Histórico 0.12.7
 
 ## 0.12.7 em desenvolvimento
 

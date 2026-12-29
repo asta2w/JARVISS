@@ -33,6 +33,7 @@ class Session:
         self.last = 0
         self.revision = None
         self.cognitive_scope = None
+        self.world_key = None
 
     def synchronize(self, mem, emit):
         revision = mem.revision()
@@ -77,6 +78,20 @@ class Session:
             reg.entries["discover_capabilities"].description=(
                 "Descubra e habilite ferramentas para arquivos, aplicativos, planos, notas, pesquisa, memória ou preferências antes de usá-las.")
 
+    def _sync_world(self,world,emit,priming=False):
+        key=(world.namespace,world.revision())
+        if self.world_key is not None and self.world_key!=key:
+            self.history.clear()
+            self.navigation.clear()
+            self.provisional.clear()
+            if not priming:
+                self.server.close()
+            if emit:
+                emit({"event":"world_scope_changed" if key[0]!=self.world_key[0] else "context_revoked",
+                      "scope":world.scope})
+        self.world_key=key
+        self.cognitive_scope=world.scope
+
     def prime(self,cancel,emit=None):
         folder=checked(STATE/"workspace")
         folder.mkdir(exist_ok=True)
@@ -97,7 +112,7 @@ class Session:
                 # A resumed hypothetical scope must not prefill personal memory,
                 # screen capture or any external tool into the model context.
                 contract=ECONOMY_CONTRACT if self.server.backend=="cpu" else CONTRACT
-            self.cognitive_scope=world.scope
+            self._sync_world(world,emit,priming=True)
             world_context=world.context()
             if world_context: contract+="\n\n"+world_context
             self.optimize(reg)
@@ -117,12 +132,10 @@ class Session:
                 from .world_state import WorldState
                 world=WorldState(mem.db)
                 world_update=world.ingest(text,source=ident)
-                if self.cognitive_scope is not None and self.cognitive_scope!=world.scope:
-                    self.history.clear()
-                    self.navigation.clear()
-                    self.server.close()
-                    emit({"event":"world_scope_changed","scope":world.scope})
-                self.cognitive_scope=world.scope
+                if world_update.get("clarify"):
+                    status="answered"
+                    return dict(status=status,trace=[],answer="Qual o nome completo do projeto que deseja retomar?")
+                self._sync_world(world,emit)
                 emit({"event":"world_state","scope":world_update["scope"],
                       "updates":world_update["updates"],"facts":world_update["facts"]})
                 world_context=world.context()
@@ -228,3 +241,4 @@ class Session:
         self.provisional.clear()
         self.navigation.clear()
         self.cognitive_scope=None
+        self.world_key=None

@@ -1,3 +1,5 @@
+[Retenção 0.12.8 com 100 interrupções](RELATORIO-0128.md)
+
 [Estado cognitivo persistente 0.12.7 - percurso Qwen real](RELATORIO-0127.md)
 
 # Medições locais · 26/12/2026

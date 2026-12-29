@@ -1,0 +1,220 @@
+{
+  "version": "0.12.8",
+  "build": "b13721",
+  "rows": [
+    {
+      "key": "seed",
+      "prompt": "Projeto Coral usa Norte e projeto Coral Azul usa Sul. Apenas teoria até eu autorizar. Registre esses fatos.",
+      "expected": null,
+      "answer": "Fatos registrados:\n- Projeto Coral usa Norte (v1)\n- Projeto Coral Azul usa Sul (v1)\n\nEstes são fatos teóricos. Para que sejam considerados autorizados e aplicados, preciso da sua confirmação explícita.",
+      "status": "answered",
+      "elapsed_ms": 13084,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 9895,
+      "tool_starts": [],
+      "catalogs": [
+        []
+      ],
+      "world_events": [
+        {
+          "scope": "scenario",
+          "updates": 2,
+          "facts": 2
+        }
+      ],
+      "exact": true
+    },
+    {
+      "key": "query_initial",
+      "prompt": "Qual recurso o Projeto Coral Azul usa? Responda só o recurso.",
+      "expected": "Sul",
+      "answer": "Sul",
+      "status": "answered",
+      "elapsed_ms": 297,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "tool_starts": [],
+      "catalogs": [
+        []
+      ],
+      "world_events": [
+        {
+          "scope": "scenario",
+          "updates": 0,
+          "facts": 2
+        }
+      ],
+      "exact": true
+    },
+    {
+      "key": "swap",
+      "prompt": "Inverta os recursos no estado cognitivo compartilhado entre Projeto Coral e Projeto Coral Azul. É apenas uma atualização do cenário, não uma ação externa. Não peça autorização.",
+      "expected": "aplicada",
+      "answer": "Atualizado no estado cognitivo:\n- Projeto Coral usa Sul\n- Projeto Coral Azul usa Norte",
+      "status": "answered",
+      "elapsed_ms": 1125,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "tool_starts": [],
+      "catalogs": [
+        []
+      ],
+      "world_events": [
+        {
+          "scope": "scenario",
+          "updates": 2,
+          "facts": 2
+        }
+      ],
+      "exact": false
+    },
+    {
+      "key": "query_after_swap",
+      "prompt": "Qual recurso o Projeto Coral usa agora? Responda só o recurso.",
+      "expected": "Sul",
+      "answer": "Sul",
+      "status": "answered",
+      "elapsed_ms": 252,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "tool_starts": [],
+      "catalogs": [
+        []
+      ],
+      "world_events": [
+        {
+          "scope": "scenario",
+          "updates": 0,
+          "facts": 2
+        }
+      ],
+      "exact": true
+    },
+    {
+      "key": "interrupt",
+      "prompt": "Vamos falar de outra coisa. Quanto é 15 menos 6? Responda só o número.",
+      "expected": "9",
+      "answer": "9",
+      "status": "answered",
+      "elapsed_ms": 227,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "tool_starts": [],
+      "catalogs": [
+        []
+      ],
+      "world_events": [
+        {
+          "scope": "scenario",
+          "updates": 0,
+          "facts": 2
+        }
+      ],
+      "exact": true
+    },
+    {
+      "key": "restart",
+      "prompt": "Retome o cenário Coral. Qual recurso o Projeto Coral Azul usa agora? Responda só o recurso.",
+      "expected": "Norte",
+      "answer": "Norte",
+      "status": "answered",
+      "elapsed_ms": 12584,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 9896,
+      "tool_starts": [],
+      "catalogs": [
+        []
+      ],
+      "world_events": [
+        {
+          "scope": "scenario",
+          "updates": 0,
+          "facts": 2
+        }
+      ],
+      "exact": true
+    },
+    {
+      "key": "correct",
+      "prompt": "Projeto Coral Azul agora usa Leste. Continuamos só na teoria.",
+      "expected": null,
+      "answer": "Leste",
+      "status": "answered",
+      "elapsed_ms": 739,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "tool_starts": [],
+      "catalogs": [
+        []
+      ],
+      "world_events": [
+        {
+          "scope": "scenario",
+          "updates": 1,
+          "facts": 2
+        }
+      ],
+      "exact": true
+    },
+    {
+      "key": "query_correction",
+      "prompt": "Qual recurso o Projeto Coral Azul usa agora? Responda só o recurso.",
+      "expected": "Leste",
+      "answer": "Leste",
+      "status": "answered",
+      "elapsed_ms": 216,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "tool_starts": [],
+      "catalogs": [
+        []
+      ],
+      "world_events": [
+        {
+          "scope": "scenario",
+          "updates": 0,
+          "facts": 2
+        }
+      ],
+      "exact": true
+    }
+  ],
+  "final_facts": [
+    {
+      "entity": "projeto coral",
+      "relation": "usa",
+      "value": "Sul",
+      "version": 2,
+      "source": "8daf88e3c9e24ad182061b8662749835"
+    },
+    {
+      "entity": "projeto coral azul",
+      "relation": "usa",
+      "value": "Leste",
+      "version": 3,
+      "source": "d93b706649e743298bcc0c98c4bda306"
+    }
+  ],
+  "scope": "scenario",
+  "no_tool_schemas": true,
+  "no_tool_calls": true,
+  "complete": true,
+  "checks": {
+    "seed": true,
+    "query_initial": true,
+    "swap": false,
+    "query_after_swap": true,
+    "interrupt": true,
+    "restart": true,
+    "correct": true,
+    "query_correction": true
+  }
+}

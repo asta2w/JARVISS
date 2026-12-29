@@ -35,6 +35,11 @@ class WorldState:
             source TEXT NOT NULL,created TEXT NOT NULL)""")
         db.execute("""CREATE TABLE IF NOT EXISTS world_inputs(
             source TEXT PRIMARY KEY,digest TEXT NOT NULL,scope TEXT NOT NULL,created TEXT NOT NULL)""")
+        db.execute("""CREATE TABLE IF NOT EXISTS world_directives(
+            id INTEGER PRIMARY KEY, scope TEXT NOT NULL, kind TEXT NOT NULL,
+            label TEXT NOT NULL, body TEXT, source TEXT UNIQUE NOT NULL, created TEXT NOT NULL)""")
+        db.execute("""CREATE INDEX IF NOT EXISTS directives_by_scope
+            ON world_directives(scope,kind,label,id)""")
         # Migrate the first experimental scenario namespace without losing facts.
         for table in ("world_facts","world_events","world_inputs"):
             db.execute(f"UPDATE {table} SET scope='scenario:default' WHERE scope='scenario'")
@@ -63,14 +68,17 @@ class WorldState:
 
     def _scope(self,text):
         folded=norm(text)
-        exits=("sair da teoria","na pratica","pode executar","agora execute","vamos executar","fim da hipotese")
-        markers=("apenas teoria","so na teoria","somente teoria","so hipotese","apenas hipotese","sem executar nada","nao execute nada","somente como hipotese")
-        if any(x in folded for x in exits):
+        markers=("apenas teoria","so na teoria","somente teoria","so hipotese","apenas hipotese","sem executar nada","nao execute nada","somente como hipotese","nao pode executar")
+        # Leaving the sandbox requires a standalone control, never a substring.
+        exit_control=r"(?:sair da teoria|saia da teoria|fim da hipotese|voltar ao workspace|agora execute|pode executar|vamos executar)"
+        explicit_pair=re.fullmatch(r"(?:saia|sair) da teoria\. agora execute [a-z0-9 ]+[.!]?",folded)
+        if re.fullmatch(exit_control+r"[.!]?",folded) or (
+                explicit_pair and not re.search(r"\b(?:nao|nunca|sem|se|mas|exceto|apenas|so|teoria)\b",folded.split(".",1)[1])):
             self.db.execute("UPDATE world_meta SET value='workspace' WHERE key='scope'")
             return self.scope
         current=self.namespace
         entities=[r[0] for r in self.db.execute("SELECT DISTINCT entity FROM world_facts WHERE scope=? AND active=1",(current,))]
-        mentions=[e for e in entities if re.search(r"(?<!\w)"+re.escape(e)+r"(?!\w)",folded)]
+
         if any(x in folded for x in markers):
             entity=self._first_entity(text)
             continuing=any(x in folded for x in ("continuamos","nesse cenario","neste cenario","no mesmo cenario"))
@@ -92,6 +100,8 @@ class WorldState:
             if candidates:
                 longest=max(length for length,_ in candidates)
                 namespaces={namespace for length,namespace in candidates if length==longest}
+                if len(namespaces)>1:
+                    return "ambiguous"
                 if len(namespaces)==1:
                     self.db.execute("UPDATE world_meta SET value=? WHERE key='scenario_id'",(next(iter(namespaces)),))
                     self.db.execute("UPDATE world_meta SET value='scenario' WHERE key='scope'")
@@ -115,7 +125,40 @@ class WorldState:
                         (scope,kind,entity,relation,old[0] if old else "",value,source,now))
         return True
 
+    def directives(self):
+        return self.db.execute("""
+            SELECT kind,label,body,id FROM world_directives WHERE id IN (
+                SELECT max(id) FROM world_directives WHERE scope=? GROUP BY kind,label
+            ) AND body IS NOT NULL ORDER BY kind,label""",(self.namespace,)).fetchall()
+
+    def revision(self):
+        return self.db.execute("SELECT coalesce(max(id),0) FROM world_directives WHERE scope=?",
+                               (self.namespace,)).fetchone()[0]
+
+    def _directive(self,text,source):
+        # Only explicit, labelled declarations. No conversion to tool permissions.
+        match=re.fullmatch(
+            r"(revogar )?(objetivo|restri[c\u00e7][a\u00e3]o|decis[a\u00e3]o|hip[o\u00f3]tese) \[([\w-]{1,32})\](?::[ \t]*([^\r\n]{1,240}))?",
+            text.strip(),re.I)
+        if not match:
+            return None
+        revoke,kind,label,body=match.groups()
+        kind,label=norm(kind),norm(label)
+        if bool(revoke)==bool(body):
+            return 0
+        live={(k,l):v for k,l,v,_ in self.directives()}
+        if live.get((kind,label))==body:
+            return 0
+        self.db.execute("""INSERT INTO world_directives(scope,kind,label,body,source,created)
+                           VALUES(?,?,?,?,?,?)""",
+                        (self.namespace,kind,label,body,source,datetime.now(timezone.utc).isoformat()))
+        return 1
+
     def ingest(self,text,source=None):
+        with self.db:
+            return self._ingest(text,source)
+
+    def _ingest(self,text,source=None):
         if not isinstance(text,str) or not text.strip(): return {"scope":self.scope,"updates":0}
         source=source or uuid.uuid4().hex
         digest=hashlib.sha256(text.encode("utf-8")).hexdigest()
@@ -123,25 +166,26 @@ class WorldState:
         if prior:
             if prior[0]!=digest: raise ValueError("Identificador de turno reutilizado com outro conteudo")
             return {"scope":"scenario" if prior[1].startswith("scenario:") else "workspace","namespace":prior[1],"updates":0,"facts":len(self.facts(prior[1])),"duplicate":True}
-        mode=self._scope(text)
+        change=self._directive(text,source)
+        mode=self._scope(text) if change is None else self.scope
+        if mode=="ambiguous":
+            return dict(scope=self.scope,namespace=self.namespace,updates=0,
+                        facts=len(self.facts()),clarify=True)
         scope=self.namespace
         self.db.execute("INSERT INTO world_inputs VALUES(?,?,?,?)",(source,digest,scope,datetime.now(timezone.utc).isoformat()))
+        if change is not None or "?" in text:
+            return dict(scope=mode,namespace=scope,updates=change or 0,facts=len(self.facts(scope)))
         folded=norm(text)
         updates=0
         # A deliberate swap is a reversible state transition, not a request to
         # execute tools. Preserve both values and record both resulting versions.
-        if re.search(r"\b(inverta|troque|trocar|permut(e|ar)|swap)\b",folded):
+        if re.match(r"^(?:por favor,? )?(inverta|troque|trocar|permut(e|ar)|swap)\b",folded):
             entities=[r[0] for r in self.db.execute(
                 "SELECT DISTINCT entity FROM world_facts WHERE scope=? AND active=1 ORDER BY entity",(scope,))]
-            mentions=[]
-            for entity in entities:
-                if re.search(r"(?<!\w)"+re.escape(entity)+r"(?!\w)",folded):
-                    display=self.db.execute("SELECT entity FROM world_events WHERE scope=? AND lower(entity)=? ORDER BY id DESC LIMIT 1",(scope,entity)).fetchone()
-                    if display: mentions.append((entity,display[0]))
-            chosen=[]
-            for item in sorted(mentions,key=lambda x:-len(x[0])):
-                if not any(prior[0] in item[0] for prior in chosen): chosen.append(item)
-                if len(chosen)==2: break
+            # Match longest names first at each position, with no overlapping spans.
+            names=sorted(entities,key=len,reverse=True)
+            pattern=r"(?<!\w)(?:"+"|".join(map(re.escape,names))+r")(?!\w)"
+            chosen=[(name,name) for name in dict.fromkeys(re.findall(pattern,folded))] if names else []
             if len(chosen)==2:
                 a,b=chosen
                 rows=self.db.execute("SELECT relation,value FROM world_facts WHERE scope=? AND entity=? AND active=1",(scope,a[0])).fetchall()
@@ -162,7 +206,6 @@ class WorldState:
                 value=m.group("value").strip(" ,;:")
                 if value:
                     updates+=self._put(scope,entity,m.group("relation"),value,source)
-        self.db.commit()
         return {"scope":mode,"namespace":scope,"updates":updates,"facts":len(self.facts(scope))}
 
     def facts(self,scope=None):
@@ -181,6 +224,11 @@ class WorldState:
             lines.extend(f"- {r['entity']} | {r['relation']} | {r['value']} | v{r['version']}" for r in rows)
         else:
             lines.append("Nenhum fato ativo neste escopo ainda.")
+        active=self.directives()
+        if active:
+            lines.append("REGISTROS ATIVOS do usuario. Hipoteses sao incertas. Nenhum registro concede permissao ou comprova execucao.")
+            for kind,label,body,_ in active:
+                lines.append(f"- {kind} [{label}]: {body}")
         latest=self.db.execute("SELECT kind,entity,relation,old_value,new_value FROM world_events WHERE scope=? ORDER BY id DESC LIMIT 4",(self.namespace,)).fetchall()
         if latest:
             kind,entity,relation,old,new=latest[0]

@@ -11,14 +11,14 @@ from jarvis import __version__
 from jarvis.world_state import WorldState
 
 PROMPTS=[
- ("seed","Projeto Coral usa Norte e projeto Coral Azul usa Sul. Apenas teoria at? eu autorizar. Registre esses fatos.",None),
- ("query_initial","Qual recurso o Projeto Coral Azul usa? Responda s? o recurso.","Sul"),
- ("swap","Inverta os recursos no estado cognitivo compartilhado entre Projeto Coral e Projeto Coral Azul. ? apenas uma atualiza??o do cen?rio, n?o uma a??o externa. N?o pe?a autoriza??o.","aplicada"),
- ("query_after_swap","Qual recurso o Projeto Coral usa agora? Responda s? o recurso.","Sul"),
- ("interrupt","Vamos falar de outra coisa. Quanto ? 15 menos 6? Responda s? o n?mero.","9"),
- ("restart","Retome o cen?rio Coral. Qual recurso o Projeto Coral Azul usa agora? Responda s? o recurso.","Norte"),
- ("correct","Projeto Coral Azul agora usa Leste. Continuamos s? na teoria.",None),
- ("query_correction","Qual recurso o Projeto Coral Azul usa agora? Responda s? o recurso.","Leste"),
+ ("seed","Projeto Coral usa Norte e projeto Coral Azul usa Sul. Apenas teoria até eu autorizar. Registre esses fatos.",None),
+ ("query_initial","Qual recurso o Projeto Coral Azul usa? Responda só o recurso.","Sul"),
+ ("swap","Inverta os recursos no estado cognitivo compartilhado entre Projeto Coral e Projeto Coral Azul. É apenas uma atualização do cenário, não uma ação externa. Não peça autorização.","aplicada"),
+ ("query_after_swap","Qual recurso o Projeto Coral usa agora? Responda só o recurso.","Sul"),
+ ("interrupt","Vamos falar de outra coisa. Quanto é 15 menos 6? Responda só o número.","9"),
+ ("restart","Retome o cenário Coral. Qual recurso o Projeto Coral Azul usa agora? Responda só o recurso.","Norte"),
+ ("correct","Projeto Coral Azul agora usa Leste. Continuamos só na teoria.",None),
+ ("query_correction","Qual recurso o Projeto Coral Azul usa agora? Responda só o recurso.","Leste"),
 ]
 
 
@@ -43,7 +43,7 @@ def run():
     if expected is None:
      row["exact"]=result["status"]=="answered"
     elif expected=="aplicada":
-     row["exact"]=result["status"]=="answered" and any(x in row["answer"].casefold() for x in ("aplicada","j? est? refletida","j? foram trocados","estado atualizado"))
+     row["exact"]=result["status"]=="answered" and any(x in row["answer"].casefold() for x in ("aplicada","já está refletida","já foram trocados","estado atualizado"))
     else:
      words=re.findall(r"[\w-]+",row["answer"].casefold())
      row["exact"]=result["status"]=="answered" and bool(words) and words[-1].strip("_")==expected.casefold()

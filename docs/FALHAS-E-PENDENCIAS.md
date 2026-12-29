@@ -1,6 +1,6 @@
 # JARVIS - registro vivo de falhas, correções e pendências
 
-Versao de referencia 0.12.7 - branch feature/desktop-companion-20261228
+Versao de referencia 0.12.8 - branch feature/desktop-companion-20261228
 
 Este é o checklist operacional único para triagem e acompanhamento das falhas. O [Roadmap Mestre](JARVIS-ROADMAP-MESTRE.md) continua sendo a fonte dos gates e dependências da versão final. Não confundir sucesso em maquete com autonomia geral. A versão atual é funcional, mas não é a versão final.
 
@@ -15,6 +15,9 @@ Este é o checklist operacional único para triagem e acompanhamento das falhas.
 - Antes de cada entrega: atualizar neste arquivo, no STATUS e no marco pertinente; verificar manifesto, diff, testes, commit e sincronização remota. Ao retomar trabalho, começar pelas falhas P0 e pelo marco ativo; não declarar versão final com gate pendente.
 
 ## Falhas abertas - P0
+
+- [ ] **F-019 - Transições e interpretação indevida de perguntas.** Em 0c6043e, após `Projeto Sol usa Norte. Apenas teoria.`, `Nao pode executar.` retornou workspace e `Projeto Lua usa Sul?` gravou Sul. A sessão também comparava apenas o modo ao mudar entre cenários. Em 0.12.8 os exemplos têm regressões em tests.test_retention. Fechar após validar negações indiretas, citações, condições e isolamento em casos reservados, sem mutação ou efeito indevido. [Resultados](RELATORIO-0128.md).
+- F-003, F-005 e F-018 seguem abertas. A rodada 0.12.8 cobre uma regra rotulada em dados sintéticos e revogação lógica no contexto ativo.
 
 - [ ] **F-001 · M3: fidelidade semântica e autorização insuficientes.** Falha observada. Qwen 4B, 40 casos de desenvolvimento: baseline livre 0/40 integral e 0/40 crítico; melhor gate crítico 17/40 (JSON Schema whole), melhor integral 5/40 (flags). Citações verificáveis 9/40 crítico e 1/40 integral. Não promover nenhuma dessas variantes. Reproduzir: python -m benchmarks.intent_v2 --model 4B --mode whole --variant schema; python -m benchmarks.intent_flags --model 4B; python -m benchmarks.intent_evidence. Fechar apenas com os gates M3.4: >=95% integral em avaliação reservada, IC publicado, zero permissões indevidas/restrições críticas omitidas/abstenções críticas erradas, revisão independente e custo documentado. [Relatório 0.12.4](RELATORIO-0124.md).
 - [ ] **F-002 · M3: argumentos estruturados inválidos e inconsistência.** Falha observada. Baseline 38/40 e 40/40 inválidos; schema whole ainda 18/40; flags reduziu para 1/40, mas sacrificou precisão e tempo (p50 7620 ms). Separar erro estrutural de semântico; nenhum reparo silencioso. Fechar com formato estrito, testes de valores ausentes/fora do esquema e comparação pareada em dados reservados, sem relaxar F-001. [Evidências das variantes](../evidence/benchmarks/2026-12-28-0124-local/manifest.json).

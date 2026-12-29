@@ -276,3 +276,7 @@ Antes de commit, `git diff --check`, conferir status e evitar state/, logs, peso
 
 
 **Checkpoint adicional (28/12/2026, 0.12.4):** piloto M3.1 ampliado para 40 casos de desenvolvimento em quatro famílias. Saída estruturada, flags e evidência literal comparadas; nenhuma promoção. Segue M3.1, com revisão independente e ampliação de famílias antes de avaliação reservada. As correções de visão/voz no produto não ampliam autoridade; evidência real e limitações no [relatório 0.12.4](RELATORIO-0124.md).
+
+## M2/M4 - 0.12.8
+
+[Registros rotulados e isolamento](RELATORIO-0128.md). M3 permanece bloqueado. Próximo passo: comparar retenção com histórico simples em famílias novas e medir custo de invalidar contexto. Sem ampliar permissões.

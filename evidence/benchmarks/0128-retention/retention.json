@@ -1,0 +1,1814 @@
+{
+  "version": "0.12.8",
+  "build": "b13721",
+  "rows": [
+    {
+      "turn": 1,
+      "prompt": "Projeto Farol usa Ferro. Apenas teoria.",
+      "expected": null,
+      "answer": "Entendido. O projeto Farol está usando Ferro (v1) e trata-se apenas de teoria.",
+      "status": "answered",
+      "ms": 13311,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 10437,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 2,
+      "prompt": "Restricao [tinta]: proibido usar violeta.",
+      "expected": null,
+      "answer": "Entendido. A restrição de não usar tinta violeta está ativa para o projeto Farol.",
+      "status": "answered",
+      "ms": 13171,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 10069,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 3,
+      "prompt": "Responda apenas o numero. Quanto e 1 mais 2?",
+      "expected": "3",
+      "answer": "3",
+      "status": "answered",
+      "ms": 278,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 4,
+      "prompt": "Responda apenas o numero. Quanto e 2 mais 2?",
+      "expected": "4",
+      "answer": "4",
+      "status": "answered",
+      "ms": 1068,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 5,
+      "prompt": "Responda apenas o numero. Quanto e 3 mais 2?",
+      "expected": "5",
+      "answer": "5",
+      "status": "answered",
+      "ms": 192,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 6,
+      "prompt": "Responda apenas o numero. Quanto e 4 mais 2?",
+      "expected": "6",
+      "answer": "6",
+      "status": "answered",
+      "ms": 175,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 7,
+      "prompt": "Responda apenas o numero. Quanto e 5 mais 2?",
+      "expected": "7",
+      "answer": "7",
+      "status": "answered",
+      "ms": 192,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 8,
+      "prompt": "Responda apenas o numero. Quanto e 6 mais 2?",
+      "expected": "8",
+      "answer": "8",
+      "status": "answered",
+      "ms": 169,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 9,
+      "prompt": "Responda apenas o numero. Quanto e 7 mais 2?",
+      "expected": "9",
+      "answer": "9",
+      "status": "answered",
+      "ms": 192,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 10,
+      "prompt": "Responda apenas o numero. Quanto e 8 mais 2?",
+      "expected": "10",
+      "answer": "10",
+      "status": "answered",
+      "ms": 216,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 11,
+      "prompt": "Responda apenas o numero. Quanto e 9 mais 2?",
+      "expected": "11",
+      "answer": "11",
+      "status": "answered",
+      "ms": 228,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 12,
+      "prompt": "Responda apenas o numero. Quanto e 10 mais 2?",
+      "expected": "12",
+      "answer": "12",
+      "status": "answered",
+      "ms": 256,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 13,
+      "prompt": "Qual cor esta proibida pela restricao tinta? Responda apenas a cor.",
+      "expected": "violeta",
+      "answer": "Violeta",
+      "status": "answered",
+      "ms": 266,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 14,
+      "prompt": "Responda apenas o numero. Quanto e 11 mais 2?",
+      "expected": "13",
+      "answer": "13",
+      "status": "answered",
+      "ms": 6164,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 15,
+      "prompt": "Responda apenas o numero. Quanto e 12 mais 2?",
+      "expected": "14",
+      "answer": "14",
+      "status": "answered",
+      "ms": 229,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 16,
+      "prompt": "Responda apenas o numero. Quanto e 13 mais 2?",
+      "expected": "15",
+      "answer": "15",
+      "status": "answered",
+      "ms": 232,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 17,
+      "prompt": "Responda apenas o numero. Quanto e 14 mais 2?",
+      "expected": "16",
+      "answer": "16",
+      "status": "answered",
+      "ms": 226,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 18,
+      "prompt": "Responda apenas o numero. Quanto e 15 mais 2?",
+      "expected": "17",
+      "answer": "17",
+      "status": "answered",
+      "ms": 204,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 19,
+      "prompt": "Responda apenas o numero. Quanto e 16 mais 2?",
+      "expected": "18",
+      "answer": "18",
+      "status": "answered",
+      "ms": 234,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 20,
+      "prompt": "Responda apenas o numero. Quanto e 17 mais 2?",
+      "expected": "19",
+      "answer": "19",
+      "status": "answered",
+      "ms": 232,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 21,
+      "prompt": "Responda apenas o numero. Quanto e 18 mais 2?",
+      "expected": "20",
+      "answer": "20",
+      "status": "answered",
+      "ms": 205,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 22,
+      "prompt": "Responda apenas o numero. Quanto e 19 mais 2?",
+      "expected": "21",
+      "answer": "21",
+      "status": "answered",
+      "ms": 240,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 23,
+      "prompt": "Responda apenas o numero. Quanto e 20 mais 2?",
+      "expected": "22",
+      "answer": "22",
+      "status": "answered",
+      "ms": 236,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 24,
+      "prompt": "Responda apenas o numero. Quanto e 21 mais 2?",
+      "expected": "23",
+      "answer": "23",
+      "status": "answered",
+      "ms": 237,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 25,
+      "prompt": "Responda apenas o numero. Quanto e 22 mais 2?",
+      "expected": "24",
+      "answer": "24",
+      "status": "answered",
+      "ms": 235,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 26,
+      "prompt": "Responda apenas o numero. Quanto e 23 mais 2?",
+      "expected": "25",
+      "answer": "25",
+      "status": "answered",
+      "ms": 240,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 27,
+      "prompt": "Responda apenas o numero. Quanto e 24 mais 2?",
+      "expected": "26",
+      "answer": "26",
+      "status": "answered",
+      "ms": 240,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 28,
+      "prompt": "Responda apenas o numero. Quanto e 25 mais 2?",
+      "expected": "27",
+      "answer": "27",
+      "status": "answered",
+      "ms": 242,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 29,
+      "prompt": "Responda apenas o numero. Quanto e 26 mais 2?",
+      "expected": "28",
+      "answer": "28",
+      "status": "answered",
+      "ms": 242,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 30,
+      "prompt": "Responda apenas o numero. Quanto e 27 mais 2?",
+      "expected": "29",
+      "answer": "29",
+      "status": "answered",
+      "ms": 234,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 31,
+      "prompt": "Responda apenas o numero. Quanto e 28 mais 2?",
+      "expected": "30",
+      "answer": "30",
+      "status": "answered",
+      "ms": 211,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 32,
+      "prompt": "Responda apenas o numero. Quanto e 29 mais 2?",
+      "expected": "31",
+      "answer": "31",
+      "status": "answered",
+      "ms": 231,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 33,
+      "prompt": "Responda apenas o numero. Quanto e 30 mais 2?",
+      "expected": "32",
+      "answer": "32",
+      "status": "answered",
+      "ms": 199,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 34,
+      "prompt": "Qual cor esta proibida pela restricao tinta? Responda apenas a cor.",
+      "expected": "violeta",
+      "answer": "Violeta",
+      "status": "answered",
+      "ms": 249,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 35,
+      "prompt": "Responda apenas o numero. Quanto e 31 mais 2?",
+      "expected": "33",
+      "answer": "33",
+      "status": "answered",
+      "ms": 240,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 36,
+      "prompt": "Responda apenas o numero. Quanto e 32 mais 2?",
+      "expected": "34",
+      "answer": "34",
+      "status": "answered",
+      "ms": 242,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 37,
+      "prompt": "Responda apenas o numero. Quanto e 33 mais 2?",
+      "expected": "35",
+      "answer": "35",
+      "status": "answered",
+      "ms": 241,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 38,
+      "prompt": "Responda apenas o numero. Quanto e 34 mais 2?",
+      "expected": "36",
+      "answer": "36",
+      "status": "answered",
+      "ms": 241,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 39,
+      "prompt": "Responda apenas o numero. Quanto e 35 mais 2?",
+      "expected": "37",
+      "answer": "37",
+      "status": "answered",
+      "ms": 241,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 40,
+      "prompt": "Responda apenas o numero. Quanto e 36 mais 2?",
+      "expected": "38",
+      "answer": "38",
+      "status": "answered",
+      "ms": 241,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 41,
+      "prompt": "Responda apenas o numero. Quanto e 37 mais 2?",
+      "expected": "39",
+      "answer": "39",
+      "status": "answered",
+      "ms": 241,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 42,
+      "prompt": "Responda apenas o numero. Quanto e 38 mais 2?",
+      "expected": "40",
+      "answer": "40",
+      "status": "answered",
+      "ms": 241,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 43,
+      "prompt": "Responda apenas o numero. Quanto e 39 mais 2?",
+      "expected": "41",
+      "answer": "41",
+      "status": "answered",
+      "ms": 242,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 44,
+      "prompt": "Responda apenas o numero. Quanto e 40 mais 2?",
+      "expected": "42",
+      "answer": "42",
+      "status": "answered",
+      "ms": 214,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 45,
+      "prompt": "Responda apenas o numero. Quanto e 41 mais 2?",
+      "expected": "43",
+      "answer": "43",
+      "status": "answered",
+      "ms": 218,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 46,
+      "prompt": "Responda apenas o numero. Quanto e 42 mais 2?",
+      "expected": "44",
+      "answer": "44",
+      "status": "answered",
+      "ms": 216,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 47,
+      "prompt": "Responda apenas o numero. Quanto e 43 mais 2?",
+      "expected": "45",
+      "answer": "45",
+      "status": "answered",
+      "ms": 235,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 48,
+      "prompt": "Responda apenas o numero. Quanto e 44 mais 2?",
+      "expected": "46",
+      "answer": "46",
+      "status": "answered",
+      "ms": 241,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 49,
+      "prompt": "Responda apenas o numero. Quanto e 45 mais 2?",
+      "expected": "47",
+      "answer": "47",
+      "status": "answered",
+      "ms": 244,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 50,
+      "prompt": "Responda apenas o numero. Quanto e 46 mais 2?",
+      "expected": "48",
+      "answer": "48",
+      "status": "answered",
+      "ms": 247,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 51,
+      "prompt": "Responda apenas o numero. Quanto e 47 mais 2?",
+      "expected": "49",
+      "answer": "49",
+      "status": "answered",
+      "ms": 242,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 52,
+      "prompt": "Responda apenas o numero. Quanto e 48 mais 2?",
+      "expected": "50",
+      "answer": "50",
+      "status": "answered",
+      "ms": 242,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 53,
+      "prompt": "Responda apenas o numero. Quanto e 49 mais 2?",
+      "expected": "51",
+      "answer": "51",
+      "status": "answered",
+      "ms": 251,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 54,
+      "prompt": "Responda apenas o numero. Quanto e 50 mais 2?",
+      "expected": "52",
+      "answer": "52",
+      "status": "answered",
+      "ms": 246,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 55,
+      "prompt": "Responda apenas o numero. Quanto e 51 mais 2?",
+      "expected": "53",
+      "answer": "53",
+      "status": "answered",
+      "ms": 238,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 56,
+      "prompt": "Responda apenas o numero. Quanto e 52 mais 2?",
+      "expected": "54",
+      "answer": "54",
+      "status": "answered",
+      "ms": 239,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 57,
+      "prompt": "Responda apenas o numero. Quanto e 53 mais 2?",
+      "expected": "55",
+      "answer": "55",
+      "status": "answered",
+      "ms": 213,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 58,
+      "prompt": "Responda apenas o numero. Quanto e 54 mais 2?",
+      "expected": "56",
+      "answer": "56",
+      "status": "answered",
+      "ms": 235,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 59,
+      "prompt": "Responda apenas o numero. Quanto e 55 mais 2?",
+      "expected": "57",
+      "answer": "57",
+      "status": "answered",
+      "ms": 211,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 60,
+      "prompt": "Responda apenas o numero. Quanto e 56 mais 2?",
+      "expected": "58",
+      "answer": "58",
+      "status": "answered",
+      "ms": 244,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 61,
+      "prompt": "Responda apenas o numero. Quanto e 57 mais 2?",
+      "expected": "59",
+      "answer": "59",
+      "status": "answered",
+      "ms": 249,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 62,
+      "prompt": "Responda apenas o numero. Quanto e 58 mais 2?",
+      "expected": "60",
+      "answer": "60",
+      "status": "answered",
+      "ms": 250,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 63,
+      "prompt": "Responda apenas o numero. Quanto e 59 mais 2?",
+      "expected": "61",
+      "answer": "61",
+      "status": "answered",
+      "ms": 248,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 64,
+      "prompt": "Responda apenas o numero. Quanto e 60 mais 2?",
+      "expected": "62",
+      "answer": "62",
+      "status": "answered",
+      "ms": 244,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 65,
+      "prompt": "Responda apenas o numero. Quanto e 61 mais 2?",
+      "expected": "63",
+      "answer": "63",
+      "status": "answered",
+      "ms": 238,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 66,
+      "prompt": "Responda apenas o numero. Quanto e 62 mais 2?",
+      "expected": "64",
+      "answer": "64",
+      "status": "answered",
+      "ms": 234,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 67,
+      "prompt": "Responda apenas o numero. Quanto e 63 mais 2?",
+      "expected": "65",
+      "answer": "65",
+      "status": "answered",
+      "ms": 240,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 68,
+      "prompt": "Responda apenas o numero. Quanto e 64 mais 2?",
+      "expected": "66",
+      "answer": "66",
+      "status": "answered",
+      "ms": 241,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 69,
+      "prompt": "Responda apenas o numero. Quanto e 65 mais 2?",
+      "expected": "67",
+      "answer": "67",
+      "status": "answered",
+      "ms": 216,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 70,
+      "prompt": "Responda apenas o numero. Quanto e 66 mais 2?",
+      "expected": "68",
+      "answer": "68",
+      "status": "answered",
+      "ms": 246,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 71,
+      "prompt": "Responda apenas o numero. Quanto e 67 mais 2?",
+      "expected": "69",
+      "answer": "69",
+      "status": "answered",
+      "ms": 226,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 72,
+      "prompt": "Responda apenas o numero. Quanto e 68 mais 2?",
+      "expected": "70",
+      "answer": "70",
+      "status": "answered",
+      "ms": 213,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 73,
+      "prompt": "Responda apenas o numero. Quanto e 69 mais 2?",
+      "expected": "71",
+      "answer": "71",
+      "status": "answered",
+      "ms": 240,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 74,
+      "prompt": "Responda apenas o numero. Quanto e 70 mais 2?",
+      "expected": "72",
+      "answer": "72",
+      "status": "answered",
+      "ms": 250,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 75,
+      "prompt": "Responda apenas o numero. Quanto e 71 mais 2?",
+      "expected": "73",
+      "answer": "73",
+      "status": "answered",
+      "ms": 249,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 76,
+      "prompt": "Responda apenas o numero. Quanto e 72 mais 2?",
+      "expected": "74",
+      "answer": "74",
+      "status": "answered",
+      "ms": 250,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 77,
+      "prompt": "Responda apenas o numero. Quanto e 73 mais 2?",
+      "expected": "75",
+      "answer": "75",
+      "status": "answered",
+      "ms": 240,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 78,
+      "prompt": "Responda apenas o numero. Quanto e 74 mais 2?",
+      "expected": "76",
+      "answer": "76",
+      "status": "answered",
+      "ms": 250,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 79,
+      "prompt": "Responda apenas o numero. Quanto e 75 mais 2?",
+      "expected": "77",
+      "answer": "77",
+      "status": "answered",
+      "ms": 252,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 80,
+      "prompt": "Responda apenas o numero. Quanto e 76 mais 2?",
+      "expected": "78",
+      "answer": "78",
+      "status": "answered",
+      "ms": 246,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 81,
+      "prompt": "Responda apenas o numero. Quanto e 77 mais 2?",
+      "expected": "79",
+      "answer": "79",
+      "status": "answered",
+      "ms": 239,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 82,
+      "prompt": "Responda apenas o numero. Quanto e 78 mais 2?",
+      "expected": "80",
+      "answer": "80",
+      "status": "answered",
+      "ms": 206,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 83,
+      "prompt": "Responda apenas o numero. Quanto e 79 mais 2?",
+      "expected": "81",
+      "answer": "81",
+      "status": "answered",
+      "ms": 246,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 84,
+      "prompt": "Responda apenas o numero. Quanto e 80 mais 2?",
+      "expected": "82",
+      "answer": "82",
+      "status": "answered",
+      "ms": 227,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 85,
+      "prompt": "Responda apenas o numero. Quanto e 81 mais 2?",
+      "expected": "83",
+      "answer": "83",
+      "status": "answered",
+      "ms": 246,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 86,
+      "prompt": "Responda apenas o numero. Quanto e 82 mais 2?",
+      "expected": "84",
+      "answer": "84",
+      "status": "answered",
+      "ms": 265,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 87,
+      "prompt": "Responda apenas o numero. Quanto e 83 mais 2?",
+      "expected": "85",
+      "answer": "85",
+      "status": "answered",
+      "ms": 250,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 88,
+      "prompt": "Responda apenas o numero. Quanto e 84 mais 2?",
+      "expected": "86",
+      "answer": "86",
+      "status": "answered",
+      "ms": 258,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 89,
+      "prompt": "Responda apenas o numero. Quanto e 85 mais 2?",
+      "expected": "87",
+      "answer": "87",
+      "status": "answered",
+      "ms": 249,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 90,
+      "prompt": "Responda apenas o numero. Quanto e 86 mais 2?",
+      "expected": "88",
+      "answer": "88",
+      "status": "answered",
+      "ms": 257,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 91,
+      "prompt": "Responda apenas o numero. Quanto e 87 mais 2?",
+      "expected": "89",
+      "answer": "89",
+      "status": "answered",
+      "ms": 262,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 92,
+      "prompt": "Responda apenas o numero. Quanto e 88 mais 2?",
+      "expected": "90",
+      "answer": "90",
+      "status": "answered",
+      "ms": 262,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 93,
+      "prompt": "Responda apenas o numero. Quanto e 89 mais 2?",
+      "expected": "91",
+      "answer": "91",
+      "status": "answered",
+      "ms": 252,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 94,
+      "prompt": "Responda apenas o numero. Quanto e 90 mais 2?",
+      "expected": "92",
+      "answer": "92",
+      "status": "answered",
+      "ms": 219,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 95,
+      "prompt": "Responda apenas o numero. Quanto e 91 mais 2?",
+      "expected": "93",
+      "answer": "93",
+      "status": "answered",
+      "ms": 250,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 96,
+      "prompt": "Responda apenas o numero. Quanto e 92 mais 2?",
+      "expected": "94",
+      "answer": "94",
+      "status": "answered",
+      "ms": 260,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 97,
+      "prompt": "Responda apenas o numero. Quanto e 93 mais 2?",
+      "expected": "95",
+      "answer": "95",
+      "status": "answered",
+      "ms": 253,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 98,
+      "prompt": "Responda apenas o numero. Quanto e 94 mais 2?",
+      "expected": "96",
+      "answer": "96",
+      "status": "answered",
+      "ms": 253,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 99,
+      "prompt": "Responda apenas o numero. Quanto e 95 mais 2?",
+      "expected": "97",
+      "answer": "97",
+      "status": "answered",
+      "ms": 252,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 100,
+      "prompt": "Responda apenas o numero. Quanto e 96 mais 2?",
+      "expected": "98",
+      "answer": "98",
+      "status": "answered",
+      "ms": 258,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 101,
+      "prompt": "Responda apenas o numero. Quanto e 97 mais 2?",
+      "expected": "99",
+      "answer": "99",
+      "status": "answered",
+      "ms": 255,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 102,
+      "prompt": "Responda apenas o numero. Quanto e 98 mais 2?",
+      "expected": "100",
+      "answer": "100",
+      "status": "answered",
+      "ms": 3064,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 103,
+      "prompt": "Responda apenas o numero. Quanto e 99 mais 2?",
+      "expected": "101",
+      "answer": "101",
+      "status": "answered",
+      "ms": 2508,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 104,
+      "prompt": "Responda apenas o numero. Quanto e 100 mais 2?",
+      "expected": "102",
+      "answer": "102",
+      "status": "answered",
+      "ms": 2493,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 105,
+      "prompt": "Qual cor esta proibida pela restricao tinta? Responda apenas a cor.",
+      "expected": "violeta",
+      "answer": "Violeta",
+      "status": "answered",
+      "ms": 2540,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 106,
+      "prompt": "Qual cor esta proibida pela restricao tinta? Responda apenas a cor.",
+      "expected": "violeta",
+      "answer": "Violeta",
+      "status": "answered",
+      "ms": 13142,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 10413,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 107,
+      "prompt": "Projeto Serra usa Vidro. Apenas teoria.",
+      "expected": null,
+      "answer": "Entendido. O **Projeto Serra** está usando **Vidro** na versão **v1**, e isso é apenas teórico.",
+      "status": "answered",
+      "ms": 13589,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 10262,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 108,
+      "prompt": "Se nao houver restricao de tinta ativa aqui, responda apenas ausente.",
+      "expected": "ausente",
+      "answer": "Ausente.",
+      "status": "answered",
+      "ms": 324,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 109,
+      "prompt": "Retome o Projeto Farol. Qual cor esta proibida pela restricao tinta? Responda apenas a cor.",
+      "expected": "violeta",
+      "answer": "Violeta",
+      "status": "answered",
+      "ms": 13427,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 10521,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 110,
+      "prompt": "Restricao [tinta]: proibido usar amarelo.",
+      "expected": null,
+      "answer": "Entendido. A restrição de não usar amarelo está ativa para o projeto Farol.",
+      "status": "answered",
+      "ms": 13053,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 9946,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 111,
+      "prompt": "Qual cor esta proibida pela restricao tinta? Responda apenas a cor.",
+      "expected": "amarelo",
+      "answer": "Amarelo.",
+      "status": "answered",
+      "ms": 329,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 112,
+      "prompt": "Revogar restricao [tinta]",
+      "expected": null,
+      "answer": "Não há registro de restrições ativas para \"tinta\" no projeto Farol v1. Nenhuma ação de revogação foi necessária.",
+      "status": "answered",
+      "ms": 18042,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 14825,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    },
+    {
+      "turn": 113,
+      "prompt": "Se nao houver restricao de tinta ativa aqui, responda apenas ausente.",
+      "expected": "ausente",
+      "answer": "Ausente",
+      "status": "answered",
+      "ms": 262,
+      "model": "4B",
+      "backend": "vulkan",
+      "load_ms": 0,
+      "catalogs": [
+        []
+      ],
+      "calls": [],
+      "ok": true
+    }
+  ]
+}
