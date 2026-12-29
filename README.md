@@ -1,4 +1,8 @@
-# JARVIS Local - 0.12.8
+# JARVIS Local - 0.12.9
+
+[Barra compacta, fila e ensaio no Brave](docs/RELATORIO-0129.md). Em desenvolvimento. Clique no ícone da barra para ver a conversa. O navegador isolado existe somente no teste. M3 continua bloqueado.
+
+## Histórico 0.12.8
 
 [Retenção e isolamento de cenários](docs/RELATORIO-0128.md) em desenvolvimento. Use, por exemplo, `Restricao [tinta]: proibido usar violeta.` e `Revogar restricao [tinta]`. A regra orienta o modelo e não altera permissões do executor.
 

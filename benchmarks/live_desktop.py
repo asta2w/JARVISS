@@ -17,8 +17,9 @@ from jarvis.server import ROOT, BUILD
 from jarvis.tools import Tool
 from jarvis import __version__
 
+LINKS = "--links" in sys.argv
 FOCUSED = "--focused" in sys.argv
-BASE = ROOT / "results" / ("live0129-focused" if FOCUSED else "live0129-retest")
+BASE = ROOT / "results" / ("live0129-links" if LINKS else "live0129-focused" if FOCUSED else "live0129-retest")
 BRAVE = r"C:\Program Files\BraveSoftware\Brave-Browser\Application\brave.exe"
 TERMS = ("Saturno", "Marte", "Netuno")
 
@@ -61,8 +62,9 @@ def browser(jobs):
                         link=page.locator("#mw-content-text").get_by_role("link",name=term,exact=True)
                         if not link.count():
                             link=page.get_by_role("link",name=term,exact=True)
-                        target=link.first.get_attribute("href")
-                        if target not in ("/wiki/"+term.replace(" ","_"),"./"+term.replace(" ","_")):
+                        expected="https://pt.wikipedia.org/wiki/"+term.replace(" ","_")
+                        target=link.first.evaluate("(a) => a.href")
+                        if target!=expected:
                             raise ValueError("Destino divergente")
                         if cancel.is_set():
                             raise InterruptedError()
@@ -193,6 +195,13 @@ def run():
                     raise TimeoutError()
             pump(1100)
         try:
+            if LINKS:
+                worker.start()
+                send("Pesquise Saturno na Wikipedia usando o Brave. Qual o titulo da pagina?")
+                wait()
+                send("Abra o link Saturno (planeta) na pagina atual. Qual e o titulo do artigo aberto?")
+                wait()
+                return
             send("Quanto e 37 mais 15? So o numero.")
             send("E o dobro desse resultado?",10)
             wait()

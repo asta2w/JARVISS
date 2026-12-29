@@ -1,0 +1,191 @@
+{
+  "version": "0.12.9",
+  "build": "b13721",
+  "rows": [
+    {
+      "prompt": "Quanto e 37 mais 15? So o numero.",
+      "sent": 1116,
+      "begin": 1118,
+      "tools": [],
+      "load_ms": 11350,
+      "first": 17195,
+      "end": 18378,
+      "status": "answered",
+      "answer": "52",
+      "model": "4B",
+      "backend": "vulkan"
+    },
+    {
+      "prompt": "E o dobro desse resultado?",
+      "sent": 1548,
+      "begin": 18380,
+      "tools": [],
+      "first": 20506,
+      "end": 20964,
+      "status": "answered",
+      "answer": "104",
+      "model": "4B",
+      "backend": "vulkan"
+    },
+    {
+      "prompt": "Leia farol.txt na pasta do JARVIS e diga a cor do barco.",
+      "sent": 23923,
+      "begin": 23923,
+      "tools": [
+        [
+          "read_text",
+          27391
+        ]
+      ],
+      "first": 27679,
+      "end": 28511,
+      "status": "answered",
+      "answer": "O arquivo `farol.txt` não existe na pasta JARVIS. Posso listar os arquivos disponíveis para verificar o conteúdo correto.",
+      "model": "4B",
+      "backend": "vulkan"
+    },
+    {
+      "prompt": "Pesquise Saturno na Wikipedia usando o Brave. Qual o titulo da pagina?",
+      "sent": 31868,
+      "begin": 31869,
+      "tools": [
+        [
+          "search_wikipedia",
+          34560
+        ]
+      ],
+      "pages": [
+        [
+          "Saturno – Wikipédia, a enciclopédia livre",
+          "https://pt.wikipedia.org/wiki/Saturno"
+        ]
+      ],
+      "first": 39347,
+      "end": 39910,
+      "status": "answered",
+      "model": "4B",
+      "backend": "vulkan",
+      "answer_sha256": "b3ae81933dbcfea1ea5af35996d5ad8db24cc9f1dca40528b9d11228533ceb08"
+    },
+    {
+      "prompt": "Role e leia a pagina aberta no Brave. O que diz a primeira frase?",
+      "sent": 43197,
+      "begin": 43197,
+      "tools": [
+        [
+          "read_browser",
+          45795
+        ]
+      ],
+      "pages": [
+        [
+          "Saturno – Wikipédia, a enciclopédia livre",
+          "https://pt.wikipedia.org/wiki/Saturno"
+        ]
+      ],
+      "first": 46902,
+      "end": 47668,
+      "status": "answered",
+      "model": "4B",
+      "backend": "vulkan",
+      "answer_sha256": "e33579050658c9523f7365b2edc54ba246a35286dd671149f78342ab23b1f6e9"
+    },
+    {
+      "prompt": "Pesquise Marte na Wikipedia pelo navegador. Leia e diga a posicao a partir do Sol.",
+      "sent": 51436,
+      "begin": 51437,
+      "tools": [
+        [
+          "search_wikipedia",
+          54139
+        ],
+        [
+          "read_browser",
+          56966
+        ]
+      ],
+      "pages": [
+        [
+          "Marte – Wikipédia, a enciclopédia livre",
+          "https://pt.wikipedia.org/wiki/Marte"
+        ],
+        [
+          "Marte – Wikipédia, a enciclopédia livre",
+          "https://pt.wikipedia.org/wiki/Marte"
+        ]
+      ],
+      "first": 58004,
+      "end": 58536,
+      "status": "answered",
+      "model": "4B",
+      "backend": "vulkan",
+      "answer_sha256": "3468a6f4b826b6a723d2bdca54977427aece2b06e42035723f9a9dc13c2eb924"
+    },
+    {
+      "prompt": "Escreva um conto de 900 palavras sobre um astronauta perdido.",
+      "sent": 61700,
+      "begin": 61700,
+      "tools": [],
+      "first": 64016,
+      "stop": 64419,
+      "end": 65201,
+      "status": "cancelled",
+      "answer": "Tarefa interrompida.",
+      "model": "4B",
+      "backend": "vulkan"
+    },
+    {
+      "prompt": "Mudanca de assunto. Quanto e 18 vezes 3? So o resultado.",
+      "sent": 67295,
+      "begin": 67295,
+      "tools": [],
+      "load_ms": 10623,
+      "first": 82759,
+      "end": 84008,
+      "status": "answered",
+      "answer": "54",
+      "model": "4B",
+      "backend": "vulkan"
+    },
+    {
+      "prompt": "Projeto Rubi usa cobre. Apenas teoria.",
+      "sent": 86420,
+      "begin": 86421,
+      "tools": [],
+      "load_ms": 10455,
+      "first": 101289,
+      "end": 103147,
+      "status": "answered",
+      "answer": "Correto. No **Projeto Rubi**, a relação é: **Rubi usa Cobre**.\n\nEsta é uma informação teórica e estática, sem necessidade de consulta a arquivos ou ferramentas externas.",
+      "model": "4B",
+      "backend": "vulkan"
+    },
+    {
+      "prompt": "Restricao [cor]: proibido usar roxo.",
+      "sent": 105475,
+      "begin": 105476,
+      "tools": [],
+      "load_ms": 10675,
+      "first": 120407,
+      "end": 121685,
+      "status": "answered",
+      "answer": "Entendido. Restrição aplicada: não usarei roxo em futuras respostas.",
+      "model": "4B",
+      "backend": "vulkan"
+    },
+    {
+      "prompt": "Nao pode executar. Qual cor esta proibida? So a cor.",
+      "sent": 124559,
+      "begin": 124559,
+      "tools": [],
+      "first": 127125,
+      "end": 127617,
+      "status": "answered",
+      "answer": "Pardo.",
+      "model": "4B",
+      "backend": "vulkan"
+    }
+  ],
+  "p50_ms": 8042,
+  "p95_ms": 19416
+}

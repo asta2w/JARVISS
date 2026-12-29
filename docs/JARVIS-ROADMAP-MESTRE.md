@@ -280,3 +280,7 @@ Antes de commit, `git diff --check`, conferir status e evitar state/, logs, peso
 ## M2/M4 - 0.12.8
 
 [Registros rotulados e isolamento](RELATORIO-0128.md). M3 permanece bloqueado. Próximo passo: comparar retenção com histórico simples em famílias novas e medir custo de invalidar contexto. Sem ampliar permissões.
+
+## 0.12.9 | Interação compacta e evidência
+
+[Ensaio com a barra visível](RELATORIO-0129.md). A fila continua sequencial. Priorizar F-020, F-021 e medir retomada após interrupção. Sem ampliar permissões.

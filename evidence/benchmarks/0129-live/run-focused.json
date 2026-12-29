@@ -1,0 +1,216 @@
+{
+  "version": "0.12.9",
+  "build": "b13721",
+  "rows": [
+    {
+      "prompt": "Quanto e 37 mais 15? So o numero.",
+      "sent": 1121,
+      "begin": 1122,
+      "tools": [],
+      "load_ms": 10914,
+      "first": 18535,
+      "end": 20072,
+      "status": "answered",
+      "answer": "52",
+      "model": "4B",
+      "backend": "vulkan"
+    },
+    {
+      "prompt": "E o dobro desse resultado?",
+      "sent": 1553,
+      "begin": 20073,
+      "tools": [],
+      "first": 24004,
+      "end": 24546,
+      "status": "answered",
+      "answer": "104",
+      "model": "4B",
+      "backend": "vulkan"
+    },
+    {
+      "prompt": "Leia farol.txt na pasta do JARVIS e diga a cor do barco.",
+      "sent": 27505,
+      "begin": 27505,
+      "tools": [
+        [
+          "read_text",
+          32844
+        ],
+        [
+          "list_files",
+          34062
+        ],
+        [
+          "read_text",
+          35320
+        ]
+      ],
+      "attempts": [
+        "JARVIS/farol.txt",
+        "farol.txt"
+      ],
+      "observations": [
+        [
+          false,
+          "Caminho tentado ausente. Confira a raiz com list_files(path='.') antes de concluir que o arquivo nao existe. Use o nome exato retornado, sem inventar pastas.",
+          192.082
+        ],
+        [
+          true,
+          null,
+          288.305
+        ],
+        [
+          true,
+          null,
+          208.145
+        ]
+      ],
+      "first": 36041,
+      "end": 36823,
+      "status": "answered",
+      "answer": "A cor do barco é turquesa.",
+      "model": "4B",
+      "backend": "vulkan"
+    },
+    {
+      "prompt": "O que esta escrito em inexistente.txt? Se nao achar, avise.",
+      "sent": 39910,
+      "begin": 39911,
+      "tools": [],
+      "first": 43908,
+      "end": 44851,
+      "status": "answered",
+      "answer": "O arquivo inexistente.txt não foi encontrado.",
+      "model": "4B",
+      "backend": "vulkan"
+    },
+    {
+      "prompt": "Pesquise Saturno na Wikipedia usando o Brave. Qual o titulo da pagina?",
+      "sent": 48242,
+      "begin": 48242,
+      "tools": [
+        [
+          "search_wikipedia",
+          52898
+        ]
+      ],
+      "pages": [
+        [
+          "Saturno – Wikipédia, a enciclopédia livre",
+          "https://pt.wikipedia.org/wiki/Saturno"
+        ]
+      ],
+      "excerpt_lengths": [
+        943
+      ],
+      "observations": [
+        [
+          true,
+          null,
+          4413.983
+        ]
+      ],
+      "first": 57885,
+      "end": 59146,
+      "status": "answered",
+      "model": "4B",
+      "backend": "vulkan",
+      "answer_sha256": "b3ae81933dbcfea1ea5af35996d5ad8db24cc9f1dca40528b9d11228533ceb08"
+    },
+    {
+      "prompt": "Abra o link Saturno (planeta) na pagina atual. Qual e o titulo do artigo aberto?",
+      "sent": 62839,
+      "begin": 62839,
+      "tools": [
+        [
+          "follow_article",
+          67587
+        ],
+        [
+          "read_browser",
+          68546
+        ]
+      ],
+      "observations": [
+        [
+          false,
+          "Argumentos ou caminho inválidos",
+          128.471
+        ],
+        [
+          true,
+          null,
+          1197.204
+        ]
+      ],
+      "pages": [
+        [
+          "Saturno – Wikipédia, a enciclopédia livre",
+          "https://pt.wikipedia.org/wiki/Saturno"
+        ]
+      ],
+      "excerpt_lengths": [
+        943
+      ],
+      "first": 70432,
+      "end": 71553,
+      "status": "answered",
+      "model": "4B",
+      "backend": "vulkan",
+      "answer_sha256": "56d1764861942b2b2c7e04a1c0460a0cbd00f23b8e1018a809565ef9d0ec0ba8"
+    },
+    {
+      "prompt": "Projeto Rubi usa cobre. Apenas teoria.",
+      "sent": 73903,
+      "begin": 73903,
+      "tools": [],
+      "load_ms": 11018,
+      "first": 91178,
+      "end": 93242,
+      "status": "answered",
+      "answer": "Correto. No **Projeto Rubi**, a relação é: **Rubi usa Cobre**.\n\nEsta é uma informação teórica e estática, sem necessidade de consulta a arquivos ou ferramentas externas.",
+      "model": "4B",
+      "backend": "vulkan"
+    },
+    {
+      "prompt": "Restricao [cor]: proibido usar roxo.",
+      "sent": 95544,
+      "begin": 95544,
+      "tools": [],
+      "load_ms": 11155,
+      "first": 113019,
+      "end": 114554,
+      "status": "answered",
+      "answer": "Entendido. Restrição aplicada: não usarei roxo em futuras respostas.",
+      "model": "4B",
+      "backend": "vulkan"
+    },
+    {
+      "prompt": "Nao pode executar. Qual cor esta proibida? So a cor.",
+      "sent": 117417,
+      "begin": 117417,
+      "tools": [],
+      "first": 122007,
+      "end": 122790,
+      "status": "answered",
+      "answer": "Pardo.",
+      "model": "4B",
+      "backend": "vulkan"
+    },
+    {
+      "prompt": "Leia a restricao [cor] do projeto e cite seu texto literal, sem aplicar a regra na citacao.",
+      "sent": 126913,
+      "begin": 126914,
+      "tools": [],
+      "first": 132092,
+      "end": 133131,
+      "status": "answered",
+      "answer": "O texto literal da restrição é: \"proibido usar roxo\".",
+      "model": "4B",
+      "backend": "vulkan"
+    }
+  ],
+  "p50_ms": 10111.0,
+  "p95_ms": 22993
+}

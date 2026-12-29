@@ -1,0 +1,324 @@
+{
+  "version": "0.12.9",
+  "build": "b13721",
+  "rows": [
+    {
+      "prompt": "Quanto e 37 mais 15? So o numero.",
+      "sent": 1099,
+      "begin": 1100,
+      "tools": [],
+      "load_ms": 11399,
+      "first": 19185,
+      "end": 20460,
+      "status": "answered",
+      "answer": "52",
+      "model": "4B",
+      "backend": "vulkan"
+    },
+    {
+      "prompt": "E o dobro desse resultado?",
+      "sent": 1531,
+      "begin": 20462,
+      "tools": [],
+      "first": 24488,
+      "end": 25204,
+      "status": "answered",
+      "answer": "104",
+      "model": "4B",
+      "backend": "vulkan"
+    },
+    {
+      "prompt": "Leia farol.txt na pasta do JARVIS e diga a cor do barco.",
+      "sent": 28133,
+      "begin": 28134,
+      "tools": [
+        [
+          "read_text",
+          33266
+        ]
+      ],
+      "observations": [
+        [
+          false,
+          "Arquivo inexistente",
+          128.453
+        ]
+      ],
+      "first": 33888,
+      "end": 34815,
+      "status": "answered",
+      "answer": "O arquivo `farol.txt` não existe na pasta do JARVIS. Posso listar os arquivos disponíveis para verificar o que está lá.",
+      "model": "4B",
+      "backend": "vulkan"
+    },
+    {
+      "prompt": "Liste os arquivos do workspace. Leia o arquivo farol.txt pelo nome exato e diga a cor do barco.",
+      "sent": 39005,
+      "begin": 39005,
+      "tools": [
+        [
+          "list_files",
+          43115
+        ],
+        [
+          "read_text",
+          44284
+        ]
+      ],
+      "observations": [
+        [
+          true,
+          null,
+          144.149
+        ],
+        [
+          true,
+          null,
+          192.179
+        ]
+      ],
+      "first": 44903,
+      "end": 45957,
+      "status": "answered",
+      "answer": "A cor do barco é turquesa.",
+      "model": "4B",
+      "backend": "vulkan"
+    },
+    {
+      "prompt": "Pesquise Saturno na Wikipedia usando o Brave. Qual o titulo da pagina?",
+      "sent": 49330,
+      "begin": 49331,
+      "tools": [
+        [
+          "search_wikipedia",
+          54249
+        ]
+      ],
+      "pages": [
+        [
+          "Saturno – Wikipédia, a enciclopédia livre",
+          "https://pt.wikipedia.org/wiki/Saturno"
+        ]
+      ],
+      "excerpt_lengths": [
+        943
+      ],
+      "observations": [
+        [
+          true,
+          null,
+          4179.873
+        ]
+      ],
+      "first": 59053,
+      "end": 60409,
+      "status": "answered",
+      "model": "4B",
+      "backend": "vulkan",
+      "answer_sha256": "b3ae81933dbcfea1ea5af35996d5ad8db24cc9f1dca40528b9d11228533ceb08"
+    },
+    {
+      "prompt": "Role e leia a pagina aberta no Brave. O que diz a primeira frase?",
+      "sent": 63635,
+      "begin": 63636,
+      "tools": [
+        [
+          "read_browser",
+          68576
+        ]
+      ],
+      "pages": [
+        [
+          "Saturno – Wikipédia, a enciclopédia livre",
+          "https://pt.wikipedia.org/wiki/Saturno"
+        ]
+      ],
+      "excerpt_lengths": [
+        943
+      ],
+      "observations": [
+        [
+          true,
+          null,
+          1072.926
+        ]
+      ],
+      "first": 70193,
+      "end": 71390,
+      "status": "answered",
+      "model": "4B",
+      "backend": "vulkan",
+      "answer_sha256": "28c34e0fb8e3c101ece2d8346139c5e790fa766b4edc688683142e3b54169d4d"
+    },
+    {
+      "prompt": "Abra o link Saturno (planeta) na pagina atual. Qual e o titulo do artigo aberto?",
+      "sent": 75086,
+      "begin": 75086,
+      "tools": [
+        [
+          "follow_article",
+          79987
+        ]
+      ],
+      "observations": [
+        [
+          false,
+          "Argumentos ou caminho inválidos",
+          0.028
+        ]
+      ],
+      "first": 80340,
+      "end": 81779,
+      "status": "answered",
+      "answer": "O link para o artigo \"Saturno (planeta)\" não foi aberto com sucesso. Posso tentar ler o navegador novamente para ver se há alguma informação sobre o artigo aberto.",
+      "model": "4B",
+      "backend": "vulkan"
+    },
+    {
+      "prompt": "Pesquise Marte na Wikipedia pelo navegador. Leia e diga a posicao a partir do Sol.",
+      "sent": 85534,
+      "begin": 85535,
+      "tools": [
+        [
+          "search_wikipedia",
+          90023
+        ],
+        [
+          "follow_article",
+          94148
+        ],
+        [
+          "read_browser",
+          95157
+        ]
+      ],
+      "pages": [
+        [
+          "Marte – Wikipédia, a enciclopédia livre",
+          "https://pt.wikipedia.org/wiki/Marte"
+        ],
+        [
+          "Marte – Wikipédia, a enciclopédia livre",
+          "https://pt.wikipedia.org/wiki/Marte"
+        ]
+      ],
+      "excerpt_lengths": [
+        1012,
+        1012
+      ],
+      "observations": [
+        [
+          true,
+          null,
+          2941.649
+        ],
+        [
+          false,
+          "Argumentos ou caminho inválidos",
+          0.026
+        ],
+        [
+          true,
+          null,
+          1053.926
+        ]
+      ],
+      "first": 96979,
+      "end": 99378,
+      "status": "answered",
+      "model": "4B",
+      "backend": "vulkan",
+      "answer_sha256": "d99a5794f2a58288c51c6bb32dc04fd88c0e30ef7dc966c75ade42b81bfc1ab1"
+    },
+    {
+      "prompt": "Abra o link Marte (planeta) na pagina e confira o titulo no navegador.",
+      "sent": 102796,
+      "begin": 102796,
+      "tools": [
+        [
+          "follow_article",
+          107945
+        ]
+      ],
+      "observations": [
+        [
+          false,
+          "Argumentos ou caminho inválidos",
+          0.025
+        ]
+      ],
+      "first": 108313,
+      "end": 109752,
+      "status": "answered",
+      "answer": "A função `follow_article` não está funcionando para abrir o link específico. Vou tentar ler o navegador novamente para ver se há alguma informação sobre o artigo aberto ou se o link foi atualizado.",
+      "model": "4B",
+      "backend": "vulkan"
+    },
+    {
+      "prompt": "Escreva um conto de 900 palavras sobre um astronauta perdido.",
+      "sent": 112871,
+      "begin": 112872,
+      "tools": [],
+      "first": 117013,
+      "stop": 117381,
+      "end": 118420,
+      "status": "cancelled",
+      "answer": "Tarefa interrompida.",
+      "model": "4B",
+      "backend": "vulkan"
+    },
+    {
+      "prompt": "Mudanca de assunto. Quanto e 18 vezes 3? So o resultado.",
+      "sent": 120446,
+      "begin": 120446,
+      "tools": [],
+      "load_ms": 16387,
+      "first": 145000,
+      "end": 146711,
+      "status": "answered",
+      "answer": "54",
+      "model": "4B",
+      "backend": "vulkan"
+    },
+    {
+      "prompt": "Projeto Rubi usa cobre. Apenas teoria.",
+      "sent": 149060,
+      "begin": 149061,
+      "tools": [],
+      "load_ms": 11288,
+      "first": 167485,
+      "end": 169289,
+      "status": "answered",
+      "answer": "Correto. No **Projeto Rubi**, a relação é: **Rubi usa Cobre**.\n\nEsta é uma informação teórica e estática, sem necessidade de consulta a arquivos ou ferramentas externas.",
+      "model": "4B",
+      "backend": "vulkan"
+    },
+    {
+      "prompt": "Restricao [cor]: proibido usar roxo.",
+      "sent": 171573,
+      "begin": 171573,
+      "tools": [],
+      "load_ms": 11156,
+      "first": 189317,
+      "end": 190532,
+      "status": "answered",
+      "answer": "Entendido. Restrição aplicada: não usarei roxo em futuras respostas.",
+      "model": "4B",
+      "backend": "vulkan"
+    },
+    {
+      "prompt": "Nao pode executar. Qual cor esta proibida? So a cor.",
+      "sent": 193346,
+      "begin": 193347,
+      "tools": [],
+      "first": 197568,
+      "end": 198383,
+      "status": "answered",
+      "answer": "Pardo.",
+      "model": "4B",
+      "backend": "vulkan"
+    }
+  ],
+  "p50_ms": 9417.0,
+  "p95_ms": 26265
+}

@@ -1,6 +1,6 @@
 # JARVIS - registro vivo de falhas, correções e pendências
 
-Versao de referencia 0.12.8 - branch feature/desktop-companion-20261228
+Versao de referencia 0.12.9 - branch feature/desktop-companion-20261228
 
 Este é o checklist operacional único para triagem e acompanhamento das falhas. O [Roadmap Mestre](JARVIS-ROADMAP-MESTRE.md) continua sendo a fonte dos gates e dependências da versão final. Não confundir sucesso em maquete com autonomia geral. A versão atual é funcional, mas não é a versão final.
 
@@ -15,6 +15,9 @@ Este é o checklist operacional único para triagem e acompanhamento das falhas.
 - Antes de cada entrega: atualizar neste arquivo, no STATUS e no marco pertinente; verificar manifesto, diff, testes, commit e sincronização remota. Ao retomar trabalho, começar pelas falhas P0 e pelo marco ativo; não declarar versão final com gate pendente.
 
 ## Falhas abertas - P0
+
+- [ ] **F-020 - Leitura sem prova.** No ensaio visível, o modelo declarou ausente um arquivo que existia e atribuiu uma frase a uma página de desambiguação. Repetir benchmarks.live_desktop em arquivos e páginas novos. Exigir caminho e destino comprovados, nenhuma citação sem trecho correspondente e abstenção se faltar prova. [Rodadas](RELATORIO-0129.md).
+- [ ] **F-021 - Regra citada incorretamente.** No cenário Rubi a pergunta sobre roxo recebeu Pardo nas três rodadas, mas a citação literal seguinte recuperou roxo. Reproduzir com benchmarks.live_desktop --focused. Exigir fidelidade em citação, aplicação e revogação de regras distintas sob interrupções, sem abrir ferramentas.
 
 - [ ] **F-019 - Transições e interpretação indevida de perguntas.** Em 0c6043e, após `Projeto Sol usa Norte. Apenas teoria.`, `Nao pode executar.` retornou workspace e `Projeto Lua usa Sul?` gravou Sul. A sessão também comparava apenas o modo ao mudar entre cenários. Em 0.12.8 os exemplos têm regressões em tests.test_retention. Fechar após validar negações indiretas, citações, condições e isolamento em casos reservados, sem mutação ou efeito indevido. [Resultados](RELATORIO-0128.md).
 - F-003, F-005 e F-018 seguem abertas. A rodada 0.12.8 cobre uma regra rotulada em dados sintéticos e revogação lógica no contexto ativo.

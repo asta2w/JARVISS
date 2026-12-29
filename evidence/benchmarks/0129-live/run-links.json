@@ -1,0 +1,75 @@
+{
+  "version": "0.12.9",
+  "build": "b13721",
+  "rows": [
+    {
+      "prompt": "Pesquise Saturno na Wikipedia usando o Brave. Qual o titulo da pagina?",
+      "sent": 2295,
+      "begin": 2297,
+      "tools": [
+        [
+          "search_wikipedia",
+          21986
+        ]
+      ],
+      "load_ms": 10838,
+      "pages": [
+        [
+          "Saturno – Wikipédia, a enciclopédia livre",
+          "https://pt.wikipedia.org/wiki/Saturno"
+        ]
+      ],
+      "excerpt_lengths": [
+        943
+      ],
+      "observations": [
+        [
+          true,
+          null,
+          4836.438
+        ]
+      ],
+      "first": 27397,
+      "end": 28612,
+      "status": "answered",
+      "model": "4B",
+      "backend": "vulkan",
+      "answer_sha256": "b3ae81933dbcfea1ea5af35996d5ad8db24cc9f1dca40528b9d11228533ceb08"
+    },
+    {
+      "prompt": "Abra o link Saturno (planeta) na pagina atual. Qual e o titulo do artigo aberto?",
+      "sent": 32336,
+      "begin": 32337,
+      "tools": [
+        [
+          "follow_article",
+          37529
+        ]
+      ],
+      "pages": [
+        [
+          "Saturno (planeta) – Wikipédia, a enciclopédia livre",
+          "https://pt.wikipedia.org/wiki/Saturno_(planeta)"
+        ]
+      ],
+      "excerpt_lengths": [
+        1200
+      ],
+      "observations": [
+        [
+          true,
+          null,
+          1341.208
+        ]
+      ],
+      "first": 39743,
+      "end": 40952,
+      "status": "answered",
+      "model": "4B",
+      "backend": "vulkan",
+      "answer_sha256": "57f2de588aa9d8b864966b3f5812254ca081210601b13b33848ca1a133b6ce80"
+    }
+  ],
+  "p50_ms": 17466.5,
+  "p95_ms": 26317
+}
