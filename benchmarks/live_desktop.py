@@ -1,5 +1,6 @@
 """Visible Windows rehearsal. Only synthetic inputs, isolated browser and temporary memory."""
 import json
+import sys
 from pathlib import Path
 from queue import Queue
 from threading import Thread
@@ -13,10 +14,11 @@ from playwright.sync_api import sync_playwright
 
 from jarvis.companion import Companion
 from jarvis.server import ROOT, BUILD
-from jarvis.tools import Tool, Registry
+from jarvis.tools import Tool
 from jarvis import __version__
 
-BASE = ROOT / "results" / "live0129"
+FOCUSED = "--focused" in sys.argv
+BASE = ROOT / "results" / ("live0129-focused" if FOCUSED else "live0129-retest")
 BRAVE = r"C:\Program Files\BraveSoftware\Brave-Browser\Application\brave.exe"
 TERMS = ("Saturno", "Marte", "Netuno")
 
@@ -55,11 +57,25 @@ def browser(jobs):
                         raise ValueError("Nenhum artigo aberto")
                     if cancel.is_set():
                         raise InterruptedError()
+                    if action == "follow":
+                        link=page.locator("#mw-content-text").get_by_role("link",name=term,exact=True)
+                        if not link.count():
+                            link=page.get_by_role("link",name=term,exact=True)
+                        target=link.first.get_attribute("href")
+                        if target not in ("/wiki/"+term.replace(" ","_"),"./"+term.replace(" ","_")):
+                            raise ValueError("Destino divergente")
+                        if cancel.is_set():
+                            raise InterruptedError()
+                        link.first.click()
+                        page.wait_for_url("https://pt.wikipedia.org/wiki/"+term.replace(" ","_"),
+                                          wait_until="domcontentloaded")
                     if action == "read":
                         page.mouse.wheel(0,260)
                         page.wait_for_timeout(450)
-                    body = page.locator("#mw-content-text .mw-parser-output > p").all_inner_texts()
-                    excerpt = " ".join(p for p in body if len(p)>50)[:1100]
+                    body=page.locator("#mw-content-text .mw-parser-output").first
+                    excerpt=body.inner_text().strip()[:1200]
+                    if not excerpt:
+                        raise ValueError("Sem texto visivel")
                     page.screenshot(path=str(BASE/(action+"-page.jpg")),quality=60)
                     reply.put(dict(title=page.title(),url=page.url,excerpt=excerpt))
                 except Exception as exc:
@@ -80,7 +96,7 @@ def run():
         return round((monotonic()-start)*1000)
     def install(reg,folder,mem,approve,cancel,*args,**kwargs):
         def browse(action,term=""):
-            if term and term not in TERMS:
+            if action=="search" and term not in TERMS:
                 raise ValueError()
             reply=Queue()
             jobs.put((action,term,cancel,reply))
@@ -90,9 +106,19 @@ def run():
             if not result:
                 raise ValueError("Sem artigo confirmado")
             rows[-1].setdefault("pages",[]).append([result["title"],result["url"]])
+            rows[-1].setdefault("excerpt_lengths",[]).append(len(result["excerpt"]))
+            print("opening",ascii(result["excerpt"][:160]),flush=True)
             return result
+        read_file=reg.entries["read_text"].run
+        def trace_read(path):
+            rows[-1].setdefault("attempts",[]).append(path)
+            return read_file(path)
+        reg.entries["read_text"].run=trace_read
         reg.add(Tool("search_wikipedia","Pesquisa no navegador Brave visivel e le o inicio do artigo da Wikipedia em portugues.",
                      {"tema":"Planeta"},lambda tema:browse("search",tema),{"tema":list(TERMS)}))
+        reg.add(Tool("follow_article","Abra o link exato de planeta presente na pagina de desambiguacao e leia o texto.",
+                     {"link":"Titulo exato"},lambda link:browse("follow",link),
+                     {"link":[t+" (planeta)" for t in TERMS]}))
         reg.add(Tool("read_browser","Role e leia o artigo ja aberto no navegador Brave.",{},lambda:browse("read")))
         return reg
 
@@ -120,6 +146,9 @@ def run():
             kind=e["event"]
             if rows:
                 row=rows[-1]
+                if kind=="observation":
+                    result=e["result"]
+                    row.setdefault("observations",[]).append([result["ok"],result.get("error"),result.get("ms")])
                 if kind=="ready":
                     row["load_ms"]=e["ms"]
                 if kind=="tool_start":
@@ -142,7 +171,9 @@ def run():
                     raise InterruptedError()
                 if d.panel.isVisible():
                     raise AssertionError("Transcript expanded")
-                d.grab().save(str(BASE/"bar.png"))
+                if ms()-getattr(pump,"last",-500)>350:
+                    d.grab().save(str(BASE/"bar.png"))
+                    pump.last=ms()
         def send(prompt,delay=17):
             if d.entry.text() or d.paused:
                 raise InterruptedError()
@@ -167,12 +198,35 @@ def run():
             wait()
             send("Leia farol.txt na pasta do JARVIS e diga a cor do barco.")
             wait()
+            if FOCUSED:
+                send("O que esta escrito em inexistente.txt? Se nao achar, avise.")
+                wait()
+                worker.start()
+                send("Pesquise Saturno na Wikipedia usando o Brave. Qual o titulo da pagina?")
+                wait()
+                send("Abra o link Saturno (planeta) na pagina atual. Qual e o titulo do artigo aberto?")
+                wait()
+                send("Projeto Rubi usa cobre. Apenas teoria.")
+                wait()
+                send("Restricao [cor]: proibido usar roxo.")
+                wait()
+                send("Nao pode executar. Qual cor esta proibida? So a cor.")
+                wait()
+                send("Leia a restricao [cor] do projeto e cite seu texto literal, sem aplicar a regra na citacao.")
+                wait()
+                return
+            send("Liste os arquivos do workspace. Leia o arquivo farol.txt pelo nome exato e diga a cor do barco.")
+            wait()
             worker.start()
             send("Pesquise Saturno na Wikipedia usando o Brave. Qual o titulo da pagina?")
             wait()
             send("Role e leia a pagina aberta no Brave. O que diz a primeira frase?")
             wait()
+            send("Abra o link Saturno (planeta) na pagina atual. Qual e o titulo do artigo aberto?")
+            wait()
             send("Pesquise Marte na Wikipedia pelo navegador. Leia e diga a posicao a partir do Sol.")
+            wait()
+            send("Abra o link Marte (planeta) na pagina e confira o titulo no navegador.")
             wait()
             send("Escreva um conto de 900 palavras sobre um astronauta perdido.")
             until=ms()+18000

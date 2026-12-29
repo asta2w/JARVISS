@@ -25,6 +25,15 @@ class CoreTests(unittest.TestCase):
         (self.w/"test.txt").write_text("prova",encoding="utf-8")
         self.r=build_registry(self.w,self.m)
     def tearDown(self): self.m.close(); self.tmp.cleanup()
+    def test_missing_subpath_is_not_proof_of_missing_file(self):
+        result=self.r.invoke("read_text",{"path":"JARVIS/test.txt"})
+        self.assertFalse(result["ok"])
+        self.assertIn("list_files",result["error"])
+        self.assertNotIn("prova",str(result))
+        listing=self.r.invoke("list_files",{"path":"."})
+        self.assertEqual(listing["evidence"]["entries"],["test.txt"])
+        self.assertTrue(self.r.invoke("read_text",{"path":"test.txt"})["ok"])
+
     def test_read_chain(self):
         e=Scripted(call("read_text",{"path":"test.txt"}),answer())
         r=Agent(e,self.r).run("leia")

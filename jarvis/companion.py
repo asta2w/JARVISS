@@ -105,6 +105,7 @@ class Companion(Desktop):
 
     def user_line(self,text):
         self.task_load=0
+        self.partial_answer=""
         super().user_line(text)
         self.preview(text)
 
@@ -125,6 +126,12 @@ class Companion(Desktop):
             self.entry.setPlaceholderText("Diga “Assistente” ou digite…")
         else:
             self.entry.setPlaceholderText("Ouvindo…  Esc para parar" if self.listening else "Converse com o JARVIS")
+
+    def clear(self):
+        if not self.busy and not self.listening:
+            self.partial_answer=""
+            self.preview("")
+        super().clear()
 
     def reveal_request(self):
         # Only the orb or menu opens the transcript.
@@ -249,7 +256,11 @@ class Companion(Desktop):
             return
         super().handle(e)
         if kind in ("context_revoked","world_scope_changed"):
+            self.partial_answer=""
             self.preview("")
+        elif kind=="delta" and not self.cancel.is_set():
+            self.partial_answer=(getattr(self,"partial_answer","")+e["text"])[-65:]
+            self.preview(self.partial_answer)
         elif kind=="result":
             self.preview(e.get("answer") or self.status.text())
         elif kind in ("inference_start","tool_start","loading","approval"):

@@ -107,6 +107,9 @@ class Registry:
             if isinstance(exc,KeyError) and name in ("activate_app","attach_window"):
                 return {"ok":False,"error":"Nenhum efeito. Consulte list_apps e use o identificador exato.",
                         "precondition":True,"ms":round((time.perf_counter()-start)*1000,3)}
+            if isinstance(exc,FileNotFoundError) and name=="read_text":
+                return {"ok":False,"error":"Caminho tentado ausente. Confira a raiz com list_files(path='.') antes de concluir que o arquivo nao existe. Use o nome exato retornado, sem inventar pastas.",
+                        "ms":round((time.perf_counter()-start)*1000,3)}
             message = {FileNotFoundError:"Arquivo inexistente",PermissionError:"Permissão negada. Pare.",
                        RuntimeError:"Resultado não confirmado. Não repita.",
                        KeyError:"Alvo ou ferramenta ausente",ValueError:"Argumentos ou caminho inválidos"}
@@ -239,7 +242,7 @@ def build_registry(workspace, memory, apps=None):
     r.add(Tool("local_time","Consulta a data e a hora local reais.",{},lambda:{"time":datetime.now().astimezone().isoformat(timespec="seconds")}))
     r.add(Tool("system_info","Consulta sistema, arquitetura, RAM livre e espaço do disco C.",{},system_info))
     r.add(Tool("list_files","Descobre arquivos. Liste a raiz e use read_text para obter o conteúdo.",{"path":"Use . por padrão ou nome da subpasta."},list_dir))
-    r.add(Tool("read_text","Lê texto local no workspace autorizado, até 8 KiB.",{"path":"Caminho relativo."},read_text))
+    r.add(Tool("read_text","Lê texto local no workspace autorizado, até 8 KiB.",{"path":"Nome exato relativo ao workspace. Exemplo: dados.txt, sem prefixo JARVIS ou workspace. Se incerto, use list_files."},read_text))
     r.add(Tool("search_memory","Recupera memórias explícitas do proprietário.",{"query":"Termos para recuperar."},memory.search))
     if apps:
         from .panel import launch

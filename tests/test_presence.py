@@ -132,6 +132,34 @@ class Bar(unittest.TestCase):
         d.app.processEvents()
         self.addCleanup(d.close)
 
+    def test_compact_submit_and_manual_transcript(self):
+        d=self.bar
+        d.session.perception=False
+        with patch.object(d,"next_task"):
+            d.entry.setText("Pergunta 1")
+            d.submit()
+            self.assertEqual(d.pending[0][0],"Pergunta 1")
+            d.user_line("Pergunta 1")
+            d.handle(dict(event="tool_start",tool="observe_screen"))
+            self.assertTrue(d.panel.isHidden())
+            self.assertTrue(d.caption.isVisible())
+            self.assertLessEqual(d.height(),100)
+            d.expand(True)
+            self.assertTrue(d.panel.isVisible())
+            self.assertTrue(d.caption.isHidden())
+            d.expand(False)
+            self.assertEqual(d.height(),60)
+            d.pending.clear()
+
+    def test_compact_text_and_clear(self):
+        d=self.bar
+        d.preview("<b>texto</b> "*70)
+        self.assertEqual(d.caption.textFormat(),Qt.TextFormat.PlainText)
+        self.assertLess(len(d.caption.text()),200)
+        d.clear()
+        self.assertTrue(d.caption.isHidden())
+        self.assertEqual(d.caption.text(),"")
+
     def test_default(self):
         self.assertFalse(self.bar.listening)
         self.assertTrue(self.bar.panel.isHidden())
